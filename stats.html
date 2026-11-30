@@ -60,6 +60,9 @@
     .pct { font-size: 13px; color: var(--muted); }
     .pct b { color: var(--text); font-weight: 500; }
     .detail { padding: 0 12px 12px; }
+    .pattern { font-size: 14px; margin-top: 4px; }
+    .pattern.muted { color: var(--muted); font-size: 13px; }
+    .pattern .pb, .pattern .pf { font-weight: 500; }
     .heat { border-collapse: separate; border-spacing: 2px; font-size: 12px; width: 100%; table-layout: fixed; }
     .heat th { font-weight: 400; color: var(--muted); padding: 2px; }
     .heat th.day { text-align: right; width: 44px; }
@@ -111,6 +114,7 @@
 
 <footer>
     <p>מקור: שירות המפות הפתוח של עיריית תל אביב-יפו (שכבה "חניוני אחוזות החוף"). המדידות נשמרות בענף <a href="https://github.com/bambiker/parkinfo/tree/occupancy-data" target="_blank" rel="noopener">occupancy-data</a> בריפו של האתר. הדף מתעדכן לבד כשנוספות מדידות.</p>
+    <p>"בדרך כלל עמוס" = שעות שבהן החניון היה מלא או עם מעט מקומות ב־60% מהמדידות לפחות. "בדרך כלל יש מקום" = לכל היותר ב־20% מהמדידות. החישוב לפי שעות היממה, כל ימי השבוע יחד, ורק במשבצות של 3 שעות שיש בהן לפחות 3 מדידות.</p>
     <p>חניונים שאין להם חיישן תפוסה (סטטוס "פעיל") לא מופיעים. החיישנים לא תמיד מדויקים: חניון שמופיע "מלא" בכל המדידות, גם באמצע הלילה, כנראה מדווח סטטוס שגוי, ולכן ארלוזורוב 17 לא מוצג בדף.</p>
     <p><a href="./">→ חזרה למפת החניונים</a></p>
 </footer>
@@ -177,12 +181,14 @@
                 const lot = lots[code] || (lots[code] = {
                     code, name: names[code] || `חניון אחוזות החוף מס' ${code} (לא במפה)`, inMap: !!names[code],
                     c: { F: 0, L: 0, X: 0, C: 0 }, n: 0,
-                    grid: Array.from({ length: 7 }, () => Array.from({ length: SLOTS }, () => ({ n: 0, busy: 0, full: 0 })))
+                    grid: Array.from({ length: 7 }, () => Array.from({ length: SLOTS }, () => ({ n: 0, busy: 0, full: 0 }))),
+                    hours: Array.from({ length: SLOTS }, () => ({ n: 0, busy: 0 }))
                 });
                 lot.c[s]++; lot.n++;
                 if (s !== "C") {
                     const g = lot.grid[day][slot];
                     g.n++; if (s === "X" || s === "L") g.busy++; if (s === "X") g.full++;
+                    const h = lot.hours[slot]; h.n++; if (s === "X" || s === "L") h.busy++;
                 }
             });
         });
@@ -191,6 +197,39 @@
             l.busyShare = open ? (l.c.X + l.c.L / 2) / open : 0;
         });
         return Object.values(lots);
+    }
+
+    // סיכום: באילו שעות ביום החניון בדרך כלל עמוס, ובאילו בדרך כלל יש מקום (כל ימי השבוע יחד)
+    const MIN_N = 3;          // מינימום מדידות במשבצת כדי להסיק ממנה משהו
+    const BUSY_AT = 0.6;      // עמוס: מלא או מעט מקומות ב-60% מהמדידות לפחות
+    const FREE_AT = 0.2;      // פנוי: מלא או מעט מקומות ב-20% מהמדידות לכל היותר
+    function ranges(flags) {
+        // מחבר משבצות סמוכות (כולל מעבר דרך חצות) לטווחים של שעות
+        if (flags.every(Boolean)) return ["כל שעות היממה"];
+        const out = [];
+        let start = flags.findIndex((f, i) => f && !flags[(i + SLOTS - 1) % SLOTS]);
+        if (start < 0) return out;
+        for (let k = 0; k < SLOTS; k++) {
+            const i = (start + k) % SLOTS;
+            if (flags[i] && !flags[(i + SLOTS - 1) % SLOTS]) {
+                let j = i; while (flags[(j + 1) % SLOTS]) j = (j + 1) % SLOTS;
+                const hh = x => String(x * 3 % 24).padStart(2, "0") + ":00";
+                out.push(`בין ${hh(i)} ל־${hh(j + 1)}`);
+            }
+        }
+        return out;
+    }
+    function patternHtml(l) {
+        const known = l.hours.map(h => h.n >= MIN_N);
+        const busy = l.hours.map(h => h.n >= MIN_N && h.busy / h.n >= BUSY_AT);
+        const free = l.hours.map(h => h.n >= MIN_N && h.busy / h.n <= FREE_AT);
+        if (known.filter(Boolean).length < 4) return `<div class="pattern muted">עוד אין מספיק מדידות כדי לדעת באילו שעות הוא בדרך כלל עמוס</div>`;
+        const parts = [];
+        const b = ranges(busy), f = ranges(free);
+        if (b.length) parts.push(`<span class="pb">בדרך כלל עמוס:</span> ${b.join(", ")}`);
+        if (f.length) parts.push(`<span class="pf">בדרך כלל יש מקום:</span> ${f.join(", ")}`);
+        if (!b.length && !f.length) parts.push("אין שעות קבועות שבהן הוא בדרך כלל עמוס או פנוי");
+        return `<div class="pattern">${parts.join(" · ")}</div>`;
     }
 
     function barHtml(l) {
@@ -225,7 +264,7 @@
         list.sort(sort === "name" ? (a, b) => a.name.localeCompare(b.name, "he") : (a, b) => b.busyShare - a.busyShare || a.name.localeCompare(b.name, "he"));
         document.getElementById("list").innerHTML = list.length ? list.map(l => `
             <details class="lot" data-code="${esc(l.code)}">
-                <summary><div class="row1"><span class="name">${esc(l.name)}</span><span class="n">${l.n} מדידות</span></div>${barHtml(l)}</summary>
+                <summary><div class="row1"><span class="name">${esc(l.name)}</span><span class="n">${l.n} מדידות</span></div>${barHtml(l)}${patternHtml(l)}</summary>
                 <div class="detail"></div>
             </details>`).join("") : `<div class="msg">לא נמצאו חניונים</div>`;
     }
