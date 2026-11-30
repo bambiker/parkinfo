@@ -134,6 +134,8 @@
         .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
         .legend-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
         .legend-note { margin-top: 10px; font-size: 12px; color: var(--muted); }
+        .legend-sub { margin: 10px 0 6px; font-size: 12px; font-weight: 500; }
+        .legend-ring { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; box-sizing: border-box; border: 3px solid; background: #7b3fbf; }
 
         .map-bottom { left: 12px; right: 12px; bottom: 24px; display: flex; align-items: center; gap: 10px; max-width: 560px; }
         .pill-btn {
@@ -296,6 +298,14 @@
             </button>
         </div>
         <div id="legendItems" class="legend-grid"></div>
+        <div class="legend-sub">טבעת סביב החניון: מצב עכשיו (חניוני אחוזות החוף בתל אביב)</div>
+        <div class="legend-grid">
+            <div class="legend-item"><span class="legend-ring" style="border-color:#1e8e3e"></span>יש מקום</div>
+            <div class="legend-item"><span class="legend-ring" style="border-color:#e37400"></span>מעט מקומות</div>
+            <div class="legend-item"><span class="legend-ring" style="border-color:#d93025"></span>מלא</div>
+            <div class="legend-item"><span class="legend-ring" style="border-color:#5f6368"></span>סגור</div>
+            <div class="legend-item"><span class="legend-ring" style="border-color:#fff; box-shadow:0 0 0 1px #c5cbd3"></span>לא ידוע</div>
+        </div>
         <div class="legend-note">לחיצה על חניון: פרטים מלאים, תמונה וניווט עם Waze</div>
     </div>
 
@@ -765,10 +775,13 @@ function getPriceIcon(data) {
 
     const fontSize = svgText.length <= 2 ? 100 : svgText.length === 3 ? 80 : 60;
     const safeText = svgText.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    // טבעת: הסטטוס החי של החניון (אחוזות החוף). לבן = לא ידוע
+    const live = currentLive(data);
+    const ring = live ? live.color : "white", ringWidth = live ? 26 : 14;
 
     const circleSVGString = `
         <svg version="1.2" baseProfile="tiny" xmlns="http://www.w3.org/2000/svg" width="250" height="250">
-            <circle cx="125" cy="125" r="108" fill="${MARKER_COLORS[color] || color}" stroke="white" stroke-width="14" />
+            <circle cx="125" cy="125" r="108" fill="${MARKER_COLORS[color] || color}" stroke="${ring}" stroke-width="${ringWidth}" />
             <text x="50%" y="50%" text-anchor="middle" fill="white" font-size="${fontSize}px" font-weight="bold" font-family="Rubik, Arial, sans-serif" dy=".35em">${safeText}</text>
         </svg>`;
 
@@ -806,7 +819,7 @@ function addMarker(lat, lng, color, note, url, hourly, daily, imageUrl = null, d
 	
 
     const marker = L.marker([lat, lng], {
-        icon: getPriceIcon({ color, hourly, daily, tariff, discounts }),
+        icon: getPriceIcon({ color, hourly, daily, tariff, discounts, ahuzot }),
         draggable: isAddModeEnabled()
 
     }).addTo(map);
@@ -951,12 +964,19 @@ function wallTimeText(ms) {
     return String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0");
 }
 
+// הסטטוס החי של חניון, אם ידוע ועדכני: { text, color, time }, אחרת null
+function currentLive(data) {
+    const s = data && data.ahuzot && liveStatus[data.ahuzot];
+    const info = s && LIVE_STATUS[s.status];
+    if (!info || !s.time || Math.abs(israelWallNow() - s.time) > LIVE_MAX_AGE) return null;
+    return { ...info, time: s.time };
+}
+
 function fillLiveStatus(popupEl, data) {
     const box = popupEl && popupEl.querySelector(".live-status");
     if (!box) return;
-    const s = data.ahuzot && liveStatus[data.ahuzot];
-    const info = s && LIVE_STATUS[s.status];
-    if (!info || !s.time || Math.abs(israelWallNow() - s.time) > LIVE_MAX_AGE) { box.hidden = true; return; }
+    const s = currentLive(data), info = s;
+    if (!s) { box.hidden = true; return; }
     box.innerHTML = `<b>מצב עכשיו:</b> <span style="color:${info.color}; font-weight:700;">● ${info.text}</span>` +
         ` <small style="color:#4a5361;">(עודכן ${wallTimeText(s.time)}, לפי אחוזות החוף)</small>`;
     box.hidden = false;
@@ -975,6 +995,8 @@ function loadLiveStatus() {
             // עדכון החלונית הפתוחה, אם יש
             const open = markers.find(m => m.marker.isPopupOpen && m.marker.isPopupOpen());
             if (open) open.marker.getPopup().update(); // בונה מחדש את התוכן, כולל הסטטוס
+            // הטבעת סביב החניונים במפה
+            markers.forEach(m => { if (m.data.ahuzot) m.marker.setIcon(getPriceIcon(m.data)); });
         })
         .catch(() => {}); // בלי סטטוס חי, הכול ממשיך לעבוד
 }
