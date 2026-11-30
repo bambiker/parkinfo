@@ -54,7 +54,12 @@ function wallTime(ms) {
 function fixOldTimes(dir) {
     const mark = path.join(dir, "time-fixed");
     const odir = path.join(dir, "occupancy");
-    if (fs.existsSync(mark) || !fs.existsSync(odir)) return;
+    if (fs.existsSync(mark)) return;
+    if (!fs.existsSync(odir)) { // ענף חדש: אין שורות ישנות לתקן
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(mark, "ענף חדש, השעות נשמרות נכון מההתחלה.\n");
+        return;
+    }
     for (const name of fs.readdirSync(odir)) {
         if (!/^2026-11\.csv$/.test(name)) continue; // כל השורות הישנות הן מנובמבר 2026
         const file = path.join(odir, name);

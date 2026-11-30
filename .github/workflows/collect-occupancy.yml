@@ -1,11 +1,15 @@
-# אוסף כל חצי שעה את הסטטוס של חניוני אחוזות החוף (פנוי / מעט / מלא / סגור)
-# ושומר אותו בענף occupancy-data, כדי לבנות בהמשך סטטיסטיקות של תפוסה.
+# אוסף את הסטטוס של חניוני אחוזות החוף (פנוי / מעט / מלא / סגור)
+# ושומר אותו בענף occupancy-data, לדף הסטטיסטיקות (stats.html).
 # הנתונים בענף נפרד, כדי שכל איסוף לא יפרסם מחדש את האתר.
+#
+# GitHub מריץ פעולות מתוזמנות רק כמה פעמים ביום, ולא בזמן קבוע. לכן כל הרצה נשארת פעילה
+# כ-5.5 שעות ואוספת כל 15 דקות. הרצה מתוזמנת שמגיעה בזמן שהרצה אחרת פעילה מחכה בתור
+# (concurrency), ומתחילה כשהקודמת מסתיימת, כך שהאיסוף כמעט רציף.
 name: איסוף תפוסת חניונים
 
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,7 +22,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,20 +40,30 @@ jobs:
             git checkout --orphan occupancy-data
             git rm -rfq .
           fi
-      - name: איסוף
-        run: node scripts/collect-occupancy.js data
-      - name: שמירה
-        working-directory: data
+      - name: איסוף כל 15 דקות, עד כ-5.5 שעות
         run: |
-          git add -A
-          if git diff --cached --quiet; then
-            echo "אין נתונים חדשים"
-            exit 0
-          fi
-          git commit -qm "תפוסת חניונים $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do
-            git push origin occupancy-data && exit 0
-            sleep 5
-            git pull --rebase -q origin occupancy-data || true
+          end=$(( $(date +%s) + 330 * 60 ))
+          ok=0
+          while :; do
+            if node scripts/collect-occupancy.js data; then
+              ok=1
+              (
+                cd data
+                git add -A
+                if ! git diff --cached --quiet; then
+                  git commit -qm "תפוסת חניונים $(date -u +%Y-%m-%dT%H:%MZ)"
+                  for i in 1 2 3; do
+                    git push -q origin occupancy-data && break
+                    sleep 5
+                    git pull --rebase -q origin occupancy-data || true
+                  done
+                fi
+              ) || echo "השמירה נכשלה, ננסה שוב באיסוף הבא"
+            else
+              echo "האיסוף נכשל, ננסה שוב בעוד 15 דקות"
+            fi
+            [ $(( $(date +%s) + 15 * 60 )) -gt "$end" ] && break
+            sleep 900
           done
-          exit 1
+          # אם אף איסוף לא הצליח בכל ההרצה, ההרצה מסומנת כנכשלת (ומגיע מייל)
+          [ "$ok" = 1 ]
