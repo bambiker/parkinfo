@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>סטטיסטיקות תפוסה</title>
+<meta name="description" content="סטטיסטיקות תפוסה של חניוני אחוזות החוף בתל אביב-יפו: באיזה חלק מהזמן כל חניון היה מלא, ומתי הוא בדרך כלל מתמלא.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+    :root {
+        --primary: #0b62d6;
+        --text: #1c2430;
+        --muted: #4a5361;
+        --line: #e3e6ea;
+        --bg: #f7f8fa;
+        --surface: #ffffff;
+        /* סטטוס (קבוע): פנוי / מעט / מלא / סגור */
+        --st-free: #0aac23;
+        --st-low: #fbb315;
+        --st-full: #dc3c3d;
+        --st-closed: #8a8f98;
+        /* סקאלה רציפה (כחול, בהיר לכהה) למפת החום */
+        --seq-0: #cce3fd; --seq-1: #9dc8f7; --seq-2: #6aabf1; --seq-3: #338ced; --seq-4: #2370cd; --seq-5: #0f4a96;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: Rubik, Arial, sans-serif; margin: 0; color: var(--text); background: var(--bg); line-height: 1.5; }
+    a { color: var(--primary); }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 16px; }
+    .top a { font-weight: 500; text-decoration: none; }
+    h1 { font-size: 26px; margin: 8px 0 6px; }
+    .intro { color: var(--muted); margin: 0 0 12px; }
+    .note { background: #fff7e0; border: 1px solid #f0d58a; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 15px; }
+    .note p { margin: 4px 0; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .tile .v { font-size: 24px; font-weight: 700; }
+    .tile .k { color: var(--muted); font-size: 14px; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .controls input, .controls select { font: inherit; padding: 6px 10px; border: 1px solid #c5cbd3; border-radius: 8px; background: #fff; }
+    .controls input { flex: 1; min-width: 160px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .lot { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+    .lot summary { list-style: none; cursor: pointer; padding: 10px 12px; }
+    .lot summary::-webkit-details-marker { display: none; }
+    .lot .row1 { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .lot .name { font-weight: 500; }
+    .lot .name::before { content: "+ "; color: var(--primary); font-weight: 700; }
+    .lot[open] .name::before { content: "− "; }
+    .lot .n { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .bar { display: flex; gap: 2px; height: 12px; margin: 6px 0 4px; }
+    .bar div { height: 100%; min-width: 0; }
+    .bar div:first-child { border-radius: 0 4px 4px 0; }
+    .bar div:last-child { border-radius: 4px 0 0 4px; }
+    .bar div:only-child { border-radius: 4px; }
+    .pct { font-size: 13px; color: var(--muted); }
+    .pct b { color: var(--text); font-weight: 500; }
+    .detail { padding: 0 12px 12px; }
+    .heat { border-collapse: separate; border-spacing: 2px; font-size: 12px; width: 100%; table-layout: fixed; }
+    .heat th { font-weight: 400; color: var(--muted); padding: 2px; }
+    .heat th.day { text-align: right; width: 44px; }
+    .heat td { height: 26px; border-radius: 4px; text-align: center; color: var(--text); font-size: 11px; position: relative; }
+    .heat td.empty { background: repeating-linear-gradient(135deg, #f1f2f4 0 4px, #fafbfc 4px 8px); }
+    .heat td.dark { color: #fff; }
+    .heatlegend { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-top: 6px; flex-wrap: wrap; }
+    .heatlegend .range { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .heatlegend .scale { display: flex; gap: 2px; }
+    .heatlegend .scale i { width: 18px; height: 10px; display: inline-block; }
+    .heatlegend .scale i:first-child { border-radius: 0 3px 3px 0; }
+    .heatlegend .scale i:last-child { border-radius: 3px 0 0 3px; }
+    #tip { position: fixed; pointer-events: none; background: #1c2430; color: #fff; font-size: 13px; padding: 6px 9px; border-radius: 6px; z-index: 10; display: none; max-width: 240px; }
+    .msg { padding: 20px; text-align: center; color: var(--muted); }
+    footer { color: var(--muted); font-size: 14px; margin: 18px 0 8px; }
+    @media (max-width: 480px) { .heat td { height: 22px; font-size: 10px; } .heat th { font-size: 10px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="./">→ חזרה למפת החניונים</a></div>
+<h1>סטטיסטיקות תפוסה</h1>
+<p class="intro">חניוני אחוזות החוף בתל אביב-יפו: באיזה חלק מהזמן כל חניון היה פנוי, עם מעט מקומות, מלא או סגור, ומתי הוא בדרך כלל מתמלא.</p>
+
+<div class="note" role="note">
+    <p>המידע נאסף אוטומטית מהסטטוס שעיריית תל אביב-יפו מפרסמת לכל חניון (יש מקום / מעט מקומות / מלא / סגור). אין בו מספר מקומות פנויים.</p>
+    <p id="fewNote">בינתיים יש מעט מדידות, ולא בשעות קבועות, ולכן הנתונים עדיין חלקיים. ליד כל חניון ובכל משבצת כתוב על כמה מדידות הם מבוססים.</p>
+</div>
+
+<div class="tiles" id="tiles"></div>
+
+<div class="controls">
+    <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">חיפוש חניון</label>
+    <input id="q" type="search" placeholder="חיפוש חניון">
+    <label for="sort">מיון:</label>
+    <select id="sort">
+        <option value="busy">הכי עמוס קודם</option>
+        <option value="name">לפי שם</option>
+    </select>
+</div>
+<div class="legend" aria-label="מקרא">
+    <span><i class="sw" style="background:var(--st-free)"></i>יש מקום</span>
+    <span><i class="sw" style="background:var(--st-low)"></i>מעט מקומות</span>
+    <span><i class="sw" style="background:var(--st-full)"></i>מלא</span>
+    <span><i class="sw" style="background:var(--st-closed)"></i>סגור</span>
+</div>
+
+<div id="list"><div class="msg">טוען נתונים…</div></div>
+
+<footer>
+    <p>מקור: שירות המפות הפתוח של עיריית תל אביב-יפו (שכבה "חניוני אחוזות החוף"). המדידות נשמרות בענף <a href="https://github.com/bambiker/parkinfo/tree/occupancy-data" target="_blank" rel="noopener">occupancy-data</a> בריפו של האתר. הדף מתעדכן לבד כשנוספות מדידות.</p>
+    <p>חניונים שאין להם חיישן תפוסה (סטטוס "פעיל") לא מופיעים. החיישנים לא תמיד מדויקים: חניון שמופיע "מלא" בכל המדידות, גם באמצע הלילה, כנראה מדווח סטטוס שגוי.</p>
+    <p><a href="./">→ חזרה למפת החניונים</a></p>
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+    const DATA = "https://raw.githubusercontent.com/bambiker/parkinfo/occupancy-data/occupancy/";
+    const FIRST_MONTH = "2026-11";
+    const ST = { F: "יש מקום", L: "מעט מקומות", X: "מלא", C: "סגור" };
+    const COLORS = { F: "var(--st-free)", L: "var(--st-low)", X: "var(--st-full)", C: "var(--st-closed)" };
+    const DAYS = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
+    const DAYS_SHORT = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"];
+    const SLOTS = 8; // משבצות של 3 שעות
+    const SEQ = ["--seq-0", "--seq-1", "--seq-2", "--seq-3", "--seq-4", "--seq-5"];
+
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+
+    function months() {
+        const out = [];
+        let [y, m] = FIRST_MONTH.split("-").map(Number);
+        const now = new Date();
+        while (y < now.getFullYear() || (y === now.getFullYear() && m <= now.getMonth() + 1)) {
+            out.push(`${y}-${String(m).padStart(2, "0")}`);
+            if (++m > 12) { m = 1; y++; }
+        }
+        return out;
+    }
+
+    function loadCsv() {
+        return Promise.all(months().map(mo =>
+            fetch(DATA + mo + ".csv", { cache: "no-cache" }).then(r => r.ok ? r.text() : "").catch(() => "")
+        )).then(texts => texts.join("\n").split("\n")
+            .map(l => l.trim()).filter(l => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2},/.test(l))
+            .map(l => {
+                const [time, rest] = [l.slice(0, 16), l.slice(17)];
+                const statuses = {};
+                rest.split(" ").forEach(p => { const [c, s] = p.split(":"); if (c && ST[s]) statuses[c] = s; });
+                return { time, statuses };
+            }));
+    }
+
+    function loadNames() {
+        return fetch("marker.json").then(r => r.json()).then(list => {
+            const names = {};
+            list.forEach(m => { if (m.ahuzot) names[m.ahuzot] = m.note; });
+            return names;
+        }).catch(() => ({}));
+    }
+
+    function build(rows, names) {
+        const lots = {};
+        rows.forEach(({ time, statuses }) => {
+            // השעה שמורה בשעון ישראל; קוראים אותה "כמו שהיא"
+            const d = new Date(time + ":00Z");
+            const day = d.getUTCDay(), slot = Math.floor(d.getUTCHours() / 3);
+            Object.entries(statuses).forEach(([code, s]) => {
+                const lot = lots[code] || (lots[code] = {
+                    code, name: names[code] || `חניון אחוזות החוף מס' ${code} (לא במפה)`, inMap: !!names[code],
+                    c: { F: 0, L: 0, X: 0, C: 0 }, n: 0,
+                    grid: Array.from({ length: 7 }, () => Array.from({ length: SLOTS }, () => ({ n: 0, busy: 0, full: 0 })))
+                });
+                lot.c[s]++; lot.n++;
+                if (s !== "C") {
+                    const g = lot.grid[day][slot];
+                    g.n++; if (s === "X" || s === "L") g.busy++; if (s === "X") g.full++;
+                }
+            });
+        });
+        Object.values(lots).forEach(l => {
+            const open = l.n - l.c.C;
+            l.busyShare = open ? (l.c.X + l.c.L / 2) / open : 0;
+        });
+        return Object.values(lots);
+    }
+
+    function barHtml(l) {
+        const parts = ["X", "L", "F", "C"].filter(k => l.c[k]).map(k =>
+            `<div style="flex:${l.c[k]};background:${COLORS[k]}" data-tip="${ST[k]}: ${l.c[k]} מתוך ${l.n} מדידות (${pct(l.c[k], l.n)}%)"></div>`);
+        const text = ["X", "L", "F", "C"].filter(k => l.c[k]).map(k => `${ST[k]} <b>${pct(l.c[k], l.n)}%</b>`).join(" · ");
+        return `<div class="bar" aria-hidden="true">${parts.join("")}</div><div class="pct">${text}</div>`;
+    }
+
+    function heatHtml(l) {
+        let head = `<tr><th class="day"></th>`;
+        for (let s = 0; s < SLOTS; s++) head += `<th scope="col">${String(s * 3).padStart(2, "0")}</th>`;
+        head += "</tr>";
+        const body = l.grid.map((row, d) => `<tr><th class="day" scope="row">${DAYS_SHORT[d]}</th>` + row.map((g, s) => {
+            const range = `בין ${String(s * 3).padStart(2, "0")}:00 ל־${String(s * 3 + 3).padStart(2, "0")}:00`;
+            if (!g.n) return `<td class="empty" data-tip="יום ${DAYS[d]} ${range}: אין מדידות" aria-label="יום ${DAYS[d]} ${range}: אין מדידות"></td>`;
+            const share = g.busy / g.n, step = Math.min(SEQ.length - 1, Math.floor(share * SEQ.length));
+            const tip = `יום ${DAYS[d]} ${range}: מלא או מעט מקומות ב־${g.busy} מתוך ${g.n} מדידות` + (g.full ? ` (מלא: ${g.full})` : "");
+            return `<td class="${step >= 3 ? "dark" : ""}" style="background:var(${SEQ[step]})" data-tip="${tip}" aria-label="${tip}">${g.n}</td>`;
+        }).join("") + "</tr>").join("");
+        return `<table class="heat" aria-label="תפוסה לפי יום ושעה"><thead>${head}</thead><tbody>${body}</tbody></table>
+            <div class="heatlegend"><span>אחוז המדידות שבהן החניון היה מלא או עם מעט מקומות:</span>
+            <span class="range"><span>0%</span><span class="scale">${SEQ.map(v => `<i style="background:var(${v})"></i>`).join("")}</span><span>100%</span></span>
+            <span>· המספר במשבצת = כמה מדידות יש בה</span></div>`;
+    }
+
+    let LOTS = [];
+    function render() {
+        const q = document.getElementById("q").value.trim();
+        const sort = document.getElementById("sort").value;
+        let list = LOTS.filter(l => !q || l.name.includes(q));
+        list.sort(sort === "name" ? (a, b) => a.name.localeCompare(b.name, "he") : (a, b) => b.busyShare - a.busyShare || a.name.localeCompare(b.name, "he"));
+        document.getElementById("list").innerHTML = list.length ? list.map(l => `
+            <details class="lot" data-code="${esc(l.code)}">
+                <summary><div class="row1"><span class="name">${esc(l.name)}</span><span class="n">${l.n} מדידות</span></div>${barHtml(l)}</summary>
+                <div class="detail"></div>
+            </details>`).join("") : `<div class="msg">לא נמצאו חניונים</div>`;
+    }
+
+    document.getElementById("list").addEventListener("toggle", e => {
+        const det = e.target;
+        if (det.open && !det.querySelector(".heat")) {
+            const l = LOTS.find(x => x.code === det.dataset.code);
+            det.querySelector(".detail").innerHTML = heatHtml(l);
+        }
+    }, true);
+    document.getElementById("q").addEventListener("input", render);
+    document.getElementById("sort").addEventListener("change", render);
+
+    // חלונית מידע במעבר עכבר או בנגיעה
+    const tip = document.getElementById("tip");
+    function showTip(e) {
+        const t = e.target.closest("[data-tip]");
+        if (!t) { tip.style.display = "none"; return; }
+        tip.textContent = t.dataset.tip;
+        tip.style.display = "block";
+        const r = t.getBoundingClientRect();
+        let x = r.left + r.width / 2 - tip.offsetWidth / 2, y = r.top - tip.offsetHeight - 8;
+        x = Math.max(6, Math.min(innerWidth - tip.offsetWidth - 6, x));
+        if (y < 6) y = r.bottom + 8;
+        tip.style.left = x + "px"; tip.style.top = y + "px";
+    }
+    document.addEventListener("mouseover", showTip);
+    document.addEventListener("click", e => { if (e.target.closest(".heat td, .bar div")) showTip(e); });
+    document.addEventListener("scroll", () => { tip.style.display = "none"; }, { passive: true });
+
+    Promise.all([loadCsv(), loadNames()]).then(([rows, names]) => {
+        if (!rows.length) { document.getElementById("list").innerHTML = `<div class="msg">לא הצלחנו לטעון את הנתונים. נסו שוב מאוחר יותר.</div>`; return; }
+        LOTS = build(rows, names);
+        const first = rows[0].time, last = rows[rows.length - 1].time;
+        const fmt = t => `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(2, 4)}`;
+        const days = Math.max(1, Math.round((Date.parse(last + ":00Z") - Date.parse(first + ":00Z")) / 864e5));
+        const sometimesFull = LOTS.filter(l => l.c.X + l.c.L > 0).length;
+        document.getElementById("tiles").innerHTML = [
+            [rows.length, "מדידות"],
+            [`${fmt(first)}–${fmt(last)}`, `תקופה (${days} ימים)`],
+            [LOTS.length, "חניונים עם חיישן"],
+            [sometimesFull, "היו לפחות פעם מלאים או עם מעט מקומות"]
+        ].map(([v, k]) => `<div class="tile"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
+        if (rows.length / days >= 30) document.getElementById("fewNote").hidden = true;
+        render();
+    });
+})();
+</script>
+</body>
+</html>
