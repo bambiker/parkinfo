@@ -3,8 +3,10 @@
 # הנתונים בענף נפרד, כדי שכל איסוף לא יפרסם מחדש את האתר.
 #
 # GitHub מריץ פעולות מתוזמנות רק כמה פעמים ביום, ולא בזמן קבוע. לכן כל הרצה נשארת פעילה
-# כ-5.5 שעות ואוספת כל 15 דקות. הרצה מתוזמנת שמגיעה בזמן שהרצה אחרת פעילה מחכה בתור
-# (concurrency), ומתחילה כשהקודמת מסתיימת, כך שהאיסוף כמעט רציף.
+# כ-5.5 שעות ואוספת כל 15 דקות, ובסוף מפעילה בעצמה את ההרצה הבאה (workflow_dispatch),
+# כך שהאיסוף רציף. התזמון נשאר רק כגיבוי, אם השרשרת נקטעת.
+# הרצה שמגיעה בזמן שהרצה אחרת פעילה מחכה בתור (concurrency), ולכן תמיד רצה רק שרשרת אחת.
+# לעצירת האיסוף: Actions > איסוף תפוסת חניונים > ... > Disable workflow.
 name: איסוף תפוסת חניונים
 
 on:
@@ -14,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: collect-occupancy
@@ -67,3 +70,8 @@ jobs:
           done
           # אם אף איסוף לא הצליח בכל ההרצה, ההרצה מסומנת כנכשלת (ומגיע מייל)
           [ "$ok" = 1 ]
+      - name: הפעלת ההרצה הבאה
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/collect-occupancy.yml/dispatches" -f ref=main
