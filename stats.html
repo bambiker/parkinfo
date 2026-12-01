@@ -34,6 +34,9 @@
     .intro { color: var(--muted); margin: 0 0 12px; }
     .note { background: #fff7e0; border: 1px solid #f0d58a; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 15px; }
     .note p { margin: 4px 0; }
+    .last { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; font-size: 15px; }
+    .last.stale { background: #fdecea; border-color: #f3b3ad; }
+    .last .w { color: #a3271c; font-weight: 500; }
     .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
     .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
     .tile .v { font-size: 24px; font-weight: 700; }
@@ -92,6 +95,7 @@
     <p id="fewNote">בינתיים יש מעט מדידות, ולא בשעות קבועות, ולכן הנתונים עדיין חלקיים. ליד כל חניון ובכל משבצת כתוב על כמה מדידות הם מבוססים.</p>
 </div>
 
+<div class="last" id="lastRow" hidden></div>
 <div class="tiles" id="tiles"></div>
 
 <div class="controls">
@@ -300,6 +304,21 @@
         if (!rows.length) { document.getElementById("list").innerHTML = `<div class="msg">לא הצלחנו לטעון את הנתונים. נסו שוב מאוחר יותר.</div>`; return; }
         LOTS = build(rows, names);
         const first = rows[0].time, last = rows[rows.length - 1].time;
+        // מדידה אחרונה. השעות שמורות בשעון ישראל, ולכן משווים לשעה הנוכחית בישראל באותה שיטה
+        (function () {
+            const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jerusalem", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+                .formatToParts(new Date()).map(x => [x.type, x.value]));
+            const nowWall = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+            const lastMs = Date.parse(last + ":00Z"), ageMin = Math.round((nowWall - lastMs) / 60000);
+            const today = `${p.year}-${p.month}-${p.day}`, yest = new Date(nowWall - 864e5).toISOString().slice(0, 10);
+            const day = last.slice(0, 10) === today ? "היום" : last.slice(0, 10) === yest ? "אתמול" : `ב־${last.slice(8, 10)}.${last.slice(5, 7)}.${last.slice(2, 4)}`;
+            const ago = ageMin < 60 ? `לפני ${Math.max(0, ageMin)} דקות` : ageMin < 48 * 60 ? `לפני ${Math.round(ageMin / 60)} שעות` : `לפני ${Math.round(ageMin / 1440)} ימים`;
+            const box = document.getElementById("lastRow");
+            box.innerHTML = `<b>מדידה אחרונה:</b> ${day} ב־${last.slice(11, 16)} (${ago})` +
+                (ageMin > 60 ? `<br><span class="w">⚠ האיסוף כנראה נעצר: בדרך כלל נשמרת מדידה כל 15 דקות.</span>` : "");
+            box.classList.toggle("stale", ageMin > 60);
+            box.hidden = false;
+        })();
         const fmt = t => `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(2, 4)}`;
         const days = Math.max(1, Math.round((Date.parse(last + ":00Z") - Date.parse(first + ":00Z")) / 864e5));
         const sometimesFull = LOTS.filter(l => l.c.X + l.c.L > 0).length;
