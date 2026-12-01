@@ -90,8 +90,8 @@
 
 <h2>המחיר הממוצע לאורך הזמן</h2>
 <div class="card">
-    <h3>מדד מחירים: אותם חניונים</h3>
-    <div class="sub">כמה השתנו המחירים של החניונים שכבר היו במפה, בלי השפעה של חניונים שנוספו. 100 = המחירים בתחילת המדידה. שינוי של יותר מפי 3 בחניון אחד (בדרך כלל שינוי באופן הרישום, למשל מחיר יומי שהפך ל־24 שעות כפול המחיר לשעה) לא נכנס למדד.</div>
+    <h3>כמה עלו המחירים (באחוזים): אותם חניונים</h3>
+    <div class="sub">כמה השתנו המחירים של החניונים שכבר היו במפה, בלי השפעה של חניונים שנוספו. 0% = המחירים בתחילת המדידה. שינוי של יותר מפי 3 בחניון אחד (בדרך כלל שינוי באופן הרישום, למשל מחיר יומי שהפך ל־24 שעות כפול המחיר לשעה) לא נכנס למדד.</div>
     <div class="legend"><span><i class="key" style="background:var(--s1)"></i>מחיר לשעה</span><span><i class="key" style="background:var(--s2)"></i>מחיר ליום</span></div>
     <div class="chart" id="chIndex"></div>
 </div>
@@ -169,6 +169,20 @@
             g += `<text x="${X(d.getTime())}" y="${H - 8}" text-anchor="middle">${lbl}</text>`;
         });
         g += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="#c5cbd3" stroke-width="1"/></g>`;
+        // כותרת בתוך הגרף, ותוויות בסוף כל קו (הערך האחרון)
+        let labels = "";
+        if (opts.title) labels += `<text x="${m.l + 8}" y="${m.t + 14}" font-size="13" font-weight="500" fill="var(--text)" font-family="Rubik, Arial, sans-serif" direction="rtl" text-anchor="end">${esc(opts.title)}</text>`;
+        if (opts.endLabels) {
+            const ends = series.map((s, k) => {
+                for (let i = points.length - 1; i >= 0; i--) if (points[i].values[k] != null) return { k, v: points[i].values[k] };
+                return null;
+            }).filter(Boolean).sort((a, b) => b.v - a.v);
+            let lastY = -Infinity;
+            ends.forEach(e => {
+                let y = Y(e.v) + 4; if (y - lastY < 14) y = lastY + 14; lastY = y;
+                labels += `<text x="${W - m.r - 6}" y="${y - 8}" font-size="12" font-weight="700" fill="var(--text)" text-anchor="end" font-family="Rubik, Arial, sans-serif">${esc(series[e.k].fmt(e.v))}</text>`;
+            });
+        }
         // קווים (מדרגות: המחיר נשאר עד העדכון הבא)
         const paths = series.map((s, k) => {
             let dPath = "", prev = null;
@@ -180,7 +194,7 @@
             });
             return `<path d="${dPath}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
         }).join("");
-        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(opts.label || "")}">${g}${paths}
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(opts.label || "")}">${g}${paths}${labels}
             <line class="xh" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="#8a8f98" stroke-width="1" visibility="hidden"/>
             ${series.map((s, k) => `<circle class="dot${k}" r="4" fill="${s.color}" stroke="#fff" stroke-width="2" visibility="hidden"/>`).join("")}
             <rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/></svg>`;
@@ -202,7 +216,7 @@
                 if (p.values[k] == null) return;
                 const row = document.createElement("div"); row.className = "r";
                 const key = document.createElement("i"); key.className = "key"; key.style.background = s.color;
-                const b = document.createElement("b"); b.textContent = s.fmt(p.values[k]);
+                const b = document.createElement("b"); b.dir = "ltr"; b.textContent = s.fmt(p.values[k]);
                 const name = document.createElement("span"); name.textContent = s.name;
                 row.append(key, b, name); tip.appendChild(row);
             });
@@ -251,7 +265,7 @@
         const det = e.target; if (!det.open || det.querySelector("table")) return;
         const l = LOTS[+det.dataset.i];
         det.querySelector(".detail").innerHTML = `<table class="hist"><thead><tr><th>מתאריך</th><th>מחיר לשעה</th><th>מחיר ליום</th></tr></thead><tbody>` +
-            l.history.map(h => `<tr><td>${fmtDate(h.d)}</td><td>${esc(h.h || "—")}</td><td>${esc(h.dl || "—")}</td></tr>`).join("") +
+            l.history.slice().reverse().map(h => `<tr><td>${fmtDate(h.d)}</td><td>${esc(h.h || "—")}</td><td>${esc(h.dl || "—")}</td></tr>`).join("") +
             `</tbody></table><p style="margin:8px 0 0;font-size:14px"><a href="${esc(l.url)}" target="_blank" rel="noopener">האתר של החניון</a></p>`;
     }, true);
     ["q", "onlyChanged", "sort"].forEach(id => document.getElementById(id).addEventListener(id === "q" ? "input" : "change", render));
@@ -273,11 +287,12 @@
             [`${lastIdx.id >= 100 ? "+" : ""}${Math.round(lastIdx.id - 100)}%`, `מדד המחיר ליום מאז ${fmtDate(avg[0].d)}`]
         ].map(([v, k]) => `<div class="tile"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
         const base = avg[0];
-        const idx = avg.map(a => ({ d: a.d, values: [+(a.ih / base.ih * 100).toFixed(1), +(a.id / base.id * 100).toFixed(1)] }));
+        const pctFmt = (v, digits) => (v > 0 ? "+" : "") + v.toFixed(digits) + "%";
+        const idx = avg.map(a => ({ d: a.d, values: [+(a.ih / base.ih * 100 - 100).toFixed(1), +(a.id / base.id * 100 - 100).toFixed(1)] }));
         lineChart(document.getElementById("chIndex"), idx, [
-            { name: "מחיר לשעה", color: "var(--s1)", fmt: v => v.toFixed(1) },
-            { name: "מחיר ליום", color: "var(--s2)", fmt: v => v.toFixed(1) }
-        ], { label: "מדד מחירים לאורך הזמן" });
+            { name: "מחיר לשעה", color: "var(--s1)", fmt: v => pctFmt(v, 1) },
+            { name: "מחיר ליום", color: "var(--s2)", fmt: v => pctFmt(v, 1) }
+        ], { label: "עלייה במחירים באחוזים לאורך הזמן", yfmt: v => pctFmt(v, 0), title: `עלייה במחיר מאז ${fmtDate(base.d)}`, endLabels: true });
         lineChart(document.getElementById("chHour"), avg.map(a => ({ d: a.d, note: a.nh + " חניונים", values: [a.h] })),
             [{ name: "ממוצע לשעה", color: "var(--s1)", fmt: v => v.toFixed(1) + " ₪" }], { label: "ממוצע המחיר לשעה", zero: true, yfmt: v => v + " ₪" });
         lineChart(document.getElementById("chDay"), avg.map(a => ({ d: a.d, note: a.nd + " חניונים", values: [a.dl] })),
