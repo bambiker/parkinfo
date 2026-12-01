@@ -1,0 +1,49 @@
+# בונה מחדש את price-history.json (לדף price-history.html) בכל שינוי ב-marker.json,
+# מכל הגרסאות של marker.json בהיסטוריה של git.
+name: היסטוריית מחירים
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "marker.json"
+      - "scripts/build-price-history.js"
+      - ".github/workflows/price-history.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-history
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: בניית הקובץ
+        run: node scripts/build-price-history.js
+      - name: שמירה
+        run: |
+          git add price-history.json
+          if git diff --cached --quiet; then
+            echo "אין שינוי"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "עדכון היסטוריית המחירים"
+          for i in 1 2 3; do
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+            git pull --rebase -q origin main || true
+          done
+          exit 1
