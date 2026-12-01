@@ -97,12 +97,12 @@
 </div>
 <div class="card">
     <h3>ממוצע המחיר לשעה</h3>
-    <div class="sub">ממוצע פשוט של כל החניונים עם קישור באותו זמן. משתנה גם כשחניונים נוספים למפה.</div>
+    <div class="sub">ממוצע פשוט של כל החניונים עם קישור באותו זמן. משתנה גם כשחניונים נוספים למפה: הקו האפור מתחת לגרף מראה כמה חניונים נכללו בממוצע בכל זמן.</div>
     <div class="chart" id="chHour"></div>
 </div>
 <div class="card">
     <h3>ממוצע המחיר ליום</h3>
-    <div class="sub">ממוצע פשוט של כל החניונים עם קישור באותו זמן. משתנה גם כשחניונים נוספים למפה.</div>
+    <div class="sub">ממוצע פשוט של כל החניונים עם קישור באותו זמן. משתנה גם כשחניונים נוספים למפה: הקו האפור מתחת לגרף מראה כמה חניונים נכללו בממוצע בכל זמן.</div>
     <div class="chart" id="chDay"></div>
 </div>
 
@@ -153,7 +153,7 @@
         const all = points.flatMap(p => p.values).filter(v => v != null);
         let ymin = Math.min(...all), ymax = Math.max(...all);
         if (opts.zero) ymin = 0;
-        const ticks = niceTicks(ymin, ymax, 4);
+        const ticks = niceTicks(ymin, ymax, 5);
         const y0 = ticks[0], y1 = ticks[ticks.length - 1];
         const X = v => m.l + (v - x0) / (x1 - x0 || 1) * (W - m.l - m.r);
         const Y = v => H - m.b - (v - y0) / (y1 - y0 || 1) * (H - m.t - m.b);
@@ -198,6 +198,23 @@
             <line class="xh" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="#8a8f98" stroke-width="1" visibility="hidden"/>
             ${series.map((s, k) => `<circle class="dot${k}" r="4" fill="${s.color}" stroke="#fff" stroke-width="2" visibility="hidden"/>`).join("")}
             <rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/></svg>`;
+        // פס קטן מתחת לגרף: כמה חניונים נכללו בממוצע בכל זמן (אותו ציר זמן, ציר Y נפרד)
+        if (opts.count) {
+            const cH = 64, ct = 14, cb = 6, cmax = Math.max(...opts.count), cmin = Math.min(...opts.count);
+            const CY = v => ct + (1 - (v - cmin) / (cmax - cmin || 1)) * (cH - ct - cb);
+            let dPath = "";
+            opts.count.forEach((v, i) => { const x = X(xs[i]), y = CY(v); dPath += i ? `H${x.toFixed(1)}V${y.toFixed(1)}` : `M${x.toFixed(1)},${y.toFixed(1)}`; });
+            dPath += `H${(W - m.r).toFixed(1)}`;
+            el.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 ${W} ${cH}" width="${W}" height="${cH}" aria-label="מספר החניונים בממוצע" style="margin-top:4px">
+                <g class="axis">
+                    <line x1="${m.l}" x2="${W - m.r}" y1="${CY(cmax)}" y2="${CY(cmax)}" stroke="var(--grid)"/>
+                    <line x1="${m.l}" x2="${W - m.r}" y1="${CY(cmin)}" y2="${CY(cmin)}" stroke="var(--grid)"/>
+                    <text x="${m.l - 6}" y="${CY(cmax) + 4}" text-anchor="end">${cmax}</text>
+                    <text x="${m.l - 6}" y="${CY(cmin) + 4}" text-anchor="end">${cmin}</text>
+                </g>
+                <text x="${m.l + 8}" y="11" font-size="12" fill="var(--muted)" font-family="Rubik, Arial, sans-serif" direction="rtl" text-anchor="end">מספר החניונים בממוצע</text>
+                <path d="${dPath}" fill="none" stroke="#8a8f98" stroke-width="2" stroke-linejoin="round"/></svg>`);
+        }
         const svg = el.querySelector("svg"), xh = svg.querySelector(".xh");
         function move(ev) {
             const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
@@ -294,9 +311,9 @@
             { name: "מחיר ליום", color: "var(--s2)", fmt: v => pctFmt(v, 1) }
         ], { label: "עלייה במחירים באחוזים לאורך הזמן", yfmt: v => pctFmt(v, 0), title: `עלייה במחיר מאז ${fmtDate(base.d)}`, endLabels: true });
         lineChart(document.getElementById("chHour"), avg.map(a => ({ d: a.d, note: a.nh + " חניונים", values: [a.h] })),
-            [{ name: "ממוצע לשעה", color: "var(--s1)", fmt: v => v.toFixed(1) + " ₪" }], { label: "ממוצע המחיר לשעה", zero: true, yfmt: v => v + " ₪" });
+            [{ name: "ממוצע לשעה", color: "var(--s1)", fmt: v => v.toFixed(1) + " ₪" }], { label: "ממוצע המחיר לשעה", count: avg.map(a => a.nh), yfmt: v => v + " ₪" });
         lineChart(document.getElementById("chDay"), avg.map(a => ({ d: a.d, note: a.nd + " חניונים", values: [a.dl] })),
-            [{ name: "ממוצע ליום", color: "var(--s2)", fmt: v => v.toFixed(0) + " ₪" }], { label: "ממוצע המחיר ליום", zero: true, yfmt: v => v + " ₪" });
+            [{ name: "ממוצע ליום", color: "var(--s2)", fmt: v => v.toFixed(0) + " ₪" }], { label: "ממוצע המחיר ליום", count: avg.map(a => a.nd), yfmt: v => v + " ₪" });
         render();
     }).catch(() => { document.getElementById("list").innerHTML = `<div class="msg">לא הצלחנו לטעון את הנתונים</div>`; });
 })();
