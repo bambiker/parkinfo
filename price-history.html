@@ -163,9 +163,12 @@
         const start = new Date(x0), months = [];
         for (let d = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 1)); d.getTime() <= x1; d.setUTCMonth(d.getUTCMonth() + 1)) months.push(new Date(d));
         const every = Math.ceil(months.length / Math.max(3, Math.floor(W / 95)));
+        let shownYear = null;
         months.forEach((d, i) => {
             if (i % every) return;
-            const lbl = d.getUTCMonth() === 0 || i === 0 ? `${MONTHS[d.getUTCMonth()]} ${String(d.getUTCFullYear()).slice(2)}` : MONTHS[d.getUTCMonth()];
+            // השנה נכתבת בתווית הראשונה ובכל פעם שהיא מתחלפת
+            const yr = d.getUTCFullYear(), lbl = yr !== shownYear ? `${MONTHS[d.getUTCMonth()]} ${String(yr).slice(2)}` : MONTHS[d.getUTCMonth()];
+            shownYear = yr;
             g += `<text x="${X(d.getTime())}" y="${H - 8}" text-anchor="middle">${lbl}</text>`;
         });
         g += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="#c5cbd3" stroke-width="1"/></g>`;
@@ -293,8 +296,8 @@
 
     fetch("price-history.json", { cache: "no-cache" }).then(r => r.json()).then(data => {
         LOTS = data.lots.map((l, i) => ({ ...l, i, name: l.name || "(בלי שם)", c: changeOf(l) }));
-        // הממוצע: מהנקודה שבה היו לפחות 20 חניונים עם מחיר (לפני כן הממוצע לא מייצג)
-        const avg = data.average.filter((a, i, arr) => arr.slice(0, i + 1).some(x => x.nh >= 20));
+        // הממוצע: מהנקודה שבה היו לפחות 100 חניונים עם מחיר (לפני כן הממוצע לא מייצג)
+        const avg = data.average.filter((a, i, arr) => arr.slice(0, i + 1).some(x => x.nh >= 100));
         const changed = LOTS.filter(l => l.history.length > 1).length;
         const lastIdx = avg[avg.length - 1];
         document.getElementById("tiles").innerHTML = [
