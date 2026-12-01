@@ -153,7 +153,7 @@
         const all = points.flatMap(p => p.values).filter(v => v != null);
         let ymin = Math.min(...all), ymax = Math.max(...all);
         if (opts.zero) ymin = 0;
-        const ticks = niceTicks(ymin, ymax, 4);
+        const ticks = niceTicks(ymin, ymax, 5);
         const y0 = ticks[0], y1 = ticks[ticks.length - 1];
         const X = v => m.l + (v - x0) / (x1 - x0 || 1) * (W - m.l - m.r);
         const Y = v => H - m.b - (v - y0) / (y1 - y0 || 1) * (H - m.t - m.b);
@@ -294,9 +294,9 @@
             { name: "מחיר ליום", color: "var(--s2)", fmt: v => pctFmt(v, 1) }
         ], { label: "עלייה במחירים באחוזים לאורך הזמן", yfmt: v => pctFmt(v, 0), title: `עלייה במחיר מאז ${fmtDate(base.d)}`, endLabels: true });
         lineChart(document.getElementById("chHour"), avg.map(a => ({ d: a.d, note: a.nh + " חניונים", values: [a.h] })),
-            [{ name: "ממוצע לשעה", color: "var(--s1)", fmt: v => v.toFixed(1) + " ₪" }], { label: "ממוצע המחיר לשעה", zero: true, yfmt: v => v + " ₪" });
+            [{ name: "ממוצע לשעה", color: "var(--s1)", fmt: v => v.toFixed(1) + " ₪" }], { label: "ממוצע המחיר לשעה", yfmt: v => v + " ₪" });
         lineChart(document.getElementById("chDay"), avg.map(a => ({ d: a.d, note: a.nd + " חניונים", values: [a.dl] })),
-            [{ name: "ממוצע ליום", color: "var(--s2)", fmt: v => v.toFixed(0) + " ₪" }], { label: "ממוצע המחיר ליום", zero: true, yfmt: v => v + " ₪" });
+            [{ name: "ממוצע ליום", color: "var(--s2)", fmt: v => v.toFixed(0) + " ₪" }], { label: "ממוצע המחיר ליום", yfmt: v => v + " ₪" });
         render();
     }).catch(() => { document.getElementById("list").innerHTML = `<div class="msg">לא הצלחנו לטעון את הנתונים</div>`; });
 })();
