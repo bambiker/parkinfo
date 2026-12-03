@@ -15494,5 +15494,52 @@
         "free": true
       }
     ]
+  },
+  {
+    "lat": 32.073074,
+    "lng": 34.783739,
+    "color": "violet",
+    "note": "לסקוב",
+    "url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=119",
+    "hourly": "24",
+    "daily": "576",
+    "imageUrl": null,
+    "dateTime": "2026-12-03T18:48:35.000Z",
+    "tariff": [
+      {
+        "label": "שבת וחג, כניסה חד פעמית",
+        "days": "ש",
+        "entry": "06:00-06:00",
+        "flat": 36,
+        "until": "06:00",
+        "grace": 15
+      },
+      {
+        "label": "ראשון עד שישי, יום (06:00–18:00)",
+        "days": "א-ו",
+        "entry": "06:00-18:00",
+        "hour": 24,
+        "grace": 15
+      },
+      {
+        "label": "ראשון עד שישי, ערב ולילה, כניסה חד פעמית",
+        "days": "א-ו",
+        "entry": "18:00-06:00",
+        "flat": 36,
+        "until": "06:00",
+        "grace": 15
+      }
+    ],
+    "discounts": [
+      {
+        "who": "resident:תל אביב-יפו",
+        "percent": 75
+      },
+      {
+        "who": "wheelchair",
+        "label": "תג נכה – כסא גלגלים, חינם",
+        "free": true
+      }
+    ]
   }
 ]
