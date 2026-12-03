@@ -166,12 +166,21 @@
             }));
     }
 
+    // שמות: מהמפה (marker.json), ולחניונים שלא במפה - השם אצל העירייה (שכבת "חניוני אחוזות החוף")
+    const AHUZOT_NAMES = "https://gisn.tel-aviv.gov.il/arcgis/rest/services/IView2/MapServer/970/query" +
+        "?where=1%3D1&outFields=code_achoza,shem_chenyon&returnGeometry=false&f=json";
     function loadNames() {
-        return fetch("marker.json").then(r => r.json()).then(list => {
+        const map = fetch("marker.json").then(r => r.json()).then(list => {
             const names = {};
             list.forEach(m => { if (m.ahuzot) names[m.ahuzot] = m.note; });
             return names;
         }).catch(() => ({}));
+        const city = fetch(AHUZOT_NAMES).then(r => r.json()).then(d => {
+            const names = {};
+            (d.features || []).forEach(f => { const a = f.attributes || {}; if (a.code_achoza != null && a.shem_chenyon) names[a.code_achoza] = a.shem_chenyon.trim(); });
+            return names;
+        }).catch(() => ({}));
+        return Promise.all([map, city]).then(([m, c]) => ({ map: m, city: c }));
     }
 
     function build(rows, names) {
@@ -183,7 +192,7 @@
             Object.entries(statuses).forEach(([code, s]) => {
                 if (EXCLUDE.has(code)) return;
                 const lot = lots[code] || (lots[code] = {
-                    code, name: names[code] || `חניון אחוזות החוף מס' ${code} (לא במפה)`, inMap: !!names[code],
+                    code, name: names.map[code] || (names.city[code] ? `${names.city[code]} (אחוזות החוף, לא במפה)` : `חניון אחוזות החוף מס' ${code} (לא במפה)`), inMap: !!names.map[code],
                     c: { F: 0, L: 0, X: 0, C: 0 }, n: 0,
                     grid: Array.from({ length: 7 }, () => Array.from({ length: SLOTS }, () => ({ n: 0, busy: 0, full: 0 }))),
                     hours: Array.from({ length: SLOTS }, () => ({ n: 0, busy: 0 }))

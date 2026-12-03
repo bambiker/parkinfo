@@ -1534,6 +1534,7 @@
     "url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=21",
     "hourly": "36",
     "daily": "36",
+    "ahuzot": 26,
     "imageUrl": null,
     "dateTime": "2026-11-09T14:21:45.000Z",
     "tariff": [
@@ -2847,10 +2848,11 @@
     "lat": 32.06130699345574,
     "lng": 34.78170040367011,
     "color": "violet",
-    "note": "הצפירה אחוזת החוף",
+    "note": "הצפירה 2 אחוזת החוף",
     "url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=20",
     "hourly": "36",
     "daily": "36",
+    "ahuzot": 33,
     "imageUrl": null,
     "dateTime": "2026-11-09T14:21:45.000Z",
     "tariff": [
@@ -3629,6 +3631,7 @@
     "url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=95",
     "hourly": "49",
     "daily": "49",
+    "ahuzot": 64,
     "imageUrl": null,
     "dateTime": "2026-11-09T14:21:45.000Z",
     "tariff": [
@@ -15177,5 +15180,137 @@
     "imageUrl": "https://i.imgur.com/NSuKOnw.jpeg",
     "dateTime": "2026-11-22T15:14:45.931Z",
     "photoTime": "2026-11-22T17:14:33"
+  },
+  {
+    "lat": 32.0609011,
+    "lng": 34.7821999,
+    "color": "violet",
+    "note": "הצפירה 1 אחוזת החוף",
+    "url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=19",
+    "hourly": "36",
+    "daily": "36",
+    "ahuzot": 32,
+    "imageUrl": null,
+    "dateTime": "2026-12-03T17:16:24.000Z",
+    "tariff": [
+      {
+        "label": "כניסה חד פעמית, ל־24 שעות",
+        "flat": 36,
+        "hours": 24,
+        "grace": 15
+      }
+    ],
+    "discounts": [
+      {
+        "who": "resident:תל אביב-יפו",
+        "percent": 75
+      },
+      {
+        "who": "wheelchair",
+        "label": "תג נכה – כסא גלגלים, חינם",
+        "free": true
+      }
+    ]
+  },
+  {
+    "lat": 32.0707019,
+    "lng": 34.796,
+    "color": "violet",
+    "note": "סוללים",
+    "url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=140",
+    "hourly": "24",
+    "daily": "576",
+    "ahuzot": 19,
+    "imageUrl": null,
+    "dateTime": "2026-12-03T17:16:24.000Z",
+    "tariff": [
+      {
+        "label": "שבת, כניסה חד פעמית",
+        "days": "ש",
+        "entry": "07:00-07:00",
+        "flat": 36,
+        "until": "07:00",
+        "grace": 15
+      },
+      {
+        "label": "שישי, יום (07:00–16:00)",
+        "days": "ו",
+        "entry": "07:00-16:00",
+        "hour": 24,
+        "grace": 15
+      },
+      {
+        "label": "שישי, ערב ולילה, כניסה חד פעמית",
+        "days": "ו",
+        "entry": "16:00-07:00",
+        "flat": 36,
+        "until": "07:00",
+        "grace": 15
+      },
+      {
+        "label": "ראשון עד חמישי, יום (07:00–21:00)",
+        "days": "א-ה",
+        "entry": "07:00-21:00",
+        "hour": 24,
+        "grace": 15
+      },
+      {
+        "label": "ראשון עד חמישי, לילה, כניסה חד פעמית",
+        "days": "א-ה",
+        "entry": "21:00-07:00",
+        "flat": 36,
+        "until": "07:00",
+        "grace": 15
+      }
+    ],
+    "discounts": [
+      {
+        "who": "resident:תל אביב-יפו",
+        "percent": 75
+      },
+      {
+        "who": "wheelchair",
+        "label": "תג נכה – כסא גלגלים, חינם",
+        "free": true
+      }
+    ]
+  },
+  {
+    "lat": 32.057896,
+    "lng": 34.758,
+    "color": "violet",
+    "note": "גולדמן",
+    "url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=124",
+    "hourly": "24",
+    "daily": "576",
+    "ahuzot": 41,
+    "imageUrl": null,
+    "dateTime": "2026-12-03T17:16:24.000Z",
+    "tariff": [
+      {
+        "label": "יום (07:00–21:00)",
+        "entry": "07:00-21:00",
+        "hour": 24,
+        "grace": 15
+      },
+      {
+        "label": "לילה, כניסה חד פעמית",
+        "entry": "21:00-07:00",
+        "flat": 36,
+        "until": "07:00",
+        "grace": 15
+      }
+    ],
+    "discounts": [
+      {
+        "who": "resident:תל אביב-יפו",
+        "percent": 75
+      },
+      {
+        "who": "wheelchair",
+        "label": "תג נכה – כסא גלגלים, חינם",
+        "free": true
+      }
+    ]
   }
 ]
