@@ -57,6 +57,24 @@
         #mapWrap { position: relative; height: calc(100vh - 76px); height: calc(100dvh - 76px); min-height: 480px; }
         #map { position: absolute; inset: 0; }
         .map-overlay { position: absolute; z-index: 1000; pointer-events: none; }
+        /* חניונים קרובים לתוצאת החיפוש */
+        .near-sheet { left: 12px; right: 12px; bottom: 88px; max-width: 560px; background: #fff; border-radius: 16px; box-shadow: var(--shadow);
+            display: flex; flex-direction: column; max-height: 38vh; }
+        .near-sheet[hidden] { display: none; }
+        .near-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px 6px; }
+        .near-title { flex: 1; min-width: 0; font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: none; border: none; padding: 0; text-align: right; color: var(--text); font-family: inherit; cursor: pointer; }
+        .near-sort { display: flex; border: 1px solid #d5d9df; border-radius: 14px; overflow: hidden; flex: none; }
+        .near-sort button { border: none; background: #fff; font: inherit; font-size: 13px; padding: 3px 10px; cursor: pointer; color: var(--text); }
+        .near-sort button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+        .near-sub { padding: 0 12px 6px; font-size: 12px; color: var(--muted); }
+        .near-list { list-style: none; margin: 0; padding: 0 0 6px; overflow-y: auto; }
+        .near-list li button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; border: none; border-top: 1px solid #eef0f3; background: none; font: inherit; text-align: right; cursor: pointer; color: var(--text); }
+        .near-list li button:hover { background: #f5f7fa; }
+        .near-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; box-sizing: border-box; }
+        .near-name { flex: 1; min-width: 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .near-name small { display: block; color: var(--muted); font-size: 12px; }
+        .near-price { font-weight: 700; font-size: 15px; white-space: nowrap; }
+        .near-sheet.min .near-sub, .near-sheet.min .near-list { display: none; }
         .map-overlay > *, .legend { pointer-events: auto; }
         .map-top { top: 12px; left: 12px; right: 12px; display: flex; flex-direction: column; gap: 8px; }
         .map-top .map-row { pointer-events: none; }
@@ -325,6 +343,21 @@
         <label class="opt"><input type="checkbox" id="dDisabled" onchange="saveProfile()"> תג נכה</label>
         <label class="opt"><input type="checkbox" id="dWheelchair" onchange="saveProfile()"> תג נכה – כסא גלגלים</label>
         <div class="legend-note">במצב "מותאם" המחיר מחושב עם ההנחה הזולה שמתאימה לך, בחניונים שידוע לנו שיש בהם הנחה כזו. ההגדרות נשמרות רק במכשיר הזה.</div>
+    </div>
+
+    <div id="nearSheet" class="map-overlay near-sheet" hidden aria-label="חניונים קרובים">
+        <div class="near-head">
+            <button id="nearTitle" class="near-title" onclick="toggleNearMin()" aria-expanded="true"></button>
+            <div class="near-sort" role="group" aria-label="מיון">
+                <button id="nearSortDist" onclick="setNearSort('dist')" aria-pressed="true">הכי קרוב</button>
+                <button id="nearSortPrice" onclick="setNearSort('price')" aria-pressed="false">הכי זול</button>
+            </div>
+            <button class="icon-btn" onclick="closeNear()" aria-label="סגירת הרשימה">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+            </button>
+        </div>
+        <div id="nearSub" class="near-sub"></div>
+        <ul id="nearList" class="near-list"></ul>
     </div>
 
     <div class="map-overlay map-bottom">
@@ -693,7 +726,9 @@ function fillPlanDays() {
 function popupLayout() {
     const wrap = document.getElementById("mapWrap").getBoundingClientRect();
     const top = document.querySelector(".map-top").getBoundingClientRect().bottom - wrap.top + 12;
-    const bottom = wrap.bottom - document.querySelector(".map-bottom").getBoundingClientRect().top + 12;
+    const sheet = document.getElementById("nearSheet");
+    const lowest = sheet && !sheet.hidden ? sheet : document.querySelector(".map-bottom");
+    const bottom = wrap.bottom - lowest.getBoundingClientRect().top + 12;
     return {
         autoPanPaddingTopLeft: [20, Math.round(top)],
         autoPanPaddingBottomRight: [20, Math.round(bottom)],
@@ -999,6 +1034,7 @@ function loadLiveStatus() {
             if (open) open.marker.getPopup().update(); // בונה מחדש את התוכן, כולל הסטטוס
             // הטבעת סביב החניונים במפה
             markers.forEach(m => { if (m.data.ahuzot) m.marker.setIcon(getPriceIcon(m.data)); });
+            renderNear(); // הסטטוס החי ברשימת החניונים הקרובים
         })
         .catch(() => {}); // בלי סטטוס חי, הכול ממשיך לעבוד
 }
@@ -1493,6 +1529,98 @@ function showImageModal(imageSrc) {
     modal.style.display = 'block';
 }
 
+// ===== חניונים קרובים לתוצאת החיפוש =====
+const NEAR_RADIUS = 2000, NEAR_MAX = 15;
+let nearState = null; // { lat, lng, label, sort }
+
+function distM(lat1, lng1, lat2, lng2) {
+    const R = 6371000, toR = Math.PI / 180;
+    const a = Math.sin((lat2 - lat1) * toR / 2) ** 2 + Math.cos(lat1 * toR) * Math.cos(lat2 * toR) * Math.sin((lng2 - lng1) * toR / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(a));
+}
+// מחיר לפי התצוגה שנבחרה: { text, value } (value למיון; Infinity = לא ידוע)
+function nearPrice(data) {
+    if (data.color === "black") return { text: "חינם", value: 0 };
+    if (data.color === "grey") return { text: "חינם ברחוב", value: 0 };
+    if (priceMode() === "plan") {
+        const r = planCost(data);
+        if (!r || r.error) return { text: data.tariff && r && r.error ? "סגור" : "—", value: Infinity };
+        if (r.total === 0) return { text: "חינם", value: 0 };
+        return { text: (r.approximate ? "~" : "") + Math.round(r.total) + " ₪", value: r.total };
+    }
+    const v = parseFloat(String(priceMode() === "hourly" ? data.hourly : data.daily).replace(/[^\d.]/g, ""));
+    return isFinite(v) && v > 0 ? { text: v + " ₪", value: v } : { text: "—", value: Infinity };
+}
+function fmtDist(m) {
+    const walk = Math.max(1, Math.round(m * 1.25 / 80)); // קו אווירי, בערך 80 מ' לדקה עם תוספת לפיתולי הדרך
+    return (m < 1000 ? Math.round(m / 10) * 10 + " מ'" : (m / 1000).toFixed(1) + " ק\"מ") + ` · ${walk} דק' הליכה`;
+}
+function showNear(lat, lng, label) {
+    nearState = { lat, lng, label, sort: nearState ? nearState.sort : "dist" };
+    const sheet = document.getElementById("nearSheet");
+    sheet.hidden = false; sheet.classList.remove("min");
+    document.getElementById("nearTitle").setAttribute("aria-expanded", "true");
+    renderNear();
+    updatePopupLayout();
+}
+function renderNear() {
+    if (!nearState) return;
+    const { lat, lng, label, sort } = nearState;
+    let rows = markers
+        .filter(m => m.data.color !== "red")
+        .map(m => { const ll = m.marker.getLatLng(); return { m, d: distM(lat, lng, ll.lat, ll.lng) }; })
+        .filter(r => r.d <= NEAR_RADIUS)
+        .map(r => ({ ...r, p: nearPrice(r.m.data) }));
+    rows.sort(sort === "price" ? (a, b) => a.p.value - b.p.value || a.d - b.d : (a, b) => a.d - b.d);
+    rows = rows.slice(0, NEAR_MAX);
+    document.getElementById("nearTitle").textContent = `חניונים ליד ${label}`;
+    const plan = priceMode() === "plan" ? currentPlan() : null;
+    document.getElementById("nearSub").textContent = rows.length
+        ? (plan ? `מחיר ל${formatDuration(plan.minutes)}, ${formatWhen(plan.start)}` : priceMode() === "hourly" ? "מחיר לשעה" : "מחיר ליום") + ` · עד ${NEAR_RADIUS / 1000} ק"מ`
+        : `אין חניונים במפה ברדיוס ${NEAR_RADIUS / 1000} ק"מ`;
+    const list = document.getElementById("nearList");
+    list.textContent = "";
+    rows.forEach(r => {
+        const li = document.createElement("li"), b = document.createElement("button");
+        const dot = document.createElement("span"); dot.className = "near-dot";
+        dot.style.background = MARKER_COLORS[r.m.data.color] || r.m.data.color;
+        const live = currentLive(r.m.data);
+        if (live) dot.style.border = `3px solid ${live.color}`;
+        const name = document.createElement("span"); name.className = "near-name";
+        name.textContent = r.m.data.note || "חניון";
+        const sub = document.createElement("small"); sub.textContent = fmtDist(r.d) + (live ? ` · ${live.text}` : "");
+        name.appendChild(sub);
+        const price = document.createElement("span"); price.className = "near-price"; price.textContent = r.p.text;
+        b.append(dot, name, price);
+        b.onclick = () => {
+            document.getElementById("nearSheet").classList.add("min");
+            document.getElementById("nearTitle").setAttribute("aria-expanded", "false");
+            updatePopupLayout();
+            map.setView(r.m.marker.getLatLng(), Math.max(map.getZoom(), 16));
+            r.m.marker.openPopup();
+        };
+        li.appendChild(b); list.appendChild(li);
+    });
+}
+function setNearSort(sort) {
+    if (!nearState) return;
+    nearState.sort = sort;
+    document.getElementById("nearSortDist").setAttribute("aria-pressed", sort === "dist");
+    document.getElementById("nearSortPrice").setAttribute("aria-pressed", sort === "price");
+    renderNear();
+}
+function toggleNearMin() {
+    const sheet = document.getElementById("nearSheet");
+    const min = sheet.classList.toggle("min");
+    document.getElementById("nearTitle").setAttribute("aria-expanded", min ? "false" : "true");
+    updatePopupLayout();
+}
+function closeNear() {
+    nearState = null;
+    document.getElementById("nearSheet").hidden = true;
+    updatePopupLayout();
+}
+
 function searchLocation() {
     const query = document.getElementById("searchBox").value;
     if (!query) return;
@@ -1506,6 +1634,7 @@ function searchLocation() {
                 L.circle([lat, lon], {
                     color: 'yellow', fillColor: 'yellow', fillOpacity: 0.5, radius: 42
                 }).addTo(map);
+                showNear(lat, lon, query);
             } else {
                 alert("מיקום לא נמצא");
             }
@@ -1540,6 +1669,7 @@ function uploadToImgur(file, callback, onError) {
 
 function updateAllMarkerIcons() {
     if (priceMode() === "plan") updatePlanSummary();
+    renderNear();
     const open = markers.find(m => m.marker.isPopupOpen());
     if (open) open.marker.getPopup().update();
     markers.forEach(m => {
