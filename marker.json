@@ -3883,6 +3883,23 @@
         "who": "wheelchair",
         "label": "תג נכה – כסא גלגלים, חינם",
         "free": true
+      },
+      {
+        "who": "discount_key",
+        "label": "מפתח דיסקונט (בתשלום בפנגו), עד 50 ₪",
+        "credit": 50,
+        "windows": [
+          {
+            "days": "א-ד",
+            "start": "17:00",
+            "hours": 9
+          },
+          {
+            "days": "ה",
+            "start": "17:00",
+            "hours": 57
+          }
+        ]
       }
     ],
     "ahuzot": 170
@@ -6632,6 +6649,23 @@
         "who": "wheelchair",
         "label": "תג נכה – כסא גלגלים, חינם",
         "free": true
+      },
+      {
+        "who": "discount_key",
+        "label": "מפתח דיסקונט (בתשלום בפנגו), עד 50 ₪",
+        "credit": 50,
+        "windows": [
+          {
+            "days": "א-ד",
+            "start": "17:00",
+            "hours": 9
+          },
+          {
+            "days": "ה",
+            "start": "17:00",
+            "hours": 57
+          }
+        ]
       }
     ],
     "ahuzot": 81
@@ -7136,6 +7170,25 @@
         ],
         "max": 115
       }
+    ],
+    "discounts": [
+      {
+        "who": "discount_key",
+        "label": "מפתח דיסקונט (בתשלום בפנגו), עד 50 ₪",
+        "credit": 50,
+        "windows": [
+          {
+            "days": "א-ד",
+            "start": "17:00",
+            "hours": 9
+          },
+          {
+            "days": "ה",
+            "start": "17:00",
+            "hours": 57
+          }
+        ]
+      }
     ]
   },
   {
@@ -7153,6 +7206,25 @@
         "label": "מחיר לדקה, מקסימום ליום (מחיר אחה״צ לא נכלל: אין שעות)",
         "minute": 0.43,
         "max": 130
+      }
+    ],
+    "discounts": [
+      {
+        "who": "discount_key",
+        "label": "מפתח דיסקונט (בתשלום בפנגו), עד 50 ₪",
+        "credit": 50,
+        "windows": [
+          {
+            "days": "א-ד",
+            "start": "17:00",
+            "hours": 9
+          },
+          {
+            "days": "ה",
+            "start": "17:00",
+            "hours": 57
+          }
+        ]
       }
     ]
   },
@@ -8315,6 +8387,23 @@
       {
         "who": "disabled",
         "free_minutes": 300
+      },
+      {
+        "who": "discount_key",
+        "label": "מפתח דיסקונט (בתשלום בפנגו), עד 50 ₪",
+        "credit": 50,
+        "windows": [
+          {
+            "days": "א-ד",
+            "start": "17:00",
+            "hours": 9
+          },
+          {
+            "days": "ה",
+            "start": "17:00",
+            "hours": 57
+          }
+        ]
       }
     ]
   },
@@ -8537,6 +8626,25 @@
         "minute": 0.5,
         "max": 100
       }
+    ],
+    "discounts": [
+      {
+        "who": "discount_key",
+        "label": "מפתח דיסקונט (בתשלום בפנגו), עד 50 ₪",
+        "credit": 50,
+        "windows": [
+          {
+            "days": "א-ד",
+            "start": "17:00",
+            "hours": 9
+          },
+          {
+            "days": "ה",
+            "start": "17:00",
+            "hours": 57
+          }
+        ]
+      }
     ]
   },
   {
@@ -8605,6 +8713,23 @@
       {
         "who": "disabled",
         "free_minutes": 300
+      },
+      {
+        "who": "discount_key",
+        "label": "מפתח דיסקונט (בתשלום בפנגו), עד 50 ₪",
+        "credit": 50,
+        "windows": [
+          {
+            "days": "א-ד",
+            "start": "17:00",
+            "hours": 9
+          },
+          {
+            "days": "ה",
+            "start": "17:00",
+            "hours": 57
+          }
+        ]
       }
     ]
   },
@@ -8863,6 +8988,25 @@
         "minute": 0.5,
         "max": 160
       }
+    ],
+    "discounts": [
+      {
+        "who": "discount_key",
+        "label": "מפתח דיסקונט (בתשלום בפנגו), עד 50 ₪",
+        "credit": 50,
+        "windows": [
+          {
+            "days": "א-ד",
+            "start": "17:00",
+            "hours": 9
+          },
+          {
+            "days": "ה",
+            "start": "17:00",
+            "hours": 57
+          }
+        ]
+      }
     ]
   },
   {
@@ -8987,6 +9131,25 @@
         "minute": 0.45,
         "max": 140
       }
+    ],
+    "discounts": [
+      {
+        "who": "discount_key",
+        "label": "מפתח דיסקונט (בתשלום בפנגו), עד 50 ₪",
+        "credit": 50,
+        "windows": [
+          {
+            "days": "א-ד",
+            "start": "17:00",
+            "hours": 9
+          },
+          {
+            "days": "ה",
+            "start": "17:00",
+            "hours": 57
+          }
+        ]
+      }
     ]
   },
   {
@@ -9010,6 +9173,25 @@
         "label": "מחיר לדקה, מקסימום ליום (מחיר אחה״צ לא נכלל: אין שעות)",
         "minute": 0.45,
         "max": 120
+      }
+    ],
+    "discounts": [
+      {
+        "who": "discount_key",
+        "label": "מפתח דיסקונט (בתשלום בפנגו), עד 50 ₪",
+        "credit": 50,
+        "windows": [
+          {
+            "days": "א-ד",
+            "start": "17:00",
+            "hours": 9
+          },
+          {
+            "days": "ה",
+            "start": "17:00",
+            "hours": 57
+          }
+        ]
       }
     ]
   },

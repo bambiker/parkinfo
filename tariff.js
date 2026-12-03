@@ -179,8 +179,8 @@
     }
 
     // הנחות ("discounts" ב-marker.json): למי ההנחה, ומה היא נותנת
-    const DISCOUNT_KINDS = ["percent", "tariff", "free", "free_minutes"];
-    const WHO_LABELS = { app: "תשלום באפליקציה", student: "סטודנט", disabled: "תג נכה", wheelchair: "תג נכה – כסא גלגלים" };
+    const DISCOUNT_KINDS = ["percent", "tariff", "free", "free_minutes", "credit"];
+    const WHO_LABELS = { app: "תשלום באפליקציה", student: "סטודנט", disabled: "תג נכה", wheelchair: "תג נכה – כסא גלגלים", discount_key: "מפתח דיסקונט" };
 
     function whoList(who) {
         return Array.isArray(who) ? who : [who];
@@ -198,6 +198,7 @@
             w === "student" ? !!profile.student :
             w === "disabled" ? !!(profile.disabled || profile.wheelchair) :
             w === "wheelchair" ? !!profile.wheelchair :
+            w === "discount_key" ? !!profile.discountKey :
             w.startsWith("resident:") ? profile.city === w.slice(9) : false);
     }
 
@@ -209,16 +210,51 @@
             if (!d || typeof d !== "object") { errors.push(at + "לא אובייקט"); return; }
             const who = whoList(d.who);
             if (!who.length || who.some(w => !(w in WHO_LABELS) && !/^resident:.+/.test(String(w)))) {
-                errors.push(at + `who לא תקין "${d.who}" (app, student, disabled, wheelchair, resident:עיר)`);
+                errors.push(at + `who לא תקין "${d.who}" (app, student, disabled, wheelchair, discount_key, resident:עיר)`);
             }
             const kinds = DISCOUNT_KINDS.filter(k => d[k] !== undefined);
-            if (kinds.length !== 1) errors.push(at + "צריך בדיוק אחד מ: percent, tariff, free, free_minutes");
+            if (kinds.length !== 1) errors.push(at + "צריך בדיוק אחד מ: percent, tariff, free, free_minutes, credit");
+            if (d.credit !== undefined) {
+                if (!(d.credit > 0)) errors.push(at + "credit צריך להיות מספר חיובי");
+                if (d.windows !== undefined) {
+                    if (!Array.isArray(d.windows) || !d.windows.length) errors.push(at + "windows צריך להיות רשימה");
+                    else d.windows.forEach((w, k) => {
+                        if (!w || parseDays(w.days) === null) errors.push(at + `חלון ${k + 1}: days לא תקין`);
+                        if (!w || parseClock(w.start) === null) errors.push(at + `חלון ${k + 1}: start לא תקין`);
+                        if (!w || !(w.hours > 0)) errors.push(at + `חלון ${k + 1}: hours צריך להיות מספר חיובי`);
+                    });
+                }
+            }
             if (d.percent !== undefined && !(d.percent > 0 && d.percent <= 100)) errors.push(at + "percent צריך להיות בין 1 ל-100");
             if (d.free_minutes !== undefined && !(d.free_minutes > 0)) errors.push(at + "free_minutes צריך להיות מספר חיובי");
             if (d.free !== undefined && d.free !== true) errors.push(at + "free צריך להיות true");
             if (d.tariff !== undefined) validateTariff(d.tariff).forEach(e => errors.push(at + e));
         });
         return errors;
+    }
+
+    // זיכוי (credit): עד X ש"ח מהעלות של החלק בחניה שנמצא בתוך חלונות ההטבה (windows).
+    // העלות של החלק בחלון = העלות עד סוף החלון פחות העלות עד תחילתו (מאותה כניסה), כך שהתעריף נשאר לפי שעת הכניסה.
+    // בלי windows: הזיכוי חל על כל החניה. הזיכוי ניתן פעם אחת לחניה, גם אם היא נמשכת כמה ימים (הערך הזהיר).
+    function creditCost(markerData, start, minutes, d, base) {
+        const cost = mins => mins <= 0 ? 0 : estimateCost(markerData, start, Math.min(mins, minutes)).total || 0;
+        let covered = 0;
+        if (!d.windows) covered = base.total;
+        else {
+            const s = start.getTime(), e = s + minutes * 60000;
+            for (let back = -7; back <= Math.ceil(minutes / 1440) + 1; back++) {
+                const day = new Date(start); day.setHours(0, 0, 0, 0); day.setDate(day.getDate() + back);
+                for (const w of d.windows) {
+                    if (!parseDays(w.days).includes(day.getDay())) continue;
+                    const ws = new Date(day); ws.setHours(0, parseClock(w.start), 0, 0);
+                    const we = ws.getTime() + w.hours * 3600000;
+                    const a = Math.max(s, ws.getTime()), b = Math.min(e, we);
+                    if (b > a) covered += cost((b - s) / 60000) - cost((a - s) / 60000);
+                }
+            }
+        }
+        const off = Math.min(d.credit, Math.max(0, covered));
+        return { ...base, total: Math.round((base.total - off) * 100) / 100 };
     }
 
     // העלות הזולה ביותר לפי ההנחות שמתאימות לפרופיל. מחזיר כמו estimateCost, ועוד discount (שם ההנחה) ו-base (העלות בלי הנחה)
@@ -232,13 +268,14 @@
             if (d.free) r = { total: 0, parts: [], approximate: false };
             else if (d.tariff) r = { ...calcCost(d.tariff, start, minutes), approximate: false };
             else if (d.percent !== undefined && !base.error) r = { ...base, total: Math.round(base.total * (100 - d.percent)) / 100 };
+            else if (d.credit !== undefined && !base.error) r = creditCost(markerData, start, minutes, d, base);
             else if (d.free_minutes !== undefined) {
                 if (minutes <= d.free_minutes) r = { total: 0, parts: [], approximate: false };
                 else r = estimateCost(markerData, new Date(start.getTime() + d.free_minutes * 60000), minutes - d.free_minutes);
             }
             if (!r || r.error) continue;
             if (best.error || r.total < best.total) {
-                const label = d.label || whoLabel(d.who) + (d.percent ? ` ${d.percent}%` : d.free_minutes ? `, ${d.free_minutes / 60} שעות חינם` : d.free ? ", חינם" : "");
+                const label = d.label || whoLabel(d.who) + (d.percent ? ` ${d.percent}%` : d.free_minutes ? `, ${d.free_minutes / 60} שעות חינם` : d.free ? ", חינם" : d.credit ? `, עד ${d.credit} ₪` : "");
                 best = { ...r, discount: label, base: base.error ? null : base.total };
             }
         }

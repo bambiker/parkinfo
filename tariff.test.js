@@ -195,3 +195,19 @@ test("הנחות: הזולה מבין אלה שמתאימות לפרופיל", (
     assert.strictEqual(bestCost(lot, start, three, { wheelchair: true }).total, 0);                 // כסא גלגלים: חינם
     assert.strictEqual(bestCost(lot, start, three, { wheelchair: true }).base, 72);
 });
+
+test("זיכוי בשעות מסוימות (מפתח דיסקונט: עד 50 ש\"ח, א-ד 17:00-02:00, מחמישי 17:00 עד ראשון 02:00)", () => {
+    const KEY = { who: "discount_key", credit: 50, windows: [{ days: "א-ד", start: "17:00", hours: 9 }, { days: "ה", start: "17:00", hours: 57 }] };
+    const lot = { color: "violet", hourly: "20", daily: "200", tariff: [{ hour: 20, max: 200 }], discounts: [KEY] };
+    assert.deepStrictEqual(validateDiscounts([KEY]), []);
+    assert.ok(validateDiscounts([{ who: "discount_key", credit: 50, windows: [{ days: "ז", start: "17:00", hours: 9 }] }]).length > 0);
+    const key = { discountKey: true };
+    assert.strictEqual(bestCost(lot, at(SUN, 10), 120, key).total, 40);      // בבוקר: אין הטבה
+    assert.strictEqual(bestCost(lot, at(SUN, 18), 120, key).total, 0);       // 40 ש"ח בתוך החלון: חינם
+    assert.strictEqual(bestCost(lot, at(SUN, 18), 240, key).total, 30);      // 80 ש"ח, הזיכוי עד 50
+    assert.strictEqual(bestCost(lot, at(SUN, 16), 120, key).total, 20);      // 16:00-17:00 משלמים, 17:00-18:00 בהטבה
+    assert.strictEqual(bestCost(lot, at(SUN, 1), 120, key).total, 20);       // ראשון 01:00 עדיין בחלון של חמישי-שבת, 02:00-03:00 משלמים
+    assert.strictEqual(bestCost(lot, at(SAT, 12), 120, key).total, 0);       // שבת בצהריים: בתוך החלון
+    assert.strictEqual(bestCost(lot, at(SUN, 18), 120, {}).total, 40);       // בלי מפתח דיסקונט
+    assert.match(bestCost(lot, at(SUN, 18), 120, key).discount, /מפתח דיסקונט/);
+});
