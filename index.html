@@ -256,7 +256,7 @@
         <div class="search-bar">
             <div class="logo-badge" aria-hidden="true">P</div>
             <label for="searchBox" class="visually-hidden">חיפוש כתובת או חניון</label>
-            <input type="search" id="searchBox" placeholder="חיפוש כתובת, למשל הבימה">
+            <input type="search" id="searchBox" placeholder="חיפוש כתובת, למשל הבימה" enterkeyhint="search">
             <button id="installBtn" onclick="installApp()" title="התקנת האתר כאפליקציה בטלפון או במחשב">התקנה</button>
             <button class="icon-btn" onclick="searchLocation()" aria-label="חיפוש">
                 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -1622,8 +1622,10 @@ function closeNear() {
 }
 
 function searchLocation() {
-    const query = document.getElementById("searchBox").value;
+    const box = document.getElementById("searchBox");
+    const query = box.value;
     if (!query) return;
+    box.blur(); // סוגר את המקלדת בטלפון, כדי שלא תסתיר את המפה ואת רשימת החניונים
     fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}`)
         .then(res => res.json())
         .then(data => {
