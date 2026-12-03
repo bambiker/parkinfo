@@ -321,6 +321,7 @@
             <select id="dCity" onchange="saveProfile()"><option value="">— אין —</option></select>
         </label>
         <label class="opt"><input type="checkbox" id="dStudent" onchange="saveProfile()"> סטודנט/ית <small>(חניוני אוניברסיטת תל אביב)</small></label>
+        <label class="opt"><input type="checkbox" id="dDiscountKey" onchange="saveProfile()"> מפתח דיסקונט <small>(בתשלום בפנגו: עד 50 ₪ בערב ובסוף שבוע, בחניונים המשתתפים)</small></label>
         <label class="opt"><input type="checkbox" id="dDisabled" onchange="saveProfile()"> תג נכה</label>
         <label class="opt"><input type="checkbox" id="dWheelchair" onchange="saveProfile()"> תג נכה – כסא גלגלים</label>
         <div class="legend-note">במצב "מותאם" המחיר מחושב עם ההנחה הזולה שמתאימה לך, בחניונים שידוע לנו שיש בהם הנחה כזו. ההגדרות נשמרות רק במכשיר הזה.</div>
@@ -1053,7 +1054,7 @@ let profile = {};
 try { profile = JSON.parse(localStorage.getItem(PROFILE_KEY)) || {}; } catch (e) { profile = {}; }
 
 function hasDiscounts() {
-    return !!(profile.app || profile.city || profile.student || profile.disabled || profile.wheelchair);
+    return !!(profile.app || profile.city || profile.student || profile.disabled || profile.wheelchair || profile.discountKey);
 }
 
 function saveProfile() {
@@ -1062,7 +1063,8 @@ function saveProfile() {
         city: document.getElementById("dCity").value,
         student: document.getElementById("dStudent").checked,
         disabled: document.getElementById("dDisabled").checked,
-        wheelchair: document.getElementById("dWheelchair").checked
+        wheelchair: document.getElementById("dWheelchair").checked,
+        discountKey: document.getElementById("dDiscountKey").checked
     };
     try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {}
     document.getElementById("settingsBtn").setAttribute("aria-pressed", hasDiscounts() ? "true" : "false");
@@ -1086,6 +1088,7 @@ function toggleSettings(open) {
         document.getElementById("dStudent").checked = !!profile.student;
         document.getElementById("dDisabled").checked = !!profile.disabled;
         document.getElementById("dWheelchair").checked = !!profile.wheelchair;
+        document.getElementById("dDiscountKey").checked = !!profile.discountKey;
         toggleLegend(false);
     }
     panel.hidden = !show;
