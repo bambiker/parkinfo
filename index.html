@@ -803,6 +803,9 @@ function planCost(data) {
 }
 
 // עיגול צבעוני עם המחיר (יומי, שעתי, או העלות של החניה שנבחרה), הגופן קטן כשהטקסט ארוך
+// מחיר על המפה: מספר שלם, מעוגל כלפי מעלה (6.8 -> 7). ההפחתה הקטנה מונעת עיגול של שגיאות נקודה צפה (20.000000001 -> 21)
+function ceilPrice(x) { return Math.ceil(x - 1e-9); }
+
 function getPriceIcon(data) {
     const { color, hourly, daily } = data;
     const selectedType = priceMode();
@@ -813,11 +816,12 @@ function getPriceIcon(data) {
         if (!r) svgText = "";
         else if (r.error) svgText = data.tariff ? "סגור" : "";
         else if (r.total === 0) svgText = "חינם";
-        else svgText = (r.approximate ? "~" : "") + Math.round(r.total);
+        else svgText = (r.approximate ? "~" : "") + ceilPrice(r.total);
     } else if (color === 'black') {
         svgText = 'חינם';
     } else {
         svgText = String((selectedType === "hourly" ? hourly : daily) ?? "");
+        if (/^\d+(\.\d+)?$/.test(svgText.trim())) svgText = String(ceilPrice(parseFloat(svgText)));
     }
 
     const fontSize = svgText.length <= 2 ? 100 : svgText.length === 3 ? 80 : 60;
@@ -1556,10 +1560,10 @@ function nearPrice(data) {
         const r = planCost(data);
         if (!r || r.error) return { text: data.tariff && r && r.error ? "סגור" : "—", value: Infinity };
         if (r.total === 0) return { text: "חינם", value: 0 };
-        return { text: (r.approximate ? "~" : "") + Math.round(r.total) + " ₪", value: r.total };
+        return { text: (r.approximate ? "~" : "") + ceilPrice(r.total) + " ₪", value: r.total };
     }
     const v = parseFloat(String(priceMode() === "hourly" ? data.hourly : data.daily).replace(/[^\d.]/g, ""));
-    return isFinite(v) && v > 0 ? { text: v + " ₪", value: v } : { text: "—", value: Infinity };
+    return isFinite(v) && v > 0 ? { text: ceilPrice(v) + " ₪", value: v } : { text: "—", value: Infinity };
 }
 function fmtDist(m) {
     const walk = Math.max(1, Math.round(m * 1.25 / 80)); // קו אווירי, בערך 80 מ' לדקה עם תוספת לפיתולי הדרך
