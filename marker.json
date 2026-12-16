@@ -1225,6 +1225,8 @@
     "url": "https://www.szmc.org.il/services/chanaya/",
     "hourly": "35",
     "daily": "35",
+    "imageUrl": null,
+    "dateTime": "2025-06-02T19:33:50.915Z",
     "tariff": [
       {
         "label": "כל השבוע, כניסה חד פעמית עד חצות",
@@ -1232,9 +1234,7 @@
         "until": "24:00",
         "grace": 30
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-06-02T19:33:50.915Z"
+    ]
   },
   {
     "lat": 31.770937332958603,
@@ -1244,6 +1244,8 @@
     "url": "https://www.szmc.org.il/services/chanaya/",
     "hourly": "30",
     "daily": "30",
+    "imageUrl": null,
+    "dateTime": "2025-06-02T19:34:48.224Z",
     "tariff": [
       {
         "label": "כל השבוע, כניסה חד פעמית עד חצות",
@@ -1251,9 +1253,7 @@
         "until": "24:00",
         "grace": 30
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-06-02T19:34:48.224Z"
+    ]
   },
   {
     "lat": 31.898338987620413,
@@ -1534,7 +1534,6 @@
     "url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=21",
     "hourly": "36",
     "daily": "36",
-    "ahuzot": 26,
     "imageUrl": null,
     "dateTime": "2026-11-09T14:21:45.000Z",
     "tariff": [
@@ -1555,7 +1554,8 @@
         "label": "תג נכה – כסא גלגלים, חינם",
         "free": true
       }
-    ]
+    ],
+    "ahuzot": 26
   },
   {
     "lat": 32.063926954158305,
@@ -2267,15 +2267,15 @@
     "url": "https://www.rlz-bitachon.co.il/?CategoryID=171",
     "hourly": "6.4",
     "daily": "24",
+    "imageUrl": null,
+    "dateTime": "2025-06-22T15:32:22.119Z",
     "tariff": [
       {
         "label": "כל השבוע",
         "hour": 6.4,
         "max": 24
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-06-22T15:32:22.119Z"
+    ]
   },
   {
     "lat": 31.872092884619867,
@@ -2340,6 +2340,8 @@
     "url": "https://www.sheba.co.il/general/directions-clinics/directions-er",
     "hourly": "30",
     "daily": "30",
+    "imageUrl": null,
+    "dateTime": "2025-06-23T08:48:01.984Z",
     "tariff": [
       {
         "label": "כל השבוע, 30 ₪ ליממה",
@@ -2347,9 +2349,7 @@
         "hours": 24,
         "grace": 30
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-06-23T08:48:01.984Z"
+    ]
   },
   {
     "lat": 32.83203434636288,
@@ -2359,6 +2359,8 @@
     "url": "https://www.rambam.org.il/maps/#{A87E0C64-090F-4D27-B591-9DFCAA26A229}",
     "hourly": "30",
     "daily": "49",
+    "imageUrl": null,
+    "dateTime": "2025-12-11T08:52:43.840Z",
     "tariff": [
       {
         "label": "כל השבוע, 0.5 ₪ לדקה, מקסימום 49 ₪ ל-24 שעות",
@@ -2367,9 +2369,7 @@
         "hours": 24,
         "grace": 15
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-12-11T08:52:43.840Z"
+    ]
   },
   {
     "lat": 33.009924875495905,
@@ -2852,7 +2852,6 @@
     "url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=20",
     "hourly": "36",
     "daily": "36",
-    "ahuzot": 33,
     "imageUrl": null,
     "dateTime": "2026-11-09T14:21:45.000Z",
     "tariff": [
@@ -2873,7 +2872,8 @@
         "label": "תג נכה – כסא גלגלים, חינם",
         "free": true
       }
-    ]
+    ],
+    "ahuzot": 33
   },
   {
     "lat": 32.060007668812524,
@@ -3631,7 +3631,6 @@
     "url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=95",
     "hourly": "49",
     "daily": "49",
-    "ahuzot": 64,
     "imageUrl": null,
     "dateTime": "2026-11-09T14:21:45.000Z",
     "tariff": [
@@ -3679,7 +3678,8 @@
           }
         ]
       }
-    ]
+    ],
+    "ahuzot": 64
   },
   {
     "lat": 32.067025075619604,
@@ -4734,6 +4734,8 @@
     "url": "https://www.bgu.ac.il/u/admin/logistics/public-parking/",
     "hourly": "8",
     "daily": "25",
+    "imageUrl": null,
+    "dateTime": "2025-07-22T11:28:05.236Z",
     "tariff": [
       {
         "label": "אורח",
@@ -4750,9 +4752,7 @@
         ],
         "max": 25
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-07-22T11:28:05.236Z"
+    ]
   },
   {
     "lat": 31.747623529495208,
@@ -4795,15 +4795,15 @@
     "url": "https://www.ramat-gan.muni.il/department-security-and-enforcement/content-pages/parking-lobby",
     "hourly": "30",
     "daily": "96",
+    "imageUrl": null,
+    "dateTime": "2025-07-23T07:32:20.323Z",
     "tariff": [
       {
         "label": "כל השבוע",
         "minute": 0.5,
         "max": 96
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-07-23T07:32:20.323Z"
+    ]
   },
   {
     "lat": 32.083017754347686,
@@ -4813,15 +4813,15 @@
     "url": "https://www.ramat-gan.muni.il/department-security-and-enforcement/content-pages/parking-lobby",
     "hourly": "30",
     "daily": "96",
+    "imageUrl": null,
+    "dateTime": "2025-07-23T07:32:42.739Z",
     "tariff": [
       {
         "label": "כל השבוע",
         "minute": 0.5,
         "max": 96
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-07-23T07:32:42.739Z"
+    ]
   },
   {
     "lat": 32.05168000743949,
@@ -4831,6 +4831,8 @@
     "url": "https://www.ramat-gan.muni.il/department-security-and-enforcement/content-pages/parking-lobby",
     "hourly": "30",
     "daily": "70",
+    "imageUrl": null,
+    "dateTime": "2025-07-23T07:34:38.370Z",
     "tariff": [
       {
         "label": "שבת",
@@ -4860,9 +4862,7 @@
         ],
         "max": 60
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-07-23T07:34:38.370Z"
+    ]
   },
   {
     "lat": 32.052345143017206,
@@ -4872,6 +4872,8 @@
     "url": "https://www.ramat-gan.muni.il/department-security-and-enforcement/content-pages/parking-lobby",
     "hourly": "30",
     "daily": "70",
+    "imageUrl": null,
+    "dateTime": "2025-07-23T07:35:27.682Z",
     "tariff": [
       {
         "label": "שבת",
@@ -4901,9 +4903,7 @@
         ],
         "max": 60
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-07-23T07:35:27.682Z"
+    ]
   },
   {
     "lat": 32.05100986914619,
@@ -4913,6 +4913,8 @@
     "url": "https://www.ramat-gan.muni.il/department-security-and-enforcement/content-pages/parking-lobby",
     "hourly": "30",
     "daily": "70",
+    "imageUrl": null,
+    "dateTime": "2025-07-23T07:35:59.809Z",
     "tariff": [
       {
         "label": "שבת",
@@ -4942,9 +4944,7 @@
         ],
         "max": 60
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-07-23T07:35:59.809Z"
+    ]
   },
   {
     "lat": 32.06090261531949,
@@ -4976,6 +4976,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%a9%d7%98%d7%9e%d7%a4%d7%a4%d7%a8-17/",
     "hourly": "27",
     "daily": "75",
+    "imageUrl": null,
+    "dateTime": "2026-01-05T14:45:15.707Z",
     "tariff": [
       {
         "label": "שישי–שבת",
@@ -5008,9 +5010,7 @@
         ],
         "max": 75
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2026-01-05T14:45:15.707Z"
+    ]
   },
   {
     "lat": 32.0628577208664,
@@ -5020,6 +5020,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%91%d7%99%d7%aa-%d7%90%d7%9e%d7%95%d7%aa-%d7%91%d7%99%d7%98%d7%95%d7%97-%d7%94%d7%a8%d7%9b%d7%91%d7%aa/",
     "hourly": "24",
     "daily": "70",
+    "imageUrl": null,
+    "dateTime": "2026-01-04T10:40:39.749Z",
     "tariff": [
       {
         "label": "שישי–שבת",
@@ -5051,9 +5053,7 @@
         ],
         "max": 70
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2026-01-04T10:40:39.749Z"
+    ]
   },
   {
     "lat": 32.062443441804575,
@@ -5063,6 +5063,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%94%d7%aa%d7%9c%d7%9e%d7%99/",
     "hourly": "24",
     "daily": "87",
+    "imageUrl": null,
+    "dateTime": "2026-01-05T14:45:15.707Z",
     "tariff": [
       {
         "label": "שבת",
@@ -5100,9 +5102,7 @@
         ],
         "max": 87
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2026-01-05T14:45:15.707Z"
+    ]
   },
   {
     "lat": 32.06153925645033,
@@ -5112,6 +5112,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%92%d7%99%d7%a0%d7%aa-%d7%94%d7%a9%d7%a8%d7%95%d7%9f-%d7%92%d7%9f-%d7%94%d7%97%d7%a9%d7%9e%d7%9c/",
     "hourly": "28",
     "daily": "93",
+    "imageUrl": null,
+    "dateTime": "2026-01-05T14:45:15.707Z",
     "tariff": [
       {
         "label": "ערב (כניסה מ-19:00)",
@@ -5146,9 +5148,7 @@
         ],
         "max": 93
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2026-01-05T14:45:15.707Z"
+    ]
   },
   {
     "lat": 32.06996724674006,
@@ -5158,6 +5158,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%a1%d7%99%d7%a0%d7%99%d7%9e%d7%98%d7%a7-%d7%a7%d7%a8%d7%9c%d7%99%d7%91%d7%9a/",
     "hourly": "28",
     "daily": "80",
+    "imageUrl": null,
+    "dateTime": "2026-01-05T14:45:15.707Z",
     "tariff": [
       {
         "label": "שישי–שבת",
@@ -5188,9 +5190,7 @@
         ],
         "max": 80
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2026-01-05T14:45:15.707Z"
+    ]
   },
   {
     "lat": 32.066137159542585,
@@ -5200,6 +5200,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%90%d7%95%d7%9e%d7%a0%d7%95%d7%99%d7%95%d7%aa-%d7%94%d7%91%d7%9e%d7%94-%d7%9c%d7%95%d7%99%d7%93-%d7%92%d7%95%d7%a8%d7%92/",
     "hourly": "30",
     "daily": "87",
+    "imageUrl": null,
+    "dateTime": "2026-01-05T14:45:15.707Z",
     "tariff": [
       {
         "label": "שישי–שבת",
@@ -5236,9 +5238,7 @@
         ],
         "max": 87
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2026-01-05T14:45:15.707Z"
+    ]
   },
   {
     "lat": 32.06857757136378,
@@ -5266,6 +5266,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%94%d7%9e%d7%a1%d7%92%d7%a8/",
     "hourly": "24",
     "daily": "50",
+    "imageUrl": null,
+    "dateTime": "2026-01-05T14:45:15.707Z",
     "tariff": [
       {
         "label": "ערב (כניסה מ-18:00)",
@@ -5289,9 +5291,7 @@
         ],
         "max": 50
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2026-01-05T14:45:15.707Z"
+    ]
   },
   {
     "lat": 32.08704251839883,
@@ -5301,6 +5301,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%90%d7%95%d7%90%d7%96%d7%99%d7%a1/",
     "hourly": "24",
     "daily": "72",
+    "imageUrl": null,
+    "dateTime": "2026-01-05T14:45:15.707Z",
     "tariff": [
       {
         "label": "שישי–שבת",
@@ -5321,9 +5323,7 @@
         "max": 72,
         "minute": 0.4
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2026-01-05T14:45:15.707Z"
+    ]
   },
   {
     "lat": 32.087425547744324,
@@ -5333,6 +5333,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%91%d7%96%d7%90%d7%a8%d7%a0%d7%95/",
     "hourly": "28",
     "daily": "67",
+    "imageUrl": null,
+    "dateTime": "2026-01-05T14:45:15.707Z",
     "tariff": [
       {
         "label": "שישי–שבת",
@@ -5363,9 +5365,7 @@
         ],
         "max": 67
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2026-01-05T14:45:15.707Z"
+    ]
   },
   {
     "lat": 32.08537400663185,
@@ -5375,6 +5375,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%91%d7%99%d7%aa-%d7%92%d7%99%d7%91%d7%95%d7%a8-%d7%a1%d7%a4%d7%95%d7%a8%d7%98/",
     "hourly": "30",
     "daily": "93",
+    "imageUrl": null,
+    "dateTime": "2026-01-05T14:45:15.707Z",
     "tariff": [
       {
         "label": "שישי–שבת",
@@ -5405,9 +5407,7 @@
         ],
         "max": 93
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2026-01-05T14:45:15.707Z"
+    ]
   },
   {
     "lat": 32.0844839673095,
@@ -5417,6 +5417,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%94%d7%91%d7%95%d7%a8%d7%a1%d7%94-%d7%9c%d7%99%d7%94%d7%9c%d7%95%d7%9e%d7%99%d7%9d/",
     "hourly": "33",
     "daily": "92",
+    "imageUrl": null,
+    "dateTime": "2026-01-05T14:45:15.707Z",
     "tariff": [
       {
         "label": "שישי–שבת",
@@ -5450,9 +5452,7 @@
         ],
         "max": 92
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2026-01-05T14:45:15.707Z"
+    ]
   },
   {
     "lat": 31.89902918453988,
@@ -6954,6 +6954,8 @@
     "url": "https://jeden.co.il/projects_category/%D7%97%D7%A0%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%A2%D7%99%D7%A8%D7%95%D7%A0%D7%99%D7%99%D7%9D/",
     "hourly": "22",
     "daily": "132",
+    "imageUrl": null,
+    "dateTime": "2025-08-21T07:03:37.190Z",
     "tariff": [
       {
         "label": "ערב ולילה (כניסה 17:00–07:00)",
@@ -6966,9 +6968,7 @@
         "minute": 0.36666666666666664,
         "max": 132
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-08-21T07:03:37.190Z"
+    ]
   },
   {
     "lat": 31.780479588495226,
@@ -6978,6 +6978,8 @@
     "url": "https://jeden.co.il/projects_category/%D7%97%D7%A0%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%A2%D7%99%D7%A8%D7%95%D7%A0%D7%99%D7%99%D7%9D/",
     "hourly": "22",
     "daily": "132",
+    "imageUrl": null,
+    "dateTime": "2025-08-21T07:05:49.869Z",
     "tariff": [
       {
         "label": "ערב ולילה (כניסה 16:00–07:00)",
@@ -6990,9 +6992,7 @@
         "minute": 0.36666666666666664,
         "max": 132
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-08-21T07:05:49.869Z"
+    ]
   },
   {
     "lat": 31.779828001474698,
@@ -7002,6 +7002,8 @@
     "url": "https://jeden.co.il/projects_category/%D7%97%D7%A0%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%A2%D7%99%D7%A8%D7%95%D7%A0%D7%99%D7%99%D7%9D/",
     "hourly": "22",
     "daily": "132",
+    "imageUrl": null,
+    "dateTime": "2025-08-21T07:21:56.637Z",
     "tariff": [
       {
         "label": "ערב ולילה (כניסה 17:00–08:00)",
@@ -7014,9 +7016,7 @@
         "minute": 0.36666666666666664,
         "max": 132
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-08-21T07:21:56.637Z"
+    ]
   },
   {
     "lat": 31.775911199084806,
@@ -7026,6 +7026,8 @@
     "url": "https://jeden.co.il/projects_category/%D7%97%D7%A0%D7%99%D7%95%D7%A0%D7%99%D7%9D-%D7%A2%D7%99%D7%A8%D7%95%D7%A0%D7%99%D7%99%D7%9D/",
     "hourly": "22",
     "daily": "132",
+    "imageUrl": null,
+    "dateTime": "2025-08-21T07:23:23.452Z",
     "tariff": [
       {
         "label": "ערב ולילה (כניסה 17:00–07:00)",
@@ -7038,9 +7040,7 @@
         "minute": 0.36666666666666664,
         "max": 132
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-08-21T07:23:23.452Z"
+    ]
   },
   {
     "lat": 31.908045415797098,
@@ -7324,6 +7324,8 @@
     "url": "https://www.tlvmall.com/Content/%D7%97%D7%A0%D7%99%D7%94",
     "hourly": "30",
     "daily": "126",
+    "imageUrl": null,
+    "dateTime": "2026-01-26T05:41:21.090Z",
     "tariff": [
       {
         "label": "שבת (כניסה 06:00 עד 06:00 למחרת)",
@@ -7359,9 +7361,7 @@
         ],
         "max": 126
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2026-01-26T05:41:21.090Z"
+    ]
   },
   {
     "lat": 31.817187824533182,
@@ -9509,6 +9509,8 @@
     "url": "https://www.iaa.gov.il/airports/ben-gurion/parking-at-ben-gurion-airport/",
     "hourly": "12",
     "daily": "50",
+    "imageUrl": null,
+    "dateTime": "2025-09-03T16:45:22.746Z",
     "tariff": [
       {
         "label": "יממה ראשונה 50 ₪, אחר כך 12 ₪ לשעה עד 50 ₪ ליממה",
@@ -9707,9 +9709,7 @@
         ],
         "hours": 744
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-09-03T16:45:22.746Z"
+    ]
   },
   {
     "lat": 31.99974566488033,
@@ -9719,6 +9719,8 @@
     "url": "https://www.iaa.gov.il/airports/ben-gurion/parking-at-ben-gurion-airport/",
     "hourly": "30",
     "daily": "135",
+    "imageUrl": null,
+    "dateTime": "2025-09-03T16:45:30.410Z",
     "tariff": [
       {
         "label": "חניה לטווח קצר (0.5 ₪ לדקה, עד 135 ₪ ליממה)",
@@ -9727,9 +9729,7 @@
         "hours": 24,
         "grace": 15
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-09-03T16:45:30.410Z"
+    ]
   },
   {
     "lat": 31.989201607510083,
@@ -9739,6 +9739,8 @@
     "url": "https://www.iaa.gov.il/airports/ben-gurion/parking-at-ben-gurion-airport/",
     "hourly": "16",
     "daily": "90",
+    "imageUrl": null,
+    "dateTime": "2025-09-03T16:45:46.930Z",
     "tariff": [
       {
         "label": "יממה ראשונה 90 ₪, אחר כך 16 ₪ לשעה עד 90 ₪ ליממה",
@@ -9937,9 +9939,7 @@
         ],
         "hours": 744
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-09-03T16:45:46.930Z"
+    ]
   },
   {
     "lat": 29.55021958084444,
@@ -10000,6 +10000,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%a8%d7%95%d7%9e%d7%9e%d7%94-2-%d7%94%d7%a8%d7%9b%d7%91%d7%aa-%d7%99%d7%a8%d7%95%d7%a9%d7%9c%d7%99%d7%9d-2/",
     "hourly": "24",
     "daily": "64",
+    "imageUrl": null,
+    "dateTime": "2025-09-07T14:41:56.472Z",
     "tariff": [
       {
         "label": "יום",
@@ -10016,9 +10018,7 @@
         ],
         "max": 64
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-09-07T14:41:56.472Z"
+    ]
   },
   {
     "lat": 32.08225262641135,
@@ -10028,6 +10028,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%a6%d7%95%d7%9e%d7%aa-%d7%a2%d7%9c%d7%99%d7%aa-%d7%a8%d7%9e%d7%aa-%d7%92%d7%9f/",
     "hourly": "24",
     "daily": "69",
+    "imageUrl": null,
+    "dateTime": "2025-09-07T14:47:35.303Z",
     "tariff": [
       {
         "label": "שישי–שבת",
@@ -10058,9 +10060,7 @@
         ],
         "max": 69
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-09-07T14:47:35.303Z"
+    ]
   },
   {
     "lat": 32.091560918194226,
@@ -10070,6 +10070,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%91%d7%a8-%d7%9b%d7%95%d7%9b%d7%91%d7%90/",
     "hourly": "24",
     "daily": "80",
+    "imageUrl": null,
+    "dateTime": "2025-09-07T14:49:07.095Z",
     "tariff": [
       {
         "label": "שישי–שבת",
@@ -10101,9 +10103,7 @@
         ],
         "max": 80
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-09-07T14:49:07.095Z"
+    ]
   },
   {
     "lat": 32.053724808066335,
@@ -10113,6 +10113,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%91%d7%9c%d7%95%d7%9e%d7%a4%d7%99%d7%9c%d7%93-%d7%9e%d7%a9%d7%98%d7%a8%d7%94/",
     "hourly": "24",
     "daily": "54",
+    "imageUrl": null,
+    "dateTime": "2025-09-07T14:50:57.839Z",
     "tariff": [
       {
         "label": "ערב (כניסה מ-18:00)",
@@ -10136,9 +10138,7 @@
         ],
         "max": 54
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-09-07T14:50:57.839Z"
+    ]
   },
   {
     "lat": 32.06393481227883,
@@ -10148,6 +10148,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%91%d7%99%d7%aa-%d7%92%d7%90%d7%95%d7%9f/",
     "hourly": "24",
     "daily": "64",
+    "imageUrl": null,
+    "dateTime": "2025-09-07T14:52:47.895Z",
     "tariff": [
       {
         "label": "שישי–שבת",
@@ -10178,9 +10180,7 @@
         ],
         "max": 64
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-09-07T14:52:47.895Z"
+    ]
   },
   {
     "lat": 32.06329660505722,
@@ -10190,6 +10190,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%93%d7%95%d7%93-%d7%97%d7%9b%d7%9e%d7%99-16-%d7%aa%d7%90/",
     "hourly": "24",
     "daily": "70",
+    "imageUrl": null,
+    "dateTime": "2026-01-04T10:40:39.749Z",
     "tariff": [
       {
         "label": "שישי–שבת",
@@ -10221,9 +10223,7 @@
         ],
         "max": 70
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2026-01-04T10:40:39.749Z"
+    ]
   },
   {
     "lat": 32.080240361869414,
@@ -10233,6 +10233,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%9e%d7%92%d7%93%d7%9c-%d7%94%d7%a9%d7%97%d7%a8-%d7%a1%d7%99%d7%98%d7%99-%d7%92%d7%91%d7%a2%d7%aa%d7%99%d7%99%d7%9d/",
     "hourly": "27",
     "daily": "90",
+    "imageUrl": null,
+    "dateTime": "2025-09-07T14:59:27.030Z",
     "tariff": [
       {
         "label": "שישי–שבת",
@@ -10253,9 +10255,7 @@
         "max": 90,
         "minute": 0.45
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-09-07T14:59:27.030Z"
+    ]
   },
   {
     "lat": 32.074593735774236,
@@ -10265,6 +10265,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%91%d7%9f-%d7%99%d7%94%d7%95%d7%93%d7%94-11-%d7%aa%d7%9c-%d7%90%d7%91%d7%99%d7%91/",
     "hourly": "28",
     "daily": "90",
+    "imageUrl": null,
+    "dateTime": "2025-09-07T15:01:19.310Z",
     "tariff": [
       {
         "label": "יום",
@@ -10281,9 +10283,7 @@
         ],
         "max": 90
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-09-07T15:01:19.310Z"
+    ]
   },
   {
     "lat": 32.19406335078772,
@@ -10293,6 +10293,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%a8%d7%91%d7%a7%d7%94-%d7%92%d7%95%d7%91%d7%a8-6-%d7%a8%d7%a2%d7%a0%d7%a0%d7%94/",
     "hourly": "20",
     "daily": "40",
+    "imageUrl": null,
+    "dateTime": "2025-09-07T15:13:15.877Z",
     "tariff": [
       {
         "label": "ערב (כניסה מ-19:00)",
@@ -10316,9 +10318,7 @@
         ],
         "max": 40
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-09-07T15:13:15.877Z"
+    ]
   },
   {
     "lat": 32.02035477655501,
@@ -10328,6 +10328,8 @@
     "url": "https://www.greenparking.co.il/parkings/%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%a4%d7%90%d7%a8%d7%a7-%d7%92%d7%91-%d7%99%d7%9d-%d7%97%d7%95%d7%9c%d7%95%d7%9f/",
     "hourly": "27",
     "daily": "80",
+    "imageUrl": null,
+    "dateTime": "2025-09-07T15:16:02.548Z",
     "tariff": [
       {
         "label": "ערב (כניסה מ-20:00)",
@@ -10341,9 +10343,7 @@
         "max": 80,
         "minute": 0.45
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-09-07T15:16:02.548Z"
+    ]
   },
   {
     "lat": 32.32625787295535,
@@ -10386,6 +10386,8 @@
     "url": "https://myofer.co.il/malls/grand-mall-petah-tikva/info",
     "hourly": "18",
     "daily": "80",
+    "imageUrl": null,
+    "dateTime": "2025-09-09T08:08:52.543Z",
     "tariff": [
       {
         "label": "שבת",
@@ -10413,9 +10415,7 @@
         ],
         "max": 80
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-09-09T08:08:52.543Z"
+    ]
   },
   {
     "lat": 32.69341753620157,
@@ -10458,6 +10458,8 @@
     "url": "https://www.modiin.muni.il/ModiinWebSite/ArticlePage.aspx?PageID=1290_3792",
     "hourly": "8",
     "daily": "88",
+    "imageUrl": null,
+    "dateTime": "2026-10-28T15:17:21.000Z",
     "tariff": [
       {
         "label": "כל השבוע",
@@ -10472,9 +10474,7 @@
         ],
         "max": 88
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2026-10-28T15:17:21.000Z"
+    ]
   },
   {
     "lat": 31.908331042326203,
@@ -10484,6 +10484,8 @@
     "url": "https://www.modiin.muni.il/ModiinWebSite/ArticlePage.aspx?PageID=1290_3792#%D7%97%D7%A0%D7%99%D7%95%D7%A0%D7%99%D7%9D_%D7%91%D7%A2%D7%99%D7%A8",
     "hourly": "5",
     "daily": "60",
+    "imageUrl": null,
+    "dateTime": "2025-09-25T05:42:43.739Z",
     "tariff": [
       {
         "label": "ראשון–חמישי 07:00–19:00",
@@ -10498,9 +10500,7 @@
         "free": true,
         "until": "07:00"
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-09-25T05:42:43.739Z"
+    ]
   },
   {
     "lat": 31.9181206889202,
@@ -14166,6 +14166,8 @@
     "url": "https://center1.co.il/contant/",
     "hourly": "24",
     "daily": "90",
+    "imageUrl": null,
+    "dateTime": "2025-10-26T11:02:25.157Z",
     "tariff": [
       {
         "label": "ראשון–חמישי (פתוח 06:30–01:00)",
@@ -14194,9 +14196,7 @@
         "hours": 24,
         "grace": 10
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2025-10-26T11:02:25.157Z"
+    ]
   },
   {
     "lat": 31.793099292570545,
@@ -14206,6 +14206,8 @@
     "url": "https://seamall.co.il/about/",
     "hourly": "21",
     "daily": "55",
+    "imageUrl": null,
+    "dateTime": "2026-03-16T05:01:10.385Z",
     "tariff": [
       {
         "label": "שבת",
@@ -14229,9 +14231,7 @@
         ],
         "max": 55
       }
-    ],
-    "imageUrl": null,
-    "dateTime": "2026-03-16T05:01:10.385Z"
+    ]
   },
   {
     "lat": 31.894035216895993,
@@ -15371,7 +15371,6 @@
     "url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=19",
     "hourly": "36",
     "daily": "36",
-    "ahuzot": 32,
     "imageUrl": null,
     "dateTime": "2026-12-03T17:16:24.000Z",
     "tariff": [
@@ -15392,7 +15391,8 @@
         "label": "תג נכה – כסא גלגלים, חינם",
         "free": true
       }
-    ]
+    ],
+    "ahuzot": 32
   },
   {
     "lat": 32.0707019,
@@ -15402,7 +15402,6 @@
     "url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=140",
     "hourly": "24",
     "daily": "576",
-    "ahuzot": 19,
     "imageUrl": null,
     "dateTime": "2026-12-03T17:16:24.000Z",
     "tariff": [
@@ -15455,7 +15454,8 @@
         "label": "תג נכה – כסא גלגלים, חינם",
         "free": true
       }
-    ]
+    ],
+    "ahuzot": 19
   },
   {
     "lat": 32.057896,
@@ -15465,7 +15465,6 @@
     "url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=124",
     "hourly": "24",
     "daily": "576",
-    "ahuzot": 41,
     "imageUrl": null,
     "dateTime": "2026-12-03T17:16:24.000Z",
     "tariff": [
@@ -15493,7 +15492,8 @@
         "label": "תג נכה – כסא גלגלים, חינם",
         "free": true
       }
-    ]
+    ],
+    "ahuzot": 41
   },
   {
     "lat": 32.073074,
@@ -15652,5 +15652,17 @@
         ]
       }
     ]
+  },
+  {
+    "lat": 32.06806442087289,
+    "lng": 34.7859176946804,
+    "color": "violet",
+    "note": "החשמונאים",
+    "url": "",
+    "hourly": "45",
+    "daily": "67",
+    "imageUrl": "https://i.imgur.com/z1AmHnF.jpeg",
+    "dateTime": "2026-12-16T12:28:37.754Z",
+    "photoTime": "2026-12-16T14:27:31"
   }
 ]
