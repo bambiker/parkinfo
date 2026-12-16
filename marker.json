@@ -18441,5 +18441,135 @@
     "imageUrl": null,
     "dateTime": "2026-12-16T16:00:00.000Z",
     "municipal": true
+  },
+  {
+    "lat": 32.089998,
+    "lng": 34.886953,
+    "color": "violet",
+    "note": "חניון היקב, רחוב אוסישקין 1 (עיריית פתח תקווה)",
+    "url": "https://www.petah-tikva.muni.il/parking/parking-vehicles",
+    "hourly": "5.19",
+    "daily": "124.56",
+    "imageUrl": null,
+    "dateTime": "2026-12-16T18:00:00.000Z",
+    "municipal": true,
+    "tariff": [
+      {
+        "label": "כל שעה או חלק ממנה",
+        "hour": 5.19,
+        "unit": 60
+      }
+    ],
+    "discounts": [
+      {
+        "who": "resident:פתח תקווה",
+        "label": "תו תושב פתח תקווה",
+        "percent": 50
+      }
+    ]
+  },
+  {
+    "lat": 32.0953055,
+    "lng": 34.88916485,
+    "color": "violet",
+    "note": "חניון היכל התרבות, רחוב המכבים 5 (עיריית פתח תקווה)",
+    "url": "https://www.petah-tikva.muni.il/parking/parking-vehicles",
+    "hourly": "5.19",
+    "daily": "124.56",
+    "imageUrl": null,
+    "dateTime": "2026-12-16T18:00:00.000Z",
+    "municipal": true,
+    "tariff": [
+      {
+        "label": "כל שעה או חלק ממנה",
+        "hour": 5.19,
+        "unit": 60
+      }
+    ],
+    "discounts": [
+      {
+        "who": "resident:פתח תקווה",
+        "label": "תו תושב פתח תקווה",
+        "percent": 50
+      }
+    ]
+  },
+  {
+    "lat": 32.095659,
+    "lng": 34.852677,
+    "color": "violet",
+    "note": "חניון החרש, החרש פינת העמל (עיריית פתח תקווה)",
+    "url": "https://www.petah-tikva.muni.il/parking/parking-vehicles",
+    "hourly": "5.19",
+    "daily": "124.56",
+    "imageUrl": null,
+    "dateTime": "2026-12-16T18:00:00.000Z",
+    "municipal": true,
+    "tariff": [
+      {
+        "label": "כל שעה או חלק ממנה",
+        "hour": 5.19,
+        "unit": 60
+      }
+    ],
+    "discounts": [
+      {
+        "who": "resident:פתח תקווה",
+        "label": "תו תושב פתח תקווה",
+        "percent": 50
+      }
+    ]
+  },
+  {
+    "lat": 32.0912069,
+    "lng": 34.881714,
+    "color": "violet",
+    "note": "חניון השוק, רחוב גוטמן 13 (עיריית פתח תקווה)",
+    "url": "https://www.petah-tikva.muni.il/parking/parking-vehicles",
+    "hourly": "5.19",
+    "daily": "124.56",
+    "imageUrl": null,
+    "dateTime": "2026-12-16T18:00:00.000Z",
+    "municipal": true,
+    "tariff": [
+      {
+        "label": "כל שעה או חלק ממנה",
+        "hour": 5.19,
+        "unit": 60
+      }
+    ],
+    "discounts": [
+      {
+        "who": "resident:פתח תקווה",
+        "label": "תו תושב פתח תקווה",
+        "percent": 50
+      }
+    ]
+  },
+  {
+    "lat": 32.08300315,
+    "lng": 34.86643837,
+    "color": "violet",
+    "note": "חניון אמסטרדם, רחוב אמסטרדם 6 (עיריית פתח תקווה)",
+    "url": "https://www.petah-tikva.muni.il/parking/parking-vehicles",
+    "hourly": "5.19",
+    "daily": "124.56",
+    "imageUrl": null,
+    "dateTime": "2026-12-16T18:00:00.000Z",
+    "municipal": true,
+    "tariff": [
+      {
+        "label": "כל שעה או חלק ממנה",
+        "hour": 5.19,
+        "unit": 60
+      }
+    ],
+    "discounts": [
+      {
+        "who": "resident:פתח תקווה",
+        "label": "תו תושב פתח תקווה",
+        "percent": 50
+      }
+    ]
   }
 ]
