@@ -15231,5 +15231,24 @@
     "imageUrl": "https://i.imgur.com/z1AmHnF.jpeg",
     "dateTime": "2026-12-16T12:28:37.754Z",
     "photoTime": "2026-12-16T14:27:31"
+  },
+  {
+    "lat": 31.990698,
+    "lng": 34.896673,
+    "color": "violet",
+    "note": "נתב\"ג - חניון המתנה לשעה (שעה ראשונה חינם, לאוספי נוסעים)",
+    "url": "https://www.iaa.gov.il/airports/ben-gurion/parking-at-ben-gurion-airport/",
+    "hourly": "30",
+    "daily": "135",
+    "imageUrl": null,
+    "dateTime": "2026-12-16T14:20:35.000Z",
+    "tariff": [
+      {
+        "label": "שעה ראשונה חינם, אחר כך 0.5 ₪ לדקה מהכניסה (מקסימום בעונת השיא)",
+        "minute": 0.5,
+        "max": 135,
+        "grace": 60
+      }
+    ]
   }
 ]
