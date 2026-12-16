@@ -321,13 +321,14 @@
             </button>
         </div>
         <div id="legendItems" class="legend-grid"></div>
-        <div class="legend-sub">טבעת סביב החניון: מצב עכשיו (חניוני אחוזות החוף בתל אביב)</div>
+        <div class="legend-sub">טבעת סביב החניון: מצב עכשיו (חניוני אחוזות החוף בתל אביב), או כחול לחניון עירוני</div>
         <div class="legend-grid">
             <div class="legend-item"><span class="legend-ring" style="border-color:#1e8e3e"></span>יש מקום</div>
             <div class="legend-item"><span class="legend-ring" style="border-color:#e37400"></span>מעט מקומות</div>
             <div class="legend-item"><span class="legend-ring" style="border-color:#d93025"></span>מלא</div>
             <div class="legend-item"><span class="legend-ring" style="border-color:#5f6368"></span>סגור</div>
             <div class="legend-item"><span class="legend-ring" style="border-color:#fff; box-shadow:0 0 0 1px #c5cbd3"></span>לא ידוע</div>
+            <div class="legend-item"><span class="legend-ring" style="border-color:#1a73e8"></span>חניון עירוני</div>
         </div>
         <div class="legend-note">לחיצה על חניון: פרטים מלאים, תמונה וניווט עם Waze</div>
     </div>
@@ -821,9 +822,9 @@ function getPriceIcon(data) {
 
     const fontSize = svgText.length <= 2 ? 100 : svgText.length === 3 ? 80 : 60;
     const safeText = svgText.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    // טבעת: הסטטוס החי של החניון (אחוזות החוף). לבן = לא ידוע
+    // טבעת: הסטטוס החי של החניון (אחוזות החוף). כחול = חניון עירוני בלי סטטוס חי. לבן = לא ידוע
     const live = currentLive(data);
-    const ring = live ? live.color : "white", ringWidth = live ? 26 : 14;
+    const ring = live ? live.color : data.municipal ? "#1a73e8" : "white", ringWidth = (live || data.municipal) ? 26 : 14;
 
     const circleSVGString = `
         <svg version="1.2" baseProfile="tiny" xmlns="http://www.w3.org/2000/svg" width="250" height="250">
@@ -858,19 +859,19 @@ function getDomain(url) {
     }
 }
 	
-function addMarker(lat, lng, color, note, url, hourly, daily, imageUrl = null, dateTime = null, contactinfo= null, tariff = null, discounts = null, photoTime = null, ahuzot = null) {
+function addMarker(lat, lng, color, note, url, hourly, daily, imageUrl = null, dateTime = null, contactinfo= null, tariff = null, discounts = null, photoTime = null, ahuzot = null, municipal = false) {
 //    if (!dateTime || typeof dateTime !== "string" || dateTime.trim() === "") {
 //        dateTime = new Date().toISOString();
 //}
 	
 
     const marker = L.marker([lat, lng], {
-        icon: getPriceIcon({ color, hourly, daily, tariff, discounts, ahuzot }),
+        icon: getPriceIcon({ color, hourly, daily, tariff, discounts, ahuzot, municipal }),
         draggable: isAddModeEnabled()
 
     }).addTo(map);
 
-let popupHTML = `<div style="direction: rtl; text-align: right;"><b>${note}</b> <br> ${colorDescription(color)}`;
+let popupHTML = `<div style="direction: rtl; text-align: right;"><b>${note}</b> <br> ${colorDescription(color)}${municipal ? " (חניון עירוני)" : ""}`;
 
 if (imageUrl) {
     popupHTML += `<br><img src="${imageUrl}" style="max-width:100px; cursor:pointer;" onclick="showImageModal('${imageUrl}')">`;
@@ -949,7 +950,7 @@ popupHTML += `&ensp;<button onclick="map.closePopup()"
         }
     });
 
-    markers.push({ marker, data: { lat, lng, color, note, url, hourly, daily, imageUrl, dateTime, contactinfo, tariff, discounts, photoTime, ahuzot } });
+    markers.push({ marker, data: { lat, lng, color, note, url, hourly, daily, imageUrl, dateTime, contactinfo, tariff, discounts, photoTime, ahuzot, municipal } });
     updateMarkerCount();
     updateLastUpdatedDate();
 
@@ -1392,7 +1393,7 @@ function submitForm() {
         }
         // תמונה חדשה: זמן הצילום שלה. בלי תמונה חדשה: נשאר הזמן של התמונה הקיימת
         const photoTime = file ? (selectedPhotoTime || null) : (editing ? editing.data.photoTime || null : null);
-        addMarker(latlng.lat, latlng.lng, color, note, finalUrl, hourly, daily, imgUrl, dateTime, contact, editing ? editing.data.tariff : null, editing ? editing.data.discounts : null, photoTime, editing ? editing.data.ahuzot : null);
+        addMarker(latlng.lat, latlng.lng, color, note, finalUrl, hourly, daily, imgUrl, dateTime, contact, editing ? editing.data.tariff : null, editing ? editing.data.discounts : null, photoTime, editing ? editing.data.ahuzot : null, editing ? editing.data.municipal : false);
         document.getElementById("controls").style.display = "none";
         document.getElementById("editNotice").style.display = "none";
         addMode = false;
@@ -1506,7 +1507,7 @@ function uploadMarkers(event) {
 		 const dt = (d.dateTime && d.dateTime.trim() !== "") ? d.dateTime : null;
      		 console.log("Loaded marker dateTime:", d.dateTime);
 
-                 addMarker(d.lat, d.lng, d.color, d.note, d.url, d.hourly, d.daily, d.imageUrl, d.dateTime, null, d.tariff, d.discounts, d.photoTime, d.ahuzot); //dt
+                 addMarker(d.lat, d.lng, d.color, d.note, d.url, d.hourly, d.daily, d.imageUrl, d.dateTime, null, d.tariff, d.discounts, d.photoTime, d.ahuzot, !!d.municipal); //dt
 
             });
 
@@ -1763,7 +1764,7 @@ function loadMarkers() {
         .then(data => {
             if (Array.isArray(data)) {
                 data.forEach(d => {
-                    addMarker(d.lat, d.lng, d.color, d.note, d.url, d.hourly, d.daily, d.imageUrl, d.dateTime, null, d.tariff, d.discounts, d.photoTime, d.ahuzot);
+                    addMarker(d.lat, d.lng, d.color, d.note, d.url, d.hourly, d.daily, d.imageUrl, d.dateTime, null, d.tariff, d.discounts, d.photoTime, d.ahuzot, !!d.municipal);
                 });
             } else {
                 console.error("Invalid marker data");
