@@ -18571,5 +18571,51 @@
         "percent": 50
       }
     ]
+  },
+  {
+    "lat": 32.326896,
+    "lng": 34.847986,
+    "color": "violet",
+    "note": "חניון חוף סירונית (עיריית נתניה, תשלום לכניסה, בחגים כמו בשבת)",
+    "url": "https://www.netanya.muni.il/",
+    "hourly": "30",
+    "daily": "30",
+    "imageUrl": "",
+    "dateTime": "2026-12-16T18:00:00.000Z",
+    "municipal": true,
+    "tariff": [
+      {
+        "label": "ראשון–שישי, כניסה",
+        "days": "א-ו",
+        "flat": 20,
+        "until": "00:00"
+      },
+      {
+        "label": "שבת, כניסה",
+        "days": "ש",
+        "flat": 30,
+        "until": "00:00"
+      }
+    ],
+    "discounts": [
+      {
+        "who": "resident:נתניה",
+        "label": "תושב נתניה עם תו חנייה",
+        "tariff": [
+          {
+            "label": "ראשון–שישי, כניסה",
+            "days": "א-ו",
+            "flat": 15,
+            "until": "00:00"
+          },
+          {
+            "label": "שבת, כניסה",
+            "days": "ש",
+            "flat": 20,
+            "until": "00:00"
+          }
+        ]
+      }
+    ]
   }
 ]
