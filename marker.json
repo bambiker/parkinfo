@@ -18617,5 +18617,18 @@
         ]
       }
     ]
+  },
+  {
+    "lat": 32.07491816827896,
+    "lng": 34.78300346975024,
+    "color": "violet",
+    "note": "חניון נאות אביב (כניסה מתחנת דלק פז)",
+    "url": "https://easy.co.il/page/1726084",
+    "hourly": "27",
+    "daily": "100",
+    "imageUrl": "https://i.imgur.com/N4MbMvf.jpeg",
+    "dateTime": "2026-12-17T08:13:27.402Z",
+    "photoTime": "2026-12-17T10:11:01",
+    "contact": "david@neotaviv.com"
   }
 ]
