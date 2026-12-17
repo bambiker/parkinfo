@@ -417,11 +417,16 @@ function toggleParkingList() {
 </script>
 
 <script>
-// כפתור התקנה (PWA): מוצג רק כשהדפדפן מאפשר התקנה, או באייפון שבו ההתקנה ידנית
+// כפתור התקנה (PWA): מוצג תמיד כשהאתר לא פתוח כאפליקציה מותקנת.
+// כשהדפדפן מציע התקנה אוטומטית משתמשים בה, ואחרת מציגים הוראות התקנה ידנית לפי הדפדפן.
 let deferredInstallPrompt = null;
 const installBtn = document.getElementById("installBtn");
 const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const ua = navigator.userAgent;
+// אייפד חדש מזדהה כמק, לכן בודקים גם מסך מגע
+const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isAndroid = /android/i.test(ua);
+const isInAppBrowser = /FBAN|FBAV|Instagram|Line\/|WhatsApp|Telegram|; wv\)/i.test(ua);
 
 if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(err => console.warn("Service worker registration failed:", err));
@@ -438,19 +443,26 @@ window.addEventListener("appinstalled", () => {
     installBtn.style.display = "none";
 });
 
-if (isIOS && !isStandalone) {
+if (!isStandalone) {
     installBtn.style.display = "inline-block";
 }
 
 function installApp() {
     if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
-        deferredInstallPrompt.userChoice.finally(() => {
+        deferredInstallPrompt.userChoice.then(choice => {
             deferredInstallPrompt = null;
-            installBtn.style.display = "none";
-        });
+            // אם המשתמש סירב, הכפתור נשאר ובלחיצה הבאה יוצגו הוראות התקנה ידנית
+            if (choice.outcome === "accepted") installBtn.style.display = "none";
+        }).catch(() => { deferredInstallPrompt = null; });
+    } else if (isInAppBrowser) {
+        alert("האתר פתוח בתוך אפליקציה אחרת (כמו ווטסאפ או פייסבוק), ומשם אי אפשר להתקין.\nפתחו את התפריט (⋮ או ...) ובחרו \"פתח בדפדפן\", ואז לחצו שוב על \"התקנה\".");
     } else if (isIOS) {
-        alert("להתקנה באייפון: לחצו על כפתור השיתוף ⬆️ בתחתית המסך, ואז על \"הוסף למסך הבית\".");
+        alert("להתקנה באייפון או באייפד: לחצו על כפתור השיתוף ⬆️, ואז על \"הוסף למסך הבית\".\nאם האפשרות לא מופיעה, פתחו את האתר בספארי ונסו שוב.");
+    } else if (isAndroid) {
+        alert("להתקנה באנדרואיד: פתחו את תפריט הדפדפן (⋮ למעלה או ≡ למטה) ובחרו \"התקנת אפליקציה\" או \"הוספה למסך הבית\".");
+    } else {
+        alert("להתקנה במחשב: לחצו על סמל ההתקנה בשורת הכתובת, או בתפריט הדפדפן על \"התקנה\" / \"שמירה והתקנה\".\nבדפדפנים שלא תומכים בהתקנה אפשר לשמור את האתר במועדפים.");
     }
 }
 
