@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex">
+<title>בדיקת marker.json</title>
+<link rel="icon" href="favicon.png">
+<script src="tariff.js"></script>
+<style>
+    :root { --primary: #0b62d6; --text: #1c2430; --muted: #4a5361; --line: #e3e6ea; --bg: #f7f8fa; --surface: #fff;
+            --ok: #0a7d1f; --ok-bg: #e7f6ea; --bad: #b3261e; --bad-bg: #fdecea; --warn-bg: #fff6dd; }
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; color: var(--text); background: var(--bg); line-height: 1.5; }
+    main { max-width: 900px; margin: 0 auto; padding: 16px; }
+    h1 { font-size: 1.4rem; margin: 8px 0; }
+    p.lead { color: var(--muted); margin-top: 0; }
+    textarea { width: 100%; height: 260px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; direction: ltr;
+               border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--surface); color: var(--text); }
+    .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--primary); background: var(--primary); color: #fff; cursor: pointer; }
+    button.secondary { background: var(--surface); color: var(--primary); }
+    button[hidden] { display: none; }
+    .box { border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+    .ok { background: var(--ok-bg); color: var(--ok); font-weight: bold; }
+    .bad { background: var(--bad-bg); color: var(--bad); }
+    .warn { background: var(--warn-bg); }
+    pre { direction: ltr; text-align: left; white-space: pre-wrap; word-break: break-word; background: var(--surface);
+          border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; margin: 6px 0; }
+    ul { padding-inline-start: 20px; margin: 6px 0; }
+    li { margin: 3px 0; }
+    .field { font-weight: bold; }
+    .old { color: var(--bad); text-decoration: line-through; }
+    .new { color: var(--ok); }
+    a { color: var(--primary); }
+</style>
+</head>
+<body>
+<main>
+<h1>בדיקת marker.json לפני שמירה</h1>
+<p class="lead">מדביקים כאן את כל התוכן החדש של marker.json, לוחצים "בדיקה", ורק אם הכול תקין מעתיקים ושומרים ב-GitHub.
+הבדיקה מוצאת שגיאות JSON (כמו פסיק מיותר), שדות חסרים ותעריפים לא תקינים, ומראה מה ישתנה לעומת הקובץ שבאתר עכשיו.</p>
+
+<textarea id="input" spellcheck="false" placeholder='[ { "lat": 32.07, "lng": 34.78, ... } ]'></textarea>
+<div class="buttons">
+    <button id="checkBtn">בדיקה</button>
+    <button id="fixBtn" class="secondary" hidden>תיקון פסיקים מיותרים</button>
+    <button id="copyBtn" class="secondary" hidden>העתקת הקובץ התקין</button>
+    <button id="loadBtn" class="secondary">טעינת הקובץ שבאתר</button>
+</div>
+<div id="result"></div>
+<p><a href="./">חזרה למפה</a></p>
+</main>
+
+<script>
+const COLORS = ["violet", "black", "grey", "blue", "orange", "red", "green"];
+const input = document.getElementById("input");
+const result = document.getElementById("result");
+const fixBtn = document.getElementById("fixBtn");
+const copyBtn = document.getElementById("copyBtn");
+let validText = null;
+
+function esc(s) {
+    return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+// מיקום שגיאה (שורה ועמודה) מתוך הודעת JSON.parse, בכל דפדפן
+function errorLocation(text, err) {
+    const m = String(err.message);
+    let line, col;
+    const lc = m.match(/line (\d+) column (\d+)/i);
+    const pos = m.match(/position (\d+)/i);
+    if (lc) { line = +lc[1]; col = +lc[2]; }
+    else if (pos) {
+        const before = text.slice(0, +pos[1]).split("\n");
+        line = before.length; col = before[before.length - 1].length + 1;
+    }
+    if (!line) return "";
+    const lines = text.split("\n");
+    const from = Math.max(0, line - 3), to = Math.min(lines.length, line + 2);
+    const snippet = lines.slice(from, to).map((l, i) => (from + i + 1 === line ? ">> " : "   ") + (from + i + 1) + ": " + l).join("\n");
+    return `<div>שורה ${line}, עמודה ${col}:</div><pre>${esc(snippet)}</pre>`;
+}
+
+function hasTrailingCommas(text) { return /,(\s*[}\]])/.test(text); }
+function fixTrailingCommas(text) { return text.replace(/,(\s*[}\]])/g, "$1"); }
+
+function validateMarkers(data) {
+    const errors = [];
+    if (!Array.isArray(data)) return ["הקובץ צריך להתחיל ב-[ ולהסתיים ב-] (רשימה של חניונים)"];
+    const T = window.ParkingTariff;
+    data.forEach((m, i) => {
+        const name = `#${i} ${m && m.note ? "(" + String(m.note).slice(0, 40) + ")" : ""}`;
+        if (!m || typeof m !== "object" || Array.isArray(m)) { errors.push(`${name}: כל חניון צריך להיות אובייקט { ... }`); return; }
+        if (typeof m.lat !== "number" || m.lat < 29 || m.lat > 34) errors.push(`${name}: lat חסר או מחוץ לישראל`);
+        if (typeof m.lng !== "number" || m.lng < 34 || m.lng > 36) errors.push(`${name}: lng חסר או מחוץ לישראל`);
+        if (!COLORS.includes(m.color)) errors.push(`${name}: color לא מוכר (${esc(m.color)})`);
+        if (typeof m.note !== "string") errors.push(`${name}: note חסר`);
+        if (m.tariff !== undefined && T) T.validateTariff(m.tariff).forEach(e => errors.push(`${name}: tariff: ${e}`));
+        if (m.discounts !== undefined && T) T.validateDiscounts(m.discounts).forEach(e => errors.push(`${name}: discounts: ${e}`));
+    });
+    return errors;
+}
+
+function key(m) { return Number(m.lat).toFixed(6) + "," + Number(m.lng).toFixed(6); }
+function show(v) { return v === undefined ? "(אין)" : JSON.stringify(v); }
+
+// מה ישתנה לעומת marker.json שבאתר עכשיו
+async function diffWithLive(data) {
+    let live;
+    try { live = await fetch("marker.json?x=" + Date.now(), { cache: "no-store" }).then(r => r.json()); }
+    catch (e) { return `<div class="box warn">לא הצלחתי לטעון את הקובץ שבאתר להשוואה.</div>`; }
+    // כמה חניונים יכולים לשבת באותו מיקום בדיוק, לכן מתאימים לפי הסדר בתוך כל מיקום
+    const group = list => { const g = new Map(); list.forEach(m => { const k = key(m); if (!g.has(k)) g.set(k, []); g.get(k).push(m); }); return g; };
+    const oldG = group(live), newG = group(data);
+    const added = [], removed = [], pairs = [];
+    newG.forEach((ms, k) => { const os = oldG.get(k) || []; ms.forEach((m, i) => os[i] ? pairs.push([os[i], m]) : added.push(m)); });
+    oldG.forEach((os, k) => { const ms = newG.get(k) || []; os.forEach((o, i) => { if (!ms[i]) removed.push(o); }); });
+    const changed = [];
+    pairs.forEach(([o, m]) => {
+        const fields = [...new Set([...Object.keys(o), ...Object.keys(m)])].filter(f => JSON.stringify(o[f]) !== JSON.stringify(m[f]));
+        if (fields.length) changed.push({ m, o, fields });
+    });
+    if (!added.length && !removed.length && !changed.length) return `<div class="box warn">אין שינוי לעומת הקובץ שבאתר.</div>`;
+    let h = `<h2>מה ישתנה לעומת האתר</h2>`;
+    if (added.length) h += `<div><b>נוספו ${added.length}:</b><ul>${added.map(m => `<li>${esc(m.note)}</li>`).join("")}</ul></div>`;
+    if (removed.length) h += `<div class="box bad"><b>יימחקו ${removed.length} (או שהמיקום שלהם זז):</b><ul>${removed.map(m => `<li>${esc(m.note)}</li>`).join("")}</ul></div>`;
+    if (changed.length) h += `<div><b>השתנו ${changed.length}:</b><ul>${changed.map(c => `<li>${esc(c.m.note)}<ul>${c.fields.map(f =>
+        `<li><span class="field">${esc(f)}</span>: <span class="old">${esc(show(c.o[f]).slice(0, 300))}</span> ← <span class="new">${esc(show(c.m[f]).slice(0, 300))}</span></li>`).join("")}</ul></li>`).join("")}</ul></div>`;
+    return h;
+}
+
+async function check() {
+    const text = input.value.trim();
+    validText = null;
+    fixBtn.hidden = true; copyBtn.hidden = true;
+    if (!text) { result.innerHTML = `<div class="box bad">לא הודבק כלום.</div>`; return; }
+    if (text[0] === "," || text[0] === "{") {
+        result.innerHTML = `<div class="box bad">נראה שהודבק רק חלק מהקובץ (הוא מתחיל ב-"${esc(text[0])}"). צריך להדביק את כל התוכן של marker.json, מ-[ ועד ].</div>`;
+        return;
+    }
+    let data;
+    try { data = JSON.parse(text); }
+    catch (err) {
+        result.innerHTML = `<div class="box bad"><b>JSON לא תקין – אסור לשמור ככה, המפה לא תיטען.</b>${errorLocation(text, err)}<div>${esc(err.message)}</div>
+            ${hasTrailingCommas(text) ? "<div>יש פסיק מיותר לפני } או ]. אפשר ללחוץ \"תיקון פסיקים מיותרים\".</div>" : ""}</div>`;
+        fixBtn.hidden = !hasTrailingCommas(text);
+        return;
+    }
+    const errors = validateMarkers(data);
+    if (errors.length) {
+        result.innerHTML = `<div class="box bad"><b>ה-JSON תקין, אבל יש ${errors.length} בעיות בנתונים:</b><ul>${errors.slice(0, 50).map(e => `<li>${esc(e)}</li>`).join("")}</ul></div>`;
+        return;
+    }
+    validText = JSON.stringify(data, null, 2) + "\n";
+    copyBtn.hidden = false;
+    result.innerHTML = `<div class="box ok">✓ הקובץ תקין (${data.length} חניונים). אפשר לשמור.</div>` + await diffWithLive(data);
+}
+
+document.getElementById("checkBtn").onclick = check;
+fixBtn.onclick = () => { input.value = fixTrailingCommas(input.value); check(); };
+copyBtn.onclick = async () => {
+    try { await navigator.clipboard.writeText(validText); copyBtn.textContent = "הועתק ✓"; }
+    catch (e) { input.value = validText; input.select(); alert("ההעתקה האוטומטית לא עבדה. הטקסט מסומן, אפשר להעתיק ידנית."); }
+    setTimeout(() => copyBtn.textContent = "העתקת הקובץ התקין", 2000);
+};
+document.getElementById("loadBtn").onclick = async () => {
+    input.value = await fetch("marker.json?x=" + Date.now(), { cache: "no-store" }).then(r => r.text());
+};
+</script>
+</body>
+</html>
