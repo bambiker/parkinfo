@@ -262,8 +262,11 @@
         const base = estimateCost(markerData, start, minutes);
         let best = { ...base, discount: null, base: base.error ? null : base.total };
         const discounts = Array.isArray(markerData.discounts) && validateDiscounts(markerData.discounts).length === 0 ? markerData.discounts : [];
+        // החניון סגור לכניסה בשעה הזו לפי התעריף: הנחה לא פותחת אותו (חוץ מהנחה עם תעריף ושעות משלה)
+        const closed = !!base.error && !!markerData.tariff && validateTariff(markerData.tariff).length === 0;
         for (const d of discounts) {
             if (!matchesProfile(d.who, profile)) continue;
+            if (closed && !d.tariff) continue;
             let r = null;
             if (d.free) r = { total: 0, parts: [], approximate: false };
             else if (d.tariff) r = { ...calcCost(d.tariff, start, minutes), approximate: false };

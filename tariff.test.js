@@ -211,3 +211,13 @@ test("זיכוי בשעות מסוימות (מפתח דיסקונט: עד 50 ש\
     assert.strictEqual(bestCost(lot, at(SUN, 18), 120, {}).total, 40);       // בלי מפתח דיסקונט
     assert.match(bestCost(lot, at(SUN, 18), 120, key).discount, /מפתח דיסקונט/);
 });
+
+test("שעות בלי כניסה: החניון סגור, והנחת חינם לא פותחת אותו", () => {
+    const lot = { color: "violet", tariff: [
+        { days: "א-ה", entry: "07:00-20:00", hour: 24 },
+        { days: "א-ה", entry: "21:00-07:00", flat: 36, until: "07:00" },
+    ], discounts: [{ who: "wheelchair", free: true }, { who: "app", tariff: [{ hour: 10 }] }] };
+    assert.ok(bestCost(lot, at(SUN, 20), 60, { wheelchair: true }).error);   // 20:00-21:00 אין כניסה
+    assert.strictEqual(bestCost(lot, at(SUN, 19), 60, { wheelchair: true }).total, 0);
+    assert.strictEqual(bestCost(lot, at(SUN, 20), 60, { app: true }).total, 10); // הנחה עם תעריף ושעות משלה
+});
