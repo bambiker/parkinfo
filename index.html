@@ -25,9 +25,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 
-    <!-- Leaflet core -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <!-- Leaflet: גרסה קבועה, כי גרסה 2 לא תואמת לקוד של האתר -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="tariff.js"></script>
 
     <style>
@@ -890,7 +890,8 @@ function addMarker(lat, lng, color, note, url, hourly, daily, imageUrl = null, d
 let popupHTML = `<div style="direction: rtl; text-align: right;"><b>${note}</b> <br> ${colorDescription(color)}${municipal ? " (חניון עירוני)" : ""}`;
 
 if (imageUrl) {
-    popupHTML += `<br><img src="${imageUrl}" style="max-width:100px; cursor:pointer;" onclick="showImageModal('${imageUrl}')">`;
+    // גודל קבוע: מיקום החלונית מחושב לפני שהתמונה נטענת, ובלי גובה ידוע מראש היא גדלה אחר כך אל מתחת לחיפוש
+    popupHTML += `<br><img src="${imageUrl}" style="width:100px; height:130px; object-fit:cover; cursor:pointer;" onclick="showImageModal('${imageUrl}')">`;
     if (photoTime) {
         popupHTML += `<br><span style="font-size:0.9em; color:#4a5361;">התמונה צולמה: ${formatPhotoTime(photoTime)}</span>`;
     }
