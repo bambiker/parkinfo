@@ -1,0 +1,98 @@
+רישיון שימוש – parkinfo (מפת מחירי חניונים בישראל)
+https://bambiker.github.io/parkinfo/
+
+Copyright (c) 2025-2026 bambiker. כל הזכויות שמורות. All rights reserved.
+
+(English translation below. The Hebrew text prevails.)
+
+הקוד והמידע במאגר זה גלויים לעיון, אבל אינם "קוד פתוח" ואינם "מידע פתוח".
+
+1. מה כלול
+   "התכנים": קוד האתר, קובצי הנתונים (לרבות marker.json, price-history.json
+   ונתוני התפוסה שנאספו), המבנה, הבחירה והעריכה של המידע, הטקסטים,
+   העיצוב והתמונות, ככל שהזכויות בהם שייכות לבעלי האתר.
+
+2. מה מותר בלי אישור
+   א. להשתמש באתר לצורך אישי, למשל כדי למצוא חניה.
+   ב. לשתף קישור לאתר.
+   ג. לעיין בקוד ובמידע, ולהציע תיקונים ושינויים למאגר הזה.
+   ד. למנועי חיפוש ציבוריים: לסרוק את דפי האתר רק כדי להציג אותם
+      בתוצאות חיפוש עם קישור לאתר.
+   ה. כל שימוש שהדין או תנאי השימוש של GitHub מתירים, ושאי אפשר להגביל
+      ברישיון.
+
+3. מה אסור בלי אישור מראש ובכתב
+   א. שימוש מסחרי כלשהו בתכנים, לרבות שילובם במוצר, בשירות או באפליקציה.
+   ב. העתקה, הפצה או פרסום של התכנים או של חלק מהותי מהם, גם שלא למטרת רווח.
+   ג. איסוף אוטומטי של מידע (scraping, זחלנים, בוטים, סקריפטים), חוץ מהמותר
+      בסעיף 2(ד).
+   ד. שימוש בתכנים לאימון, לכוונון או להזנה של מערכות בינה מלאכותית, או
+      לבניית מאגר מידע אחר.
+   ה. הסרה או שינוי של הודעת זכויות היוצרים או של הרישיון הזה.
+
+4. תכנים של אחרים
+   הרישיון לא חל על תכנים של צדדים שלישיים, והם כפופים לתנאים שלהם. למשל:
+   Leaflet (רישיון BSD-2-Clause); מפות ונתוני מיקום של OpenStreetMap, © התורמים
+   ל-OpenStreetMap (רישיון ODbL); סימני מסחר, ושלטים ופרסומים של מפעילי חניונים.
+   הרישיון לא טוען לבעלות על עובדות כשלעצמן, כמו המחיר של חניון מסוים.
+
+5. תרומת מידע
+   על מידע ותמונות שנשלחים לאתר חלים תנאי השימוש:
+   https://bambiker.github.io/parkinfo/terms.html
+
+6. אין אחריות
+   התכנים ניתנים כמות שהם (AS IS), בלי אחריות מכל סוג. המחיר בפועל בחניון הוא
+   הקובע. בעלי האתר לא אחראים לנזק שנגרם משימוש בתכנים.
+
+7. הפרה, דין וסמכות
+   הפרה של הרישיון מבטלת את ההרשאות שבסעיף 2(א)–(ד) למי שהפר אותו. על הרישיון
+   חלים דיני מדינת ישראל, וסמכות השיפוט היא כמפורט בתנאי השימוש.
+
+8. בקשת אישור
+   דרך "צור קשר" באתר, או ב-Issue במאגר: https://github.com/bambiker/parkinfo/issues
+
+------------------------------------------------------------------------------
+
+ENGLISH TRANSLATION (for convenience only)
+
+The code and data here are visible for reading. They are NOT open source and
+NOT open data.
+
+1. "Content" means the site's code, data files (including marker.json,
+   price-history.json and collected occupancy data), the structure, selection
+   and arrangement of the data, texts, design and images, to the extent the
+   rights in them belong to the site owner.
+
+2. Allowed without permission: (a) personal use of the site, such as finding
+   parking; (b) sharing a link to the site; (c) reading the code and data and
+   proposing changes to this repository; (d) crawling by public search engines
+   solely to show the pages in search results that link to the site; (e) any
+   use that the law or GitHub's Terms of Service permit and that a license
+   cannot restrict.
+
+3. Prohibited without prior written permission: (a) any commercial use,
+   including use in a product, service or app; (b) copying, distributing or
+   publishing the Content or a substantial part of it, even for non-profit
+   purposes; (c) automated collection (scraping, crawlers, bots, scripts),
+   except as allowed in 2(d); (d) using the Content to train, fine-tune or
+   feed AI systems, or to build another database; (e) removing or altering the
+   copyright notice or this license.
+
+4. Third-party content is not covered and stays under its own terms, for
+   example Leaflet (BSD-2-Clause); OpenStreetMap maps and location data,
+   (c) OpenStreetMap contributors (ODbL); trademarks, and parking operators'
+   signs and publications. No ownership is claimed over facts as such, for
+   example the price of a particular parking lot.
+
+5. Information and photos submitted to the site are subject to the Terms of
+   Use: https://bambiker.github.io/parkinfo/terms.html
+
+6. The Content is provided "AS IS", without warranty of any kind. The price at
+   the parking lot itself prevails. The site owner is not liable for any
+   damage arising from use of the Content.
+
+7. A breach ends the breaching party's permissions under 2(a)-(d). Israeli law
+   applies, with jurisdiction as set out in the Terms of Use.
+
+8. To request permission: the contact link on the site, or an issue at
+   https://github.com/bambiker/parkinfo/issues
