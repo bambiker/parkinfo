@@ -17,7 +17,9 @@ Copyright (c) 2025-2026 bambiker. כל הזכויות שמורות. All rights r
    ב. לשתף קישור לאתר.
    ג. לעיין בקוד ובמידע, ולהציע תיקונים ושינויים למאגר הזה.
    ד. למנועי חיפוש ציבוריים: לסרוק את דפי האתר רק כדי להציג אותם
-      בתוצאות חיפוש עם קישור לאתר.
+      בתוצאות חיפוש עם קישור לאתר. למערכות בינה מלאכותית: לקרוא את דפי האתר
+      רק כדי לתאר מה האתר עושה ולהפנות אליו, בלי להוציא או להציג מידע על
+      חניונים (מחירים, מיקומים, תפוסה).
    ה. כל שימוש שהדין או תנאי השימוש של GitHub מתירים, ושאי אפשר להגביל
       ברישיון.
 
@@ -26,8 +28,8 @@ Copyright (c) 2025-2026 bambiker. כל הזכויות שמורות. All rights r
    ב. העתקה, הפצה או פרסום של התכנים או של חלק מהותי מהם, גם שלא למטרת רווח.
    ג. איסוף אוטומטי של מידע (scraping, זחלנים, בוטים, סקריפטים), חוץ מהמותר
       בסעיף 2(ד).
-   ד. שימוש בתכנים לאימון, לכוונון או להזנה של מערכות בינה מלאכותית, או
-      לבניית מאגר מידע אחר.
+   ד. שימוש בתכנים לאימון, לכוונון או להזנה של מערכות בינה מלאכותית, חוץ
+      מהמותר בסעיף 2(ד), או לבניית מאגר מידע אחר.
    ה. הסרה או שינוי של הודעת זכויות היוצרים או של הרישיון הזה.
 
 4. תכנים של אחרים
@@ -66,7 +68,10 @@ NOT open data.
 2. Allowed without permission: (a) personal use of the site, such as finding
    parking; (b) sharing a link to the site; (c) reading the code and data and
    proposing changes to this repository; (d) crawling by public search engines
-   solely to show the pages in search results that link to the site; (e) any
+   solely to show the pages in search results that link to the site, and
+   reading of the site's pages by AI systems solely to describe what the site
+   does and refer users to it, without extracting or presenting parking data
+   (prices, locations, occupancy); (e) any
    use that the law or GitHub's Terms of Service permit and that a license
    cannot restrict.
 
@@ -75,7 +80,7 @@ NOT open data.
    publishing the Content or a substantial part of it, even for non-profit
    purposes; (c) automated collection (scraping, crawlers, bots, scripts),
    except as allowed in 2(d); (d) using the Content to train, fine-tune or
-   feed AI systems, or to build another database; (e) removing or altering the
+   feed AI systems, except as allowed in 2(d), or to build another database; (e) removing or altering the
    copyright notice or this license.
 
 4. Third-party content is not covered and stays under its own terms, for
