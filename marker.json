@@ -18796,6 +18796,25 @@
         "max": 50,
         "until": "06:00"
       }
+    ],
+    "discounts": [
+      {
+        "who": "discount_key",
+        "label": "מפתח דיסקונט (בתשלום בפנגו), עד 50 ₪",
+        "credit": 50,
+        "windows": [
+          {
+            "days": "א-ד",
+            "start": "17:00",
+            "hours": 9
+          },
+          {
+            "days": "ה",
+            "start": "17:00",
+            "hours": 57
+          }
+        ]
+      }
     ]
   },
   {
