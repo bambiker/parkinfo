@@ -331,7 +331,14 @@
         "free": true,
         "until": "08:00"
       }
-    ]
+    ],
+    "discounts": [
+      {
+        "who": "resident:רחובות",
+        "free_minutes": 120
+      }
+    ],
+    "municipal": true
   },
   {
     "lat": 31.901532795253097,
@@ -582,7 +589,8 @@
         "free": true
       }
     ],
-    "ahuzot": 78
+    "ahuzot": 78,
+    "municipal": true
   },
   {
     "lat": 32.06691831058792,
@@ -630,7 +638,8 @@
         "free": true
       }
     ],
-    "ahuzot": 48
+    "ahuzot": 48,
+    "municipal": true
   },
   {
     "lat": 32.065847622283165,
@@ -668,7 +677,8 @@
         "free": true
       }
     ],
-    "ahuzot": 53
+    "ahuzot": 53,
+    "municipal": true
   },
   {
     "lat": 32.065984219195926,
@@ -723,7 +733,8 @@
         "free": true
       }
     ],
-    "ahuzot": 196
+    "ahuzot": 196,
+    "municipal": true
   },
   {
     "lat": 32.064745531921716,
@@ -754,7 +765,8 @@
         "free": true
       }
     ],
-    "ahuzot": 51
+    "ahuzot": 51,
+    "municipal": true
   },
   {
     "lat": 31.923783264322562,
@@ -806,7 +818,8 @@
         "free": true,
         "until": "23:00"
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 31.896055925765754,
@@ -1057,7 +1070,14 @@
         "hour": 5.4,
         "max": 19
       }
-    ]
+    ],
+    "discounts": [
+      {
+        "who": "resident:רחובות",
+        "free_minutes": 120
+      }
+    ],
+    "municipal": true
   },
   {
     "lat": 31.91131830424193,
@@ -1306,7 +1326,8 @@
     "hourly": "4.6",
     "daily": "73.6",
     "imageUrl": null,
-    "dateTime": "2025-06-06T06:00:16.644Z"
+    "dateTime": "2025-06-06T06:00:16.644Z",
+    "municipal": true
   },
   {
     "lat": 32.09198696672762,
@@ -1368,7 +1389,15 @@
         "free": true,
         "until": "08:00"
       }
-    ]
+    ],
+    "discounts": [
+      {
+        "who": "resident:אשדוד",
+        "label": "תושב אשדוד שרשום במאגר החניה, חינם",
+        "free": true
+      }
+    ],
+    "municipal": true
   },
   {
     "lat": 31.81015376216909,
@@ -1394,7 +1423,15 @@
         "free": true,
         "until": "08:00"
       }
-    ]
+    ],
+    "discounts": [
+      {
+        "who": "resident:אשדוד",
+        "label": "תושב אשדוד שרשום במאגר החניה, חינם",
+        "free": true
+      }
+    ],
+    "municipal": true
   },
   {
     "lat": 31.764606985460674,
@@ -1457,7 +1494,8 @@
         "free": true
       }
     ],
-    "ahuzot": 76
+    "ahuzot": 76,
+    "municipal": true
   },
   {
     "lat": 32.08501256316085,
@@ -1488,7 +1526,8 @@
         "free": true
       }
     ],
-    "ahuzot": 21
+    "ahuzot": 21,
+    "municipal": true
   },
   {
     "lat": 32.08728870165632,
@@ -1518,7 +1557,8 @@
         "free": true
       }
     ],
-    "ahuzot": 77
+    "ahuzot": 77,
+    "municipal": true
   },
   {
     "lat": 32.08998290734283,
@@ -1548,7 +1588,8 @@
         "free": true
       }
     ],
-    "ahuzot": 10
+    "ahuzot": 10,
+    "municipal": true
   },
   {
     "lat": 32.0595965,
@@ -1579,7 +1620,8 @@
         "free": true
       }
     ],
-    "ahuzot": 26
+    "ahuzot": 26,
+    "municipal": true
   },
   {
     "lat": 32.063926954158305,
@@ -1627,7 +1669,8 @@
         "free": true
       }
     ],
-    "ahuzot": 65
+    "ahuzot": 65,
+    "municipal": true
   },
   {
     "lat": 32.12579265960731,
@@ -1639,7 +1682,8 @@
     "daily": "480",
     "imageUrl": null,
     "dateTime": "2025-06-09T11:00:02.095Z",
-    "ahuzot": 57
+    "ahuzot": 57,
+    "municipal": true
   },
   {
     "lat": 32.09558830946965,
@@ -1687,7 +1731,8 @@
         "free": true
       }
     ],
-    "ahuzot": 15
+    "ahuzot": 15,
+    "municipal": true
   },
   {
     "lat": 32.07815880772818,
@@ -1735,7 +1780,8 @@
         "free": true
       }
     ],
-    "ahuzot": 14
+    "ahuzot": 14,
+    "municipal": true
   },
   {
     "lat": 32.077258359075856,
@@ -1798,7 +1844,8 @@
         "free": true
       }
     ],
-    "ahuzot": 13
+    "ahuzot": 13,
+    "municipal": true
   },
   {
     "lat": 32.100275423267234,
@@ -1829,7 +1876,8 @@
         "free": true
       }
     ],
-    "ahuzot": 62
+    "ahuzot": 62,
+    "municipal": true
   },
   {
     "lat": 32.08321815506313,
@@ -1860,7 +1908,8 @@
         "free": true
       }
     ],
-    "ahuzot": 44
+    "ahuzot": 44,
+    "municipal": true
   },
   {
     "lat": 32.1043888331588,
@@ -1891,7 +1940,8 @@
         "free": true
       }
     ],
-    "ahuzot": 61
+    "ahuzot": 61,
+    "municipal": true
   },
   {
     "lat": 32.07409921871132,
@@ -1939,7 +1989,8 @@
         "free": true
       }
     ],
-    "ahuzot": 24
+    "ahuzot": 24,
+    "municipal": true
   },
   {
     "lat": 32.11114111273817,
@@ -1987,7 +2038,8 @@
         "free": true
       }
     ],
-    "ahuzot": 12
+    "ahuzot": 12,
+    "municipal": true
   },
   {
     "lat": 32.062199416096405,
@@ -2035,7 +2087,8 @@
         "free": true
       }
     ],
-    "ahuzot": 52
+    "ahuzot": 52,
+    "municipal": true
   },
   {
     "lat": 32.036933172421534,
@@ -2066,7 +2119,8 @@
         "free": true
       }
     ],
-    "ahuzot": 63
+    "ahuzot": 63,
+    "municipal": true
   },
   {
     "lat": 32.11438620966779,
@@ -2138,7 +2192,8 @@
         ]
       }
     ],
-    "ahuzot": 75
+    "ahuzot": 75,
+    "municipal": true
   },
   {
     "lat": 31.909316832161107,
@@ -2171,7 +2226,8 @@
     "hourly": "15",
     "daily": "20",
     "imageUrl": null,
-    "dateTime": "2025-06-12T19:27:21.408Z"
+    "dateTime": "2025-06-12T19:27:21.408Z",
+    "municipal": true
   },
   {
     "lat": 31.961194829027747,
@@ -2182,7 +2238,8 @@
     "hourly": "20",
     "daily": "20",
     "imageUrl": null,
-    "dateTime": "2025-06-12T19:28:54.232Z"
+    "dateTime": "2025-06-12T19:28:54.232Z",
+    "municipal": true
   },
   {
     "lat": 31.96233262416829,
@@ -2193,7 +2250,8 @@
     "hourly": "15",
     "daily": "15",
     "imageUrl": null,
-    "dateTime": "2025-06-12T19:30:02.136Z"
+    "dateTime": "2025-06-12T19:30:02.136Z",
+    "municipal": true
   },
   {
     "lat": 31.948694447654876,
@@ -2204,7 +2262,8 @@
     "hourly": "20",
     "daily": "20",
     "imageUrl": null,
-    "dateTime": "2025-06-12T19:31:38.400Z"
+    "dateTime": "2025-06-12T19:31:38.400Z",
+    "municipal": true
   },
   {
     "lat": 31.778955637446106,
@@ -2215,7 +2274,8 @@
     "hourly": "18",
     "daily": "108",
     "imageUrl": null,
-    "dateTime": "2025-06-22T05:42:01.988Z"
+    "dateTime": "2025-06-22T05:42:01.988Z",
+    "municipal": true
   },
   {
     "lat": 31.76090562959393,
@@ -2226,7 +2286,8 @@
     "hourly": "",
     "daily": "",
     "imageUrl": null,
-    "dateTime": "2025-06-22T05:44:40.860Z"
+    "dateTime": "2025-06-22T05:44:40.860Z",
+    "municipal": true
   },
   {
     "lat": 31.780867443339478,
@@ -2237,7 +2298,8 @@
     "hourly": "",
     "daily": "",
     "imageUrl": null,
-    "dateTime": "2025-06-22T05:57:59.931Z"
+    "dateTime": "2025-06-22T05:57:59.931Z",
+    "municipal": true
   },
   {
     "lat": 31.786068573852628,
@@ -2248,7 +2310,8 @@
     "hourly": "12",
     "daily": "18",
     "imageUrl": null,
-    "dateTime": "2025-06-22T06:04:24.914Z"
+    "dateTime": "2025-06-22T06:04:24.914Z",
+    "municipal": true
   },
   {
     "lat": 31.775909726745997,
@@ -2259,7 +2322,8 @@
     "hourly": "12",
     "daily": "72",
     "imageUrl": null,
-    "dateTime": "2025-06-22T06:05:31.402Z"
+    "dateTime": "2025-06-22T06:05:31.402Z",
+    "municipal": true
   },
   {
     "lat": 31.899452785717433,
@@ -2281,7 +2345,14 @@
     "hourly": "6.4",
     "daily": "109",
     "imageUrl": null,
-    "dateTime": "2025-06-22T07:52:31.537Z"
+    "dateTime": "2025-06-22T07:52:31.537Z",
+    "discounts": [
+      {
+        "who": "resident:ראשון לציון",
+        "free": true
+      }
+    ],
+    "municipal": true
   },
   {
     "lat": 31.965526749442382,
@@ -2299,7 +2370,14 @@
         "hour": 6.4,
         "max": 24
       }
-    ]
+    ],
+    "discounts": [
+      {
+        "who": "resident:ראשון לציון",
+        "free": true
+      }
+    ],
+    "municipal": true
   },
   {
     "lat": 31.872092884619867,
@@ -2897,7 +2975,8 @@
         "free": true
       }
     ],
-    "ahuzot": 33
+    "ahuzot": 33,
+    "municipal": true
   },
   {
     "lat": 32.060007668812524,
@@ -2928,7 +3007,8 @@
         "free": true
       }
     ],
-    "ahuzot": 22
+    "ahuzot": 22,
+    "municipal": true
   },
   {
     "lat": 32.0721241322729,
@@ -3005,7 +3085,8 @@
         "free": true
       }
     ],
-    "ahuzot": 42
+    "ahuzot": 42,
+    "municipal": true
   },
   {
     "lat": 32.08481894330278,
@@ -3053,7 +3134,8 @@
         "free": true
       }
     ],
-    "ahuzot": 16
+    "ahuzot": 16,
+    "municipal": true
   },
   {
     "lat": 32.12286144791001,
@@ -3084,7 +3166,8 @@
         "free": true
       }
     ],
-    "ahuzot": 167
+    "ahuzot": 167,
+    "municipal": true
   },
   {
     "lat": 32.05767811258954,
@@ -3132,7 +3215,8 @@
         "free": true
       }
     ],
-    "ahuzot": 88
+    "ahuzot": 88,
+    "municipal": true
   },
   {
     "lat": 32.114428919541346,
@@ -3162,7 +3246,8 @@
         "free": true
       }
     ],
-    "ahuzot": 173
+    "ahuzot": 173,
+    "municipal": true
   },
   {
     "lat": 32.109627118779635,
@@ -3202,7 +3287,8 @@
         ]
       }
     ],
-    "ahuzot": 67
+    "ahuzot": 67,
+    "municipal": true
   },
   {
     "lat": 32.08168006323586,
@@ -3233,7 +3319,8 @@
         "free": true
       }
     ],
-    "ahuzot": 30
+    "ahuzot": 30,
+    "municipal": true
   },
   {
     "lat": 31.933508567245468,
@@ -3296,7 +3383,8 @@
         "free": true
       }
     ],
-    "ahuzot": 833
+    "ahuzot": 833,
+    "municipal": true
   },
   {
     "lat": 32.1105286116249,
@@ -3338,7 +3426,8 @@
         ]
       }
     ],
-    "ahuzot": 20
+    "ahuzot": 20,
+    "municipal": true
   },
   {
     "lat": 32.06484935524119,
@@ -3386,7 +3475,8 @@
         "free": true
       }
     ],
-    "ahuzot": 54
+    "ahuzot": 54,
+    "municipal": true
   },
   {
     "lat": 32.117553044112746,
@@ -3428,7 +3518,8 @@
         ]
       }
     ],
-    "ahuzot": 18
+    "ahuzot": 18,
+    "municipal": true
   },
   {
     "lat": 32.07287553382721,
@@ -3476,7 +3567,8 @@
         "free": true
       }
     ],
-    "ahuzot": 23
+    "ahuzot": 23,
+    "municipal": true
   },
   {
     "lat": 32.06419744733532,
@@ -3524,7 +3616,8 @@
         "free": true
       }
     ],
-    "ahuzot": 49
+    "ahuzot": 49,
+    "municipal": true
   },
   {
     "lat": 32.05107374381921,
@@ -3555,7 +3648,8 @@
         "free": true
       }
     ],
-    "ahuzot": 47
+    "ahuzot": 47,
+    "municipal": true
   },
   {
     "lat": 32.10922998653004,
@@ -3603,7 +3697,8 @@
         "free": true
       }
     ],
-    "ahuzot": 28
+    "ahuzot": 28,
+    "municipal": true
   },
   {
     "lat": 32.10863655687201,
@@ -3643,7 +3738,8 @@
         ]
       }
     ],
-    "ahuzot": 72
+    "ahuzot": 72,
+    "municipal": true
   },
   {
     "lat": 32.06496118836027,
@@ -3674,7 +3770,8 @@
         "free": true
       }
     ],
-    "ahuzot": 25
+    "ahuzot": 25,
+    "municipal": true
   },
   {
     "lat": 32.10907913037258,
@@ -3732,7 +3829,8 @@
         ]
       }
     ],
-    "ahuzot": 64
+    "ahuzot": 64,
+    "municipal": true
   },
   {
     "lat": 32.067025075619604,
@@ -3780,7 +3878,8 @@
         "free": true
       }
     ],
-    "ahuzot": 31
+    "ahuzot": 31,
+    "municipal": true
   },
   {
     "lat": 32.063004543825194,
@@ -3811,7 +3910,8 @@
         "free": true
       }
     ],
-    "ahuzot": 43
+    "ahuzot": 43,
+    "municipal": true
   },
   {
     "lat": 32.113116718970865,
@@ -3859,7 +3959,8 @@
         "free": true
       }
     ],
-    "ahuzot": 50
+    "ahuzot": 50,
+    "municipal": true
   },
   {
     "lat": 32.08672967129032,
@@ -3890,7 +3991,8 @@
         "free": true
       }
     ],
-    "ahuzot": 83
+    "ahuzot": 83,
+    "municipal": true
   },
   {
     "lat": 32.062883615973206,
@@ -3955,7 +4057,8 @@
         ]
       }
     ],
-    "ahuzot": 170
+    "ahuzot": 170,
+    "municipal": true
   },
   {
     "lat": 32.06602314143048,
@@ -4003,7 +4106,8 @@
         "free": true
       }
     ],
-    "ahuzot": 58
+    "ahuzot": 58,
+    "municipal": true
   },
   {
     "lat": 32.09407860228592,
@@ -4041,7 +4145,8 @@
         "free": true
       }
     ],
-    "ahuzot": 66
+    "ahuzot": 66,
+    "municipal": true
   },
   {
     "lat": 32.117462175181316,
@@ -4081,7 +4186,8 @@
         ]
       }
     ],
-    "ahuzot": 39
+    "ahuzot": 39,
+    "municipal": true
   },
   {
     "lat": 32.08551160950921,
@@ -4144,7 +4250,8 @@
         "free": true
       }
     ],
-    "ahuzot": 86
+    "ahuzot": 86,
+    "municipal": true
   },
   {
     "lat": 32.079647869438816,
@@ -4192,7 +4299,8 @@
         "free": true
       }
     ],
-    "ahuzot": 11
+    "ahuzot": 11,
+    "municipal": true
   },
   {
     "lat": 31.862953859314047,
@@ -4314,7 +4422,8 @@
     "daily": "",
     "imageUrl": null,
     "dateTime": "2025-07-08T19:28:49.156Z",
-    "ahuzot": 2016
+    "ahuzot": 2016,
+    "municipal": true
   },
   {
     "lat": 32.19274490515423,
@@ -4510,7 +4619,14 @@
         "free": true,
         "until": "08:00"
       }
-    ]
+    ],
+    "discounts": [
+      {
+        "who": "resident:רחובות",
+        "free_minutes": 120
+      }
+    ],
+    "municipal": true
   },
   {
     "lat": 31.910517934915433,
@@ -4600,7 +4716,14 @@
         "free": true,
         "until": "08:00"
       }
-    ]
+    ],
+    "discounts": [
+      {
+        "who": "resident:רחובות",
+        "free_minutes": 120
+      }
+    ],
+    "municipal": true
   },
   {
     "lat": 31.909774497124612,
@@ -4667,7 +4790,8 @@
         "free": true,
         "until": "08:00"
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 32.89235491410316,
@@ -4856,7 +4980,8 @@
         "minute": 0.5,
         "max": 96
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 32.083017754347686,
@@ -4874,7 +4999,8 @@
         "minute": 0.5,
         "max": 96
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 32.05168000743949,
@@ -4915,7 +5041,8 @@
         ],
         "max": 60
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 32.052345143017206,
@@ -4956,7 +5083,8 @@
         ],
         "max": 60
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 32.05100986914619,
@@ -4997,7 +5125,8 @@
         ],
         "max": 60
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 32.06090261531949,
@@ -5008,7 +5137,8 @@
     "hourly": "20",
     "daily": "60",
     "imageUrl": null,
-    "dateTime": "2025-07-23T07:50:07.172Z"
+    "dateTime": "2025-07-23T07:50:07.172Z",
+    "municipal": true
   },
   {
     "lat": 32.0743444860664,
@@ -5019,7 +5149,8 @@
     "hourly": "20",
     "daily": "60",
     "imageUrl": null,
-    "dateTime": "2025-07-23T07:55:35.762Z"
+    "dateTime": "2025-07-23T07:55:35.762Z",
+    "municipal": true
   },
   {
     "lat": 32.327674989421546,
@@ -5634,7 +5765,8 @@
         "free": true,
         "until": "08:00"
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 31.764047854224504,
@@ -5668,7 +5800,8 @@
         "free": true,
         "until": "08:00"
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 31.76705160897185,
@@ -5739,7 +5872,8 @@
     "hourly": "57",
     "daily": "57",
     "imageUrl": null,
-    "dateTime": "2025-08-11T06:19:45.796Z"
+    "dateTime": "2025-08-11T06:19:45.796Z",
+    "municipal": true
   },
   {
     "lat": 31.82368188896799,
@@ -5750,7 +5884,8 @@
     "hourly": "57",
     "daily": "57",
     "imageUrl": null,
-    "dateTime": "2025-08-11T06:20:13.427Z"
+    "dateTime": "2025-08-11T06:20:13.427Z",
+    "municipal": true
   },
   {
     "lat": 31.770612678221212,
@@ -5761,7 +5896,8 @@
     "hourly": "57",
     "daily": "57",
     "imageUrl": null,
-    "dateTime": "2025-08-11T06:21:22.683Z"
+    "dateTime": "2025-08-11T06:21:22.683Z",
+    "municipal": true
   },
   {
     "lat": 31.893212045843832,
@@ -5825,7 +5961,8 @@
     "hourly": "12",
     "daily": "100",
     "imageUrl": null,
-    "dateTime": "2025-08-12T10:37:55.946Z"
+    "dateTime": "2025-08-12T10:37:55.946Z",
+    "municipal": true
   },
   {
     "lat": 32.18671043835537,
@@ -5836,7 +5973,8 @@
     "hourly": "9",
     "daily": "100",
     "imageUrl": null,
-    "dateTime": "2026-01-19T10:49:56.261Z"
+    "dateTime": "2026-01-19T10:49:56.261Z",
+    "municipal": true
   },
   {
     "lat": 32.19844368176343,
@@ -6576,7 +6714,8 @@
         "free": true
       }
     ],
-    "ahuzot": 80
+    "ahuzot": 80,
+    "municipal": true
   },
   {
     "lat": 32.0995210659355,
@@ -6624,7 +6763,8 @@
         ]
       }
     ],
-    "ahuzot": 81
+    "ahuzot": 81,
+    "municipal": true
   },
   {
     "lat": 32.08369610353957,
@@ -6924,7 +7064,8 @@
         "minute": 0.36666666666666664,
         "max": 132
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 31.780479588495226,
@@ -6948,7 +7089,8 @@
         "minute": 0.36666666666666664,
         "max": 132
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 31.779828001474698,
@@ -6972,7 +7114,8 @@
         "minute": 0.36666666666666664,
         "max": 132
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 31.775911199084806,
@@ -6996,7 +7139,8 @@
         "minute": 0.36666666666666664,
         "max": 132
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 31.908045415797098,
@@ -7051,9 +7195,62 @@
     "discounts": [
       {
         "who": "resident:הרצליה",
-        "percent": 50
+        "label": "תושב הרצליה עם תו דיגיטלי, 50% (ושעתיים חינם בערב ובשישי)",
+        "tariff": [
+          {
+            "label": "ערב",
+            "days": "א-ה,ש",
+            "entry": "20:00-23:00",
+            "rates": [
+              {
+                "minutes": 120,
+                "hour": 0
+              },
+              {
+                "hour": 9,
+                "unit": 15
+              }
+            ],
+            "max": 36,
+            "until": "05:00"
+          },
+          {
+            "label": "שישי",
+            "days": "ו",
+            "entry": "07:00-13:00",
+            "rates": [
+              {
+                "minutes": 120,
+                "hour": 0
+              },
+              {
+                "hour": 9,
+                "unit": 15
+              }
+            ],
+            "max": 36,
+            "until": "05:00"
+          },
+          {
+            "label": "שאר השעות",
+            "rates": [
+              {
+                "minutes": 60,
+                "hour": 9,
+                "unit": 60
+              },
+              {
+                "hour": 9,
+                "unit": 15
+              }
+            ],
+            "max": 36,
+            "until": "05:00"
+          }
+        ]
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 32.80534394450615,
@@ -9366,12 +9563,7 @@
         "until": "08:00"
       }
     ],
-    "discounts": [
-      {
-        "who": "resident:נס ציונה",
-        "free_minutes": 120
-      }
-    ]
+    "municipal": true
   },
   {
     "lat": 32.771981371364156,
@@ -9400,7 +9592,8 @@
         "max": 48,
         "grace": 10
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 32.77545816633838,
@@ -10397,7 +10590,8 @@
     "hourly": "6",
     "daily": "28",
     "imageUrl": null,
-    "dateTime": "2025-09-15T11:46:33.086Z"
+    "dateTime": "2025-09-15T11:46:33.086Z",
+    "municipal": true
   },
   {
     "lat": 31.90310823311471,
@@ -10423,7 +10617,8 @@
         ],
         "max": 88
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 31.908331042326203,
@@ -10449,7 +10644,14 @@
         "free": true,
         "until": "07:00"
       }
-    ]
+    ],
+    "discounts": [
+      {
+        "who": "resident:מודיעין-מכבים-רעות",
+        "free": true
+      }
+    ],
+    "municipal": true
   },
   {
     "lat": 31.9181206889202,
@@ -10460,7 +10662,8 @@
     "hourly": "",
     "daily": "",
     "imageUrl": null,
-    "dateTime": "2025-09-25T05:46:28.922Z"
+    "dateTime": "2025-09-25T05:46:28.922Z",
+    "municipal": true
   },
   {
     "lat": 31.920669206277086,
@@ -10471,7 +10674,8 @@
     "hourly": "",
     "daily": "",
     "imageUrl": null,
-    "dateTime": "2025-09-25T05:47:59.793Z"
+    "dateTime": "2025-09-25T05:47:59.793Z",
+    "municipal": true
   },
   {
     "lat": 31.891688047537826,
@@ -10482,7 +10686,8 @@
     "hourly": "",
     "daily": "",
     "imageUrl": null,
-    "dateTime": "2025-09-25T05:52:23.759Z"
+    "dateTime": "2025-09-25T05:52:23.759Z",
+    "municipal": true
   },
   {
     "lat": 31.592866070485677,
@@ -13906,7 +14111,15 @@
         "free": true,
         "until": "08:00"
       }
-    ]
+    ],
+    "discounts": [
+      {
+        "who": "resident:ערד",
+        "label": "תושב ערד עם תו עירוני, חינם",
+        "free": true
+      }
+    ],
+    "municipal": true
   },
   {
     "lat": 31.1958702256603,
@@ -13992,7 +14205,8 @@
     "hourly": "",
     "daily": "",
     "imageUrl": null,
-    "dateTime": "2026-02-01T11:36:45.034Z"
+    "dateTime": "2026-02-01T11:36:45.034Z",
+    "municipal": true
   },
   {
     "lat": 32.10921414076334,
@@ -14003,7 +14217,8 @@
     "hourly": "",
     "daily": "",
     "imageUrl": null,
-    "dateTime": "2026-02-01T11:39:14.840Z"
+    "dateTime": "2026-02-01T11:39:14.840Z",
+    "municipal": true
   },
   {
     "lat": 32.106700920241074,
@@ -14014,7 +14229,8 @@
     "hourly": "",
     "daily": "",
     "imageUrl": null,
-    "dateTime": "2026-02-01T11:40:58.224Z"
+    "dateTime": "2026-02-01T11:40:58.224Z",
+    "municipal": true
   },
   {
     "lat": 32.10886812175435,
@@ -14025,7 +14241,8 @@
     "hourly": "",
     "daily": "",
     "imageUrl": null,
-    "dateTime": "2026-02-01T11:42:57.615Z"
+    "dateTime": "2026-02-01T11:42:57.615Z",
+    "municipal": true
   },
   {
     "lat": 32.106837510090514,
@@ -14036,7 +14253,8 @@
     "hourly": "",
     "daily": "",
     "imageUrl": null,
-    "dateTime": "2026-02-01T11:52:39.475Z"
+    "dateTime": "2026-02-01T11:52:39.475Z",
+    "municipal": true
   },
   {
     "lat": 31.978187299469557,
@@ -14411,7 +14629,8 @@
         "who": "resident:רחובות",
         "free_minutes": 120
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 31.94668304561245,
@@ -14543,7 +14762,14 @@
     "hourly": "5.4",
     "daily": "36",
     "imageUrl": null,
-    "dateTime": "2026-07-06T19:08:28.093Z"
+    "dateTime": "2026-07-06T19:08:28.093Z",
+    "discounts": [
+      {
+        "who": "resident:רחובות",
+        "free_minutes": 120
+      }
+    ],
+    "municipal": true
   },
   {
     "lat": 31.8936457310773,
@@ -14981,7 +15207,8 @@
           }
         ]
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 31.76639485079133,
@@ -14993,7 +15220,8 @@
     "daily": "",
     "imageUrl": "https://i.imgur.com/efDP7c9.jpeg",
     "dateTime": "2026-11-19T16:45:58.879Z",
-    "photoTime": "2026-11-19T18:45:28"
+    "photoTime": "2026-11-19T18:45:28",
+    "municipal": true
   },
   {
     "lat": 32.04112359187309,
@@ -15070,7 +15298,8 @@
         "free": true
       }
     ],
-    "ahuzot": 32
+    "ahuzot": 32,
+    "municipal": true
   },
   {
     "lat": 32.0707019,
@@ -15133,7 +15362,8 @@
         "free": true
       }
     ],
-    "ahuzot": 19
+    "ahuzot": 19,
+    "municipal": true
   },
   {
     "lat": 32.057896,
@@ -15171,7 +15401,8 @@
         "free": true
       }
     ],
-    "ahuzot": 41
+    "ahuzot": 41,
+    "municipal": true
   },
   {
     "lat": 32.073074,
@@ -15218,7 +15449,8 @@
         "label": "תג נכה – כסא גלגלים, חינם",
         "free": true
       }
-    ]
+    ],
+    "municipal": true
   },
   {
     "lat": 32.0626751,

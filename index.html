@@ -338,14 +338,14 @@
             </button>
         </div>
         <div id="legendItems" class="legend-grid"></div>
-        <div class="legend-sub">טבעת סביב החניון: מצב עכשיו (חניוני אחוזות החוף בתל אביב), או כחול לחניון עירוני</div>
+        <div class="legend-sub">טבעת סביב החניון: מצב עכשיו (חניוני אחוזות החוף בתל אביב), או כחול לחניון עירוני חינם</div>
         <div class="legend-grid">
             <div class="legend-item"><span class="legend-ring" style="border-color:#1e8e3e"></span>יש מקום</div>
             <div class="legend-item"><span class="legend-ring" style="border-color:#e37400"></span>מעט מקומות</div>
             <div class="legend-item"><span class="legend-ring" style="border-color:#d93025"></span>מלא</div>
             <div class="legend-item"><span class="legend-ring" style="border-color:#5f6368"></span>סגור</div>
             <div class="legend-item"><span class="legend-ring" style="border-color:#fff; box-shadow:0 0 0 1px #c5cbd3"></span>לא ידוע</div>
-            <div class="legend-item"><span class="legend-ring" style="border-color:#1a73e8"></span>חניון עירוני</div>
+            <div class="legend-item"><span class="legend-ring" style="border-color:#1a73e8; background:#1f2328"></span>עירוני חינם</div>
         </div>
         <div class="legend-note">לחיצה על חניון: פרטים מלאים, תמונה וניווט עם Waze</div>
     </div>
@@ -762,6 +762,11 @@ const MARKER_COLORS = {
     green: "#1e7d3a"
 };
 
+// חניון עירוני בתשלום מוצג בכחול. חניון עירוני חינם נשאר שחור, עם טבעת כחולה (ראו getPriceIcon)
+function markerColor(data) {
+    return MARKER_COLORS[data.municipal && data.color === "violet" ? "blue" : data.color] || data.color;
+}
+
 // "החניה שלי": שעת כניסה ומשך שהמשתמש בחר
 function priceMode() {
     return document.querySelector('input[name="priceDisplay"]:checked')?.value || "daily";
@@ -872,13 +877,14 @@ function getPriceIcon(data) {
 
     const fontSize = svgText.length <= 2 ? 100 : svgText.length === 3 ? 80 : 60;
     const safeText = svgText.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    // טבעת: הסטטוס החי של החניון (אחוזות החוף). כחול = חניון עירוני בלי סטטוס חי. לבן = לא ידוע
+    // טבעת: הסטטוס החי של החניון (אחוזות החוף). כחול = חניון עירוני חינם. לבן = לא ידוע
     const live = currentLive(data);
-    const ring = live ? live.color : data.municipal ? "#1a73e8" : "white", ringWidth = (live || data.municipal) ? 26 : 14;
+    const freeMunicipal = data.municipal && color === "black";
+    const ring = live ? live.color : freeMunicipal ? "#1a73e8" : "white", ringWidth = (live || freeMunicipal) ? 26 : 14;
 
     const circleSVGString = `
         <svg version="1.2" baseProfile="tiny" xmlns="http://www.w3.org/2000/svg" width="250" height="250">
-            <circle cx="125" cy="125" r="108" fill="${MARKER_COLORS[color] || color}" stroke="${ring}" stroke-width="${ringWidth}" />
+            <circle cx="125" cy="125" r="108" fill="${markerColor(data)}" stroke="${ring}" stroke-width="${ringWidth}" />
             <text x="50%" y="50%" text-anchor="middle" fill="white" font-size="${fontSize}px" font-weight="bold" font-family="Rubik, Arial, sans-serif" dy=".35em">${safeText}</text>
         </svg>`;
 
@@ -1136,10 +1142,10 @@ function updateMarkerCount() {
 
 // מקרא: סגור כברירת מחדל, וזוכר אם המשתמש פתח אותו
 const LEGEND_ITEMS = [
-    ["violet", "חניון בתשלום"],
+    ["violet", "חניון בתשלום, לא עירוני"],
     ["black", "חניון בחינם"],
     ["grey", "חניה חופשית ברחוב"],
-    ["blue", "ברחוב, חופשי בלילה"],
+    ["blue", "עירוני בתשלום, חניון או רחוב"],
     ["orange", "ברחוב, לדיירים בלילה"],
     ["red", "חניה אסורה"],
     ["green", "חניה מיוחדת"]
@@ -1648,7 +1654,7 @@ function renderNear() {
     rows.forEach(r => {
         const li = document.createElement("li"), b = document.createElement("button");
         const dot = document.createElement("span"); dot.className = "near-dot";
-        dot.style.background = MARKER_COLORS[r.m.data.color] || r.m.data.color;
+        dot.style.background = markerColor(r.m.data);
         const live = currentLive(r.m.data);
         if (live) dot.style.border = `3px solid ${live.color}`;
         const name = document.createElement("span"); name.className = "near-name";
