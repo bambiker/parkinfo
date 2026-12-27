@@ -238,6 +238,36 @@
             color: white;
             cursor: pointer;
         }
+        /* טופס הוספה ועריכה של חניון */
+        #controls { background: #f9f9f9; padding: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-top: 20px; box-sizing: border-box; }
+        #controls *, #controls *::before { box-sizing: border-box; }
+        #controls [hidden] { display: none !important; }
+        .form-title { margin: 0 0 4px; font-size: 20px; }
+        .form-intro { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+        .form-step { border: 1px solid #d9dee5; border-radius: 12px; background: #fff; padding: 14px; margin: 0 0 14px; min-width: 0; }
+        .form-step h3 { margin: 0 0 6px; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+        .step-num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; }
+        .form-hint { margin: 0 0 10px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+        #controls input[type="text"], #controls input[type="search"], #controls input[type="url"], #controls select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #aab3bf; font-size: 16px; background: #fff; }
+        .form-field { margin-top: 12px; }
+        .form-field > label { display: block; font-weight: bold; margin-bottom: 4px; }
+        .form-row { display: flex; gap: 8px; }
+        .form-row > * { flex: 1; min-width: 0; }
+        .form-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--primary); background: #fff; color: var(--primary); font-size: 16px; font-weight: bold; cursor: pointer; text-align: center; }
+        .form-btn.main { background: #1e7d3a; border-color: #1e7d3a; color: #fff; flex: 2; }
+        .form-btn.plain { border-color: #aab3bf; color: var(--text); }
+        .form-btn:disabled { opacity: 0.6; cursor: default; }
+        .file-btn { position: relative; }
+        .file-btn input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+        .file-btn:focus-within { outline: 3px solid #8ab8ff; outline-offset: 1px; }
+        #photoPreview { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 14px; color: var(--muted); }
+        #photoPreview img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid #ccc; }
+        .type-option { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border: 1px solid #aab3bf; border-radius: 8px; margin-top: 8px; cursor: pointer; }
+        .type-option:has(input:checked) { border-color: var(--primary); background: #eaf2ff; font-weight: bold; }
+        .type-option input { width: 18px; height: 18px; margin: 0; }
+        .form-error { color: #b3261e; font-weight: bold; font-size: 14px; margin: 8px 0 0; }
+        #controls details { margin: 0 0 14px; }
+        #controls summary { cursor: pointer; padding: 10px 0; font-weight: bold; color: var(--primary); }
         .spinner {
          border: 6px solid #f3f3f3;
          border-top: 6px solid #28a745; /* ירוק */
@@ -514,84 +544,93 @@ document.getElementById("searchBox").addEventListener("keydown", function(event)
     <img id="modalImage" src="" alt="תמונה מוגדלת">
 </div>
 
-<div id="controls" style="background-color: #f9f9f9; padding: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-top: 20px;display: none;">
+<div id="controls" style="display: none;">
 
 <div id="markerFields">
-    <div  style="font-weight: bold; margin-bottom: 15px;">תודה על העזרה!</div>
-    <div id="editNotice" style="display: none; background: #ffc107; padding: 10px; border-radius: 8px; font-weight: bold; color: black;">
-         עריכת חניון קיים 
-    </div>
-	
-    <div id="smallMapContainer" style="display:none; margin-bottom: 15px;">
-       <label style="font-weight: bold;">בחירת מיקום על המפה:<span style="color:red">*</span></label>
-       <div style="height: 200px; margin-top: 10px;">
-           <div id="smallMap" style="height: 100%;border: 1px solid #ccc; border-radius: 8px;"></div> 
-   	   <small>נא להזיז את המפה כך שהסמן האדום יהיה במקום החניה</small>
-       </div>
-    </div>
-<br>
-    <div style="margin-bottom: 15px;">
-        <label for="markerColor" style="display: block; font-weight: bold; margin-bottom: 5px;">סוג החניה:<span style="color:red">*</span></label>
-        <select id="markerColor" style="width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #ccc;">
-            <option value="violet">סגול - חניון בתשלום</option>
-            <option value="black">שחור - חניון בחינם</option>
-	    <option value="grey">אפור - חניה חופשית ברחוב</option>
-            <option value="blue">כחול - חנית רחוב בתשלום במהלך היום וחופשית בלילה</option>
-            <option value="orange">כתום - חנית רחוב בתשלום במהלך היום ולדיירים בלילה</option>
-            <option value="red">אדום - חניה אסורה</option>
-            <option value="green">ירוק - חניה מיוחדת</option>
-        </select>
-    </div>
-    <div style="margin-bottom: 15px;">
-        <label for="markerImage" style="font-weight: bold;"> לצרף תמונה של שלט המחיר (או של החניון עצמו בחניון חינמי):<span style="color:red">*</span></label>
-        <input type="file" id="markerImage" accept="image/*" capture="environment" style="display: block; margin-top: 5px;">
-        <div id="photoTimeInfo" style="font-size: 14px; color: #4a5361; margin-top: 4px;" hidden></div>
-    </div>
+    <h2 class="form-title" id="formTitle">הוספת חניון</h2>
+    <p class="form-intro" id="formIntro">תודה על העזרה! ארבעה שלבים קצרים, ואנחנו נבדוק ונוסיף למפה.</p>
 
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
-        <div style="flex: 1; min-width: 240px;">
-            <label for="markerText" style="font-weight: bold;">שם החניון והערות:</label>
-            <input type="text" id="markerText" placeholder="כתוב משהו..." style="width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #ccc;">
+    <section class="form-step" id="smallMapContainer" aria-labelledby="stepPlace">
+        <h3 id="stepPlace"><span class="step-num">1</span>איפה החניון?</h3>
+        <p class="form-hint">הזיזו את המפה עד שהסמן האדום נמצא על החניון, או חפשו כתובת.</p>
+        <div class="form-row" style="margin-bottom: 8px;">
+            <input type="search" id="placeSearch" aria-label="חיפוש כתובת של החניון" placeholder="רחוב ועיר" enterkeyhint="search">
+            <button type="button" class="form-btn" style="flex: none;" onclick="searchPlace()">חיפוש</button>
         </div>
-    </div>    
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
-        <div style="flex: 1; min-width: 240px;">
-            <label for="markerText" style="font-weight: bold;">אתר אינטרנט (אם קיים):</label>
-            <input type="text" id="markerURL" placeholder="כתוב משהו..." style="width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #ccc;">
+        <p class="form-error" id="placeError" role="alert" hidden></p>
+        <p class="form-hint" id="placeFound" role="status" hidden></p>
+        <div id="smallMap" style="height: 240px; border: 1px solid #ccc; border-radius: 8px;"></div>
+    </section>
+
+    <section class="form-step" aria-labelledby="stepPhoto">
+        <h3 id="stepPhoto"><span class="step-num">2</span>תמונה או קישור</h3>
+        <p class="form-hint">צלמו את השלט של החניון. גם בחניון חינמי, כדי שנוכל לוודא שהוא חינם. את המחירים נמלא בשבילכם מהתמונה.</p>
+        <div class="form-row">
+            <label class="form-btn file-btn">צילום עכשיו<input type="file" id="markerImage" accept="image/*" capture="environment"></label>
+            <label class="form-btn file-btn">בחירה מהגלריה<input type="file" id="markerImageGallery" accept="image/*"></label>
         </div>
-    </div>    
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
-        <div style="flex: 1; min-width: 60px;">
-            <label for="markerHourly" style="font-weight: bold;">מחיר שעתי:</label>
-            <input type="text" id="markerHourly" style="width: 40px; padding: 8px; border-radius: 8px; border: 1px solid #ccc;">
+        <div id="photoPreview" hidden><img id="photoPreviewImg" alt="התמונה שנבחרה"><span id="photoTimeInfo"></span></div>
+        <div class="form-field">
+            <label for="markerURL">אין תמונה? קישור לאתר שבו מופיע המחיר, או שכתוב בו שהחניה חינם</label>
+            <input type="text" id="markerURL" inputmode="url" dir="ltr" placeholder="https://">
         </div>
-        <div style="flex: 1; min-width: 60px;">
-            <label for="markerDaily" style="font-weight: bold;">מחיר יומי:</label>
-            <input type="text" id="markerDaily" style="width: 40px; padding: 8px; border-radius: 8px; border: 1px solid #ccc;">
+        <p class="form-error" id="photoError" role="alert" hidden></p>
+    </section>
+
+    <section class="form-step" aria-labelledby="stepType">
+        <h3 id="stepType"><span class="step-num">3</span>איזו חניה זאת?</h3>
+        <div role="radiogroup" aria-labelledby="stepType">
+            <label class="type-option"><input type="radio" name="markerType" value="violet">חניון בתשלום</label>
+            <label class="type-option"><input type="radio" name="markerType" value="black">חניון בחינם</label>
+            <label class="type-option"><input type="radio" name="markerType" value="other">משהו אחר</label>
         </div>
+        <div id="otherFields" hidden>
+            <div class="form-field">
+                <label for="markerOther">מה בדיוק?</label>
+                <select id="markerOther">
+                    <option value="">בחירה מהרשימה</option>
+                    <option value="grey">חניה חופשית ברחוב</option>
+                    <option value="blue">חניה ברחוב, בתשלום ביום וחופשית בלילה</option>
+                    <option value="orange">חניה ברחוב, בתשלום ביום ולדיירים בלבד בלילה</option>
+                    <option value="red">מקום שהחניה בו אסורה</option>
+                    <option value="green">חניה מיוחדת (נכים, טעינה, משאיות וכדומה)</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label for="markerOtherText">מה חשוב לדעת על החניה הזאת?</label>
+                <input type="text" id="markerOtherText" placeholder="למשל: רק לרכב חשמלי בזמן טעינה">
+            </div>
+        </div>
+        <p class="form-error" id="typeError" role="alert" hidden></p>
+    </section>
+
+    <section class="form-step" aria-labelledby="stepName">
+        <h3 id="stepName"><span class="step-num">4</span><label for="markerText">איך לקרוא לחניון?</label></h3>
+        <p class="form-hint" id="nameHint">אין שם בשלט? כתבו רחוב ומספר, או מקום מוכר קרוב. למשל: "הרצל 20, רחובות" או "ליד הספרייה העירונית".</p>
+        <input type="text" id="markerText" aria-describedby="nameHint">
+        <p class="form-error" id="nameError" role="alert" hidden></p>
+    </section>
+
+    <details id="moreFields">
+        <summary>פרטים נוספים (לא חובה)</summary>
+        <div class="form-row">
+            <div><label for="markerHourly" style="font-weight: bold;">מחיר לשעה (₪)</label><input type="text" id="markerHourly" inputmode="decimal"></div>
+            <div><label for="markerDaily" style="font-weight: bold;">מחיר ליום (₪)</label><input type="text" id="markerDaily" inputmode="decimal"></div>
+        </div>
+        <div class="form-field">
+            <label for="contactInfo">טלפון או אימייל, אם נצטרך לשאול משהו</label>
+            <input type="text" id="contactInfo">
+            <p class="form-hint" style="margin-top: 4px;">הפרטים לא יופיעו באתר ולא יישמרו.</p>
+        </div>
+    </details>
+
+    <div class="form-row">
+        <button type="button" id="submitBtn" class="form-btn main" onclick="submitForm()">שליחה לבדיקה</button>
+        <button type="button" class="form-btn plain" onclick="cancelsave()">ביטול</button>
     </div>
-אם צילמתם את שלט המחיר, או שהמידע קיים באתר האינטרנט של החניון (וצירפתם את כתובת האתר), אנו נמלא את המחיר לשעה ומחיר יומי<br><br>
-
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
-        <div style="flex: 1; min-width: 240px;">
-            <label for="contactInfo" style="font-weight: bold;">פרטי קשר (אימייל, ווטסאפ או משהו אחר, אופציונלי, המידע לא ישמר, הוא נועד כדי שנפנה אליכם אם יהיה לנו משהו לא ברור בתהליך אישור הוספת/עריכת חניון):</label><br>
-            <input type="text" id="contactInfo" placeholder="הכנס כתובת מייל או מספר טלפון (לא חובה)" style="width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #ccc;" />
-        </div>
-    </div>    
-	
-
-    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <button onclick="submitForm()" style="padding: 10px 15px; background-color: #28a745; color: white; border: none; border-radius: 8px; cursor: pointer;">
-            💾 אישור 
-        </button>
-        <button onclick="cancelsave()" style="padding: 10px 15px; background-color: #28a745; color: white; border: none; border-radius: 8px; cursor: pointer;">
-            ביטול 
-        </button>
-        <div id="loadingSpinner" style="display: none; direction: rtl; margin-top: 10px; text-align: center;">
-            <div class="spinner"></div>
-            <div style="margin-top: 5px;">⏳ שולח נתונים, נא להמתין...</div>
-        </div>
-
+    <div id="loadingSpinner" style="display: none; margin-top: 10px; text-align: center;">
+        <div class="spinner"></div>
+        <div style="margin-top: 5px;">שולח, נא להמתין...</div>
     </div>
 </div>
 </div>
@@ -601,22 +640,12 @@ document.getElementById("searchBox").addEventListener("keydown", function(event)
 let addMode = false;
 
 function toggleAddMode() {
+    if (window.markerBeingEdited) cancelsave(); // עוברים מעריכה להוספה: מתחילים טופס נקי
     addMode = true;
-    
-    document.getElementById("controls").style.display = "block" ;
-	
-    const isEditing = getComputedStyle(document.getElementById("editNotice")).display === "block";
-    const smallMapContainer = document.getElementById("smallMapContainer");
-
-    if (smallMapContainer) {
-        smallMapContainer.style.display = (addMode && !isEditing) ? "block" : "none";
-    }
-
+    setFormMode(false);
+    document.getElementById("controls").style.display = "block";
     scrollToForm();
-    if (addMode && !isEditing && !smallMap) 
-    {
-        setTimeout(initSmallMap, 100);
-    }
+    setTimeout(initSmallMap, 100);
     markers.forEach(m => {
         m.marker.dragging["disable"]();
     });
@@ -1011,13 +1040,6 @@ popupHTML += `&ensp;<button onclick="map.closePopup()"
     updateMarkerCount();
     updateLastUpdatedDate();
 
-    // Clear inputs
-    document.getElementById("markerText").value = "";
-    document.getElementById("markerURL").value = "";
-    document.getElementById("markerHourly").value = "";
-    document.getElementById("markerDaily").value = "";	
-    document.getElementById("markerImage").value = "";
-    clearPhotoTime();
     addMode = false;
 
 }
@@ -1272,33 +1294,106 @@ function updateLastUpdatedDate() {
 }
 function cancelsave() {
     document.getElementById("controls").style.display = "none";
-    document.getElementById("smallMapContainer").style.display = "none";
-    document.getElementById("editNotice").style.display = "none";
     addMode = false;
-    window.markerBeingEdited = null;	
-    // Clear inputs
-    document.getElementById("markerText").value = "";
-    document.getElementById("markerURL").value = "";
-    document.getElementById("markerHourly").value = "";
-    document.getElementById("markerDaily").value = "";	
-    document.getElementById("markerImage").value = "";	
-    clearPhotoTime();
+    window.markerBeingEdited = null;
+    resetForm();
 }
 
+function resetForm() {
+    ["markerText", "markerURL", "markerHourly", "markerDaily", "contactInfo", "markerOtherText", "placeSearch"]
+        .forEach(id => { document.getElementById(id).value = ""; });
+    document.getElementById("moreFields").open = false;
+    document.getElementById("placeFound").hidden = true;
+    setFormColor("");
+    clearPhoto();
+    clearFormErrors();
+}
+
+// הוספה: כל ארבעת השלבים. עריכה: המיקום לא משתנה ולכן שלב 1 מוסתר
+function setFormMode(editing) {
+    document.getElementById("formTitle").textContent = editing ? "עריכת חניון" : "הוספת חניון";
+    document.getElementById("formIntro").textContent = editing
+        ? "עדכנו מה שהשתנה, וצרפו תמונה עדכנית של השלט או קישור לאתר."
+        : "תודה על העזרה! ארבעה שלבים קצרים, ואנחנו נבדוק ונוסיף למפה.";
+    document.getElementById("smallMapContainer").hidden = editing;
+    document.querySelectorAll("#controls .step-num").forEach(n => { n.hidden = editing; });
+}
+
+function setFormColor(color) {
+    const other = !!color && color !== "violet" && color !== "black";
+    document.querySelectorAll('input[name="markerType"]').forEach(r => { r.checked = r.value === (other ? "other" : color); });
+    document.getElementById("markerOther").value = other ? color : "";
+    document.getElementById("otherFields").hidden = !other;
+}
+
+function formColor() {
+    const type = document.querySelector('input[name="markerType"]:checked')?.value || "";
+    return type === "other" ? document.getElementById("markerOther").value : type;
+}
+
+document.querySelectorAll('input[name="markerType"]').forEach(r => r.addEventListener("change", () => {
+    document.getElementById("otherFields").hidden = r.value !== "other";
+}));
+
+function clearFormErrors() {
+    document.querySelectorAll("#controls .form-error").forEach(e => { e.hidden = true; e.textContent = ""; });
+}
+
+// השגיאה של שלב נעלמת ברגע שמשנים בו משהו
+["input", "change"].forEach(type => document.getElementById("controls").addEventListener(type, e => {
+    e.target.closest(".form-step")?.querySelectorAll(".form-error").forEach(x => { x.hidden = true; });
+}));
+
+function showFormError(id, text) {
+    const e = document.getElementById(id);
+    e.textContent = text;
+    e.hidden = false;
+}
+
+// חיפוש כתובת במפה הקטנה של הטופס
+function searchPlace() {
+    const box = document.getElementById("placeSearch");
+    const query = box.value.trim();
+    document.getElementById("placeError").hidden = true;
+    document.getElementById("placeFound").hidden = true;
+    if (!query || !smallMap) return;
+    box.blur();
+    fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=10&addressdetails=1&accept-language=he&countrycodes=il&q=${encodeURIComponent(query)}`)
+        .then(res => res.json())
+        .then(data => {
+            if (!data || !data.length) {
+                showFormError("placeError", "הכתובת לא נמצאה. אפשר לנסות בלי מספר הבית, או להזיז את המפה.");
+                return;
+            }
+            // מעדיפים תוצאה בעיר שנכתבה בחיפוש ("הרצל 20 רחובות" זה גם "רחובות" ברבים)
+            const cityOf = r => r.address?.city || r.address?.town || r.address?.village || "";
+            const hit = data.find(r => cityOf(r) && query.includes(cityOf(r))) || data[0];
+            smallMap.setView([parseFloat(hit.lat), parseFloat(hit.lon)], 18);
+            const found = document.getElementById("placeFound");
+            found.textContent = "נמצא: " + hit.display_name.split(",").slice(0, 4).join(",") + ". לא המקום הנכון? הזיזו את המפה.";
+            found.hidden = false;
+        })
+        .catch(() => showFormError("placeError", "החיפוש לא עובד כרגע. אפשר להזיז את המפה."));
+}
+
+document.getElementById("placeSearch").addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); searchPlace(); }
+});
 
 function editMarker(lat, lng) {
     const markerData = markers.find(m => m.marker.getLatLng().lat == lat && m.marker.getLatLng().lng == lng);
     if (!markerData) return;
 
-    document.getElementById("editNotice").style.display = "block";
-
+    resetForm();
+    setFormMode(true);
 
     // Prefill the form
-    document.getElementById("markerColor").value = markerData.data.color;
-    document.getElementById("markerText").value = markerData.data.note;
-    document.getElementById("markerURL").value = markerData.data.url;
-    document.getElementById("markerHourly").value = markerData.data.hourly;
-    document.getElementById("markerDaily").value = markerData.data.daily;
+    setFormColor(markerData.data.color);
+    document.getElementById("markerText").value = markerData.data.note || "";
+    document.getElementById("markerURL").value = markerData.data.url || "";
+    document.getElementById("markerHourly").value = markerData.data.hourly || "";
+    document.getElementById("markerDaily").value = markerData.data.daily || "";
+    document.getElementById("moreFields").open = true;
 
     // Show the input panel
     document.getElementById("controls").style.display = "block";
@@ -1395,51 +1490,71 @@ function formatPhotoTime(t) {
     return m ? `${m[3]}/${m[2]}/${m[1].slice(2)} ${m[4]}:${m[5]}` : t;
 }
 
-function clearPhotoTime() {
+let selectedPhoto = null;
+
+function clearPhoto() {
+    selectedPhoto = null;
     selectedPhotoTime = null;
-    const info = document.getElementById("photoTimeInfo");
-    if (info) { info.hidden = true; info.textContent = ""; }
+    document.getElementById("markerImage").value = "";
+    document.getElementById("markerImageGallery").value = "";
+    document.getElementById("photoPreview").hidden = true;
+    document.getElementById("photoTimeInfo").textContent = "";
+    const img = document.getElementById("photoPreviewImg");
+    if (img.src) URL.revokeObjectURL(img.src);
+    img.removeAttribute("src");
 }
 
-document.getElementById("markerImage").addEventListener("change", (e) => {
+["markerImage", "markerImageGallery"].forEach(id => document.getElementById(id).addEventListener("change", (e) => {
     const file = e.target.files[0];
-    clearPhotoTime();
-    if (!file) return;
+    if (!file) return; // ביטול בחירה: נשארת התמונה הקודמת
+    clearPhoto();
+    selectedPhoto = file;
+    document.getElementById("photoPreviewImg").src = URL.createObjectURL(file);
+    document.getElementById("photoTimeInfo").textContent = "התמונה צורפה";
+    document.getElementById("photoPreview").hidden = false;
+    document.getElementById("photoError").hidden = true;
     photoTimeOf(file).then(t => {
-        if (e.target.files[0] !== file) return; // בינתיים נבחרה תמונה אחרת
+        if (selectedPhoto !== file) return; // בינתיים נבחרה תמונה אחרת
         selectedPhotoTime = t;
-        const info = document.getElementById("photoTimeInfo");
-        if (t) { info.textContent = "התמונה צולמה: " + formatPhotoTime(t); info.hidden = false; }
+        if (t) document.getElementById("photoTimeInfo").textContent = "התמונה צורפה. צולמה: " + formatPhotoTime(t);
     });
-});
+}));
 
 function submitForm() {
-    const color = document.getElementById("markerColor").value;
-    const note = document.getElementById("markerText").value;
-    const url = document.getElementById("markerURL").value;
-    const hourly = document.getElementById("markerHourly").value;
-    const daily = document.getElementById("markerDaily").value;
-    const file = document.getElementById("markerImage").files[0];
+    const editingNow = !!window.markerBeingEdited;
+    const color = formColor();
+    const isOther = document.querySelector('input[name="markerType"]:checked')?.value === "other";
+    const name = document.getElementById("markerText").value.trim();
+    const otherText = isOther ? document.getElementById("markerOtherText").value.trim() : "";
+    const note = [name, otherText].filter(Boolean).join(" - ");
+    const url = document.getElementById("markerURL").value.trim();
+    const hourly = document.getElementById("markerHourly").value.trim();
+    const daily = document.getElementById("markerDaily").value.trim();
+    const file = selectedPhoto;
     const dateTime = new Date().toISOString();
     const contact = document.getElementById("contactInfo").value;
     const spinner = document.getElementById("loadingSpinner");
-	
-    // ❌ אם לא הוזן שום מידע רלוונטי – לא נאשר
-	if (!url && !file) {
-	    alert("יש לצלם את שלט החניון ובו פירוט המחירים.");
-	    return;
-	}
+    const submitBtn = document.getElementById("submitBtn");
+
+    // "אאא" בשדה הקישור: שליחה בלי תמונה ובלי קישור
+    const skipProof = url === "אאא";
+    const finalUrl = skipProof ? "" : url;
+
+    clearFormErrors();
+    if (!file && !url) showFormError("photoError", "צריך תמונה של השלט, או קישור לאתר.");
+    else if (!editingNow && url && !skipProof && !/^\S+\.\S+$/.test(url)) showFormError("photoError", "הקישור לא נראה תקין. העתיקו את הכתובת המלאה של הדף.");
+    if (!color) showFormError("typeError", isOther ? "בחרו מהרשימה איזו חניה זאת." : "בחרו את סוג החניה.");
+    else if (!editingNow && isOther && !otherText) showFormError("typeError", "כתבו בכמה מילים מה חשוב לדעת על החניה.");
+    if (!editingNow && !name) showFormError("nameError", "כתבו שם, כתובת או מקום קרוב.");
+    const firstError = document.querySelector("#controls .form-error:not([hidden])");
+    if (firstError) {
+        firstError.closest(".form-step").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+    }
 
     spinner.style.display = "block";
-	
-	// טיפול במקרה מיוחד: אם הוכנס "אאא", ננקה את ה-URL
-	let finalUrl = url;
-	if (url && url.trim() === "אאא") {
-	    finalUrl = "";
-	}
+    submitBtn.disabled = true;
 
-	
-	
     const editing = window.markerBeingEdited;
 
     const finishUpdate = (latlng, imgUrl) => {
@@ -1452,18 +1567,19 @@ function submitForm() {
         const photoTime = file ? (selectedPhotoTime || null) : (editing ? editing.data.photoTime || null : null);
         addMarker(latlng.lat, latlng.lng, color, note, finalUrl, hourly, daily, imgUrl, dateTime, contact, editing ? editing.data.tariff : null, editing ? editing.data.discounts : null, photoTime, editing ? editing.data.ahuzot : null, editing ? editing.data.municipal : false);
         document.getElementById("controls").style.display = "none";
-        document.getElementById("editNotice").style.display = "none";
         addMode = false;
         window.markerBeingEdited = null;
+        resetForm();
         downloadMarkers()
-            .then(() => alert("החניון נשלח"))
+            .then(() => alert(editing ? "תודה! העדכון נשלח, ויופיע במפה לכולם אחרי שנבדוק אותו." : "תודה! החניון נשלח, ויופיע במפה לכולם אחרי שנבדוק אותו."))
             .catch(() => alert("שליחת החניון נכשלה, נא לנסות שוב מאוחר יותר"))
-            .finally(() => { spinner.style.display = "none"; });
+            .finally(() => { spinner.style.display = "none"; submitBtn.disabled = false; });
     };
 
     // אם העלאת התמונה נכשלה – לא שולחים, הטופס נשאר פתוח לניסיון נוסף
     const uploadFailed = () => {
         spinner.style.display = "none";
+        submitBtn.disabled = false;
     };
 
     // עריכת חניון קיים
@@ -1477,7 +1593,7 @@ function submitForm() {
         }
     }
     // הוספת חניון חדש
-    else if (typeof smallMap !== 'undefined') {
+    else if (smallMap) {
         const latlng = smallMap.getCenter();
 
         if (file) {
@@ -1487,8 +1603,8 @@ function submitForm() {
         }
     }
     else {
-        spinner.style.display = "none";
-        alert("לא בוצעה הוספה או עריכה. נסה שוב.");
+        uploadFailed();
+        alert("המפה הקטנה עוד לא נטענה. נסו שוב בעוד רגע.");
     }
 }
 
@@ -1847,29 +1963,27 @@ function loadMarkers() {
 let smallMap, smallMapMarker;
 
 function initSmallMap() {
-    // ברירת מחדל: מרכז המפה הראשית
-    let center = map.getCenter();
+    if (smallMap) {
+        smallMap.invalidateSize();
+        smallMap.setView(map.getCenter(), Math.max(16, map.getZoom()));
+        return;
+    }
+    setupMap(map.getCenter());
 
-    // ננסה להשיג את המיקום הנוכחי
+    // אם המשתמש מאשר מיקום, ועוד לא הזיז את המפה בעצמו, עוברים אליו
+    let moved = false;
+    smallMap.once("dragstart", () => { moved = true; });
+    const before = smallMap.getCenter();
     if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-            (position) => {
-                center = [position.coords.latitude, position.coords.longitude];
-                setupMap(center);
-            },
-            () => {
-                setupMap(center); // במקרה של כישלון – נשתמש בברירת מחדל
-            }
-        );
-    } else {
-        setupMap(center); // הדפדפן לא תומך
+        navigator.geolocation.getCurrentPosition(position => {
+            if (!moved && smallMap.getCenter().equals(before)) smallMap.setView([position.coords.latitude, position.coords.longitude], 17);
+        }, () => {});
     }
 
     function setupMap(centerCoords) {
         smallMap = L.map('smallMap', {
             center: centerCoords,
             zoom: 16,
-            zoomControl: false,
             attributionControl: false
         });
 
@@ -1888,7 +2002,7 @@ function initSmallMap() {
 		
         // נשתול מרקר קבוע באמצע עם overlay
         const markerOverlay = document.createElement("div");
-        markerOverlay.innerHTML = `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -100%); z-index:999;">
+        markerOverlay.innerHTML = `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -100%); z-index:999; pointer-events:none;">
             <img src="https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png" style="width:25px; height:auto;">
         </div>`;
         document.getElementById("smallMap").appendChild(markerOverlay);
