@@ -73,7 +73,7 @@
         }
 
         /* מפה במסך מלא */
-        #mapWrap { position: relative; height: calc(100vh - 76px); height: calc(100dvh - 76px); min-height: 480px; }
+        #mapWrap { position: relative; height: calc(100vh - 10px); height: calc(100dvh - 10px); min-height: 480px; }
         #map { position: absolute; inset: 0; }
         .map-overlay { position: absolute; z-index: 1000; pointer-events: none; }
         /* חניונים קרובים לתוצאת החיפוש */
@@ -142,6 +142,21 @@
         .plan-cost small { color: var(--muted); }
         .share-mini { width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.12);
             display: inline-flex; align-items: center; justify-content: center; flex: none; }
+        .top-actions { display: flex; gap: 8px; }
+        button.share-mini { border: none; padding: 0; color: var(--ink); cursor: pointer; }
+        /* התפריט: אותם קישורים שמתחת למפה */
+        #menu { position: fixed; inset: 0 auto 0 0; width: min(300px, 84vw); height: 100%; max-height: none; margin: 0; padding: 0; border: none; background: var(--ink); color: #fff; overflow-y: auto; }
+        #menu::backdrop { background: rgba(23,34,77,0.45); }
+        .menu-head { display: flex; align-items: center; gap: 12px; padding: 16px; font: 700 28px/1 Karantina, Rubik, Arial, sans-serif; color: var(--plate); }
+        .menu-head img { width: 56px; height: 56px; }
+        .menu-head .icon-btn { color: #fff; margin-inline-start: auto; }
+        #menuLinks a, #menuLinks button { display: flex; align-items: center; width: 100%; min-height: 50px; padding: 8px 18px; box-sizing: border-box; border: none; border-top: 1px solid rgba(255,255,255,0.16); background: none; color: #fff; font: 500 16px/1.3 Rubik, Arial, sans-serif; text-align: right; text-decoration: none; cursor: pointer; }
+        #menuLinks a:hover, #menuLinks button:hover { background: rgba(255,255,255,0.08); }
+        #menu :focus-visible { outline: 2px solid var(--plate); outline-offset: -3px; }
+        @media (prefers-reduced-motion: no-preference) {
+            #menu[open] { animation: menu-in 0.2s ease-out; }
+            @keyframes menu-in { from { transform: translateX(-100%); } }
+        }
         .segmented { display: flex; padding: 3px; background: #fff; border-radius: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
         .segmented input { position: absolute; opacity: 0; pointer-events: none; }
         .segmented span {
@@ -343,8 +358,13 @@
                 <label><input type="radio" name="priceDisplay" value="hourly" onchange="onPriceModeChange()"><span>שעתי</span></label>
                 <label><input type="radio" name="priceDisplay" value="plan" checked onchange="onPriceModeChange()"><span>מותאם</span></label>
             </div>
+            <div class="top-actions">
             <a class="share-mini" href="https://wa.me/?text=%D7%97%D7%A0%D7%94%27%D7%9C%D7%94%20%D7%99%D7%95%D7%93%D7%A2%D7%AA%20%D7%9B%D7%9E%D7%94%20%D7%AA%D7%A2%D7%9C%D7%94%20%D7%9C%D7%9B%D7%9D%20%D7%94%D7%97%D7%A0%D7%99%D7%94%20%F0%9F%85%BF%EF%B8%8F%20%D7%9E%D7%A9%D7%95%D7%95%D7%99%D7%9D%20%D7%9E%D7%97%D7%99%D7%A8%D7%99%20%D7%97%D7%A0%D7%99%D7%95%D7%A0%D7%99%D7%9D%2C%20%D7%A8%D7%95%D7%90%D7%99%D7%9D%20%D7%9E%D7%94%20%D7%97%D7%99%D7%A0%D7%9D%20%D7%95%D7%9E%D7%94%20%D7%A4%D7%A0%D7%95%D7%99%20%D7%A2%D7%9B%D7%A9%D7%99%D7%95%2C%20%D7%95%D7%9E%D7%95%D7%A6%D7%90%D7%99%D7%9D%20%D7%97%D7%A0%D7%99%D7%94%20%D7%96%D7%95%D7%9C%D7%94%20%D7%9C%D7%99%D7%93%20%D7%94%D7%99%D7%A2%D7%93%3A%20https%3A%2F%2Fbambiker.github.io%2Fparkinfo%2F" target="_blank" rel="noopener" aria-label="שיתוף האתר" title="שיתוף האתר"
                onclick="shareSite(event)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1da851" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></a>
+            <button class="share-mini" onclick="openMenu()" aria-label="תפריט" title="תפריט" aria-haspopup="dialog">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            </div>
         </div>
 
         <!-- שורה שנייה: בחירת שעת הכניסה (במצב "מותאם") ומשמאל "עודכן" -->
@@ -475,8 +495,36 @@
     <div class="motto"><img src="hanale.svg" alt="" loading="lazy">לפני שחונים, שואלים את חנה'לה</div>
 </nav>
 
+<dialog id="menu" aria-label="תפריט">
+    <div class="menu-head">
+        <img src="hanale.svg" alt=""><span>מה עוד יש פה?</span>
+        <button class="icon-btn" onclick="closeMenu()" aria-label="סגירת התפריט">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <div id="menuLinks"></div>
+</dialog>
+
 <div id="moreInfo"></div>
 <script>
+// התפריט נבנה מהקישורים שמתחת למפה, כדי שיהיה מקור אחד לשניהם
+function openMenu() {
+    const box = document.getElementById("menuLinks");
+    if (!box.children.length) {
+        const list = document.createElement("button");
+        list.textContent = "רשימת חניונים";
+        list.onclick = () => {
+            closeMenu();
+            if (document.getElementById("listToggle").getAttribute("aria-expanded") !== "true") toggleParkingList();
+            else document.getElementById("parkingListWidget").scrollIntoView({ behavior: "smooth" });
+        };
+        box.append(list, ...[...document.querySelectorAll(".under-map a")].map(a => a.cloneNode(true)));
+    }
+    document.getElementById("menu").showModal();
+}
+function closeMenu() { document.getElementById("menu").close(); }
+document.getElementById("menu").addEventListener("click", e => { if (e.target.id === "menu") closeMenu(); }); // לחיצה מחוץ לתפריט
+
 // פותח/סוגר את רשימת כל החניונים, ובפתיחה גולל אליה
 function toggleParkingList() {
     const list = document.querySelector("#parkingListWidget .plw-list");
