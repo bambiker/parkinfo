@@ -1,14 +1,14 @@
 {
-  "name": "מפת מחירי חניונים בישראל",
-  "short_name": "חניונים",
+  "name": "חנה'לה - מחירי חניונים",
+  "short_name": "חנה'לה",
   "description": "מפה שיתופית של חניונים בישראל, חניונים בחינם ומחירים של חניונים בתשלום.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "dir": "rtl",
   "lang": "he",
-  "background_color": "#ffffff",
-  "theme_color": "#007bff",
+  "background_color": "#ffd02e",
+  "theme_color": "#17224d",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
