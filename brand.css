@@ -1,0 +1,25 @@
+/* המיתוג של חנה'לה, משותף לכל הדפים: לוחית רישוי, פסי אבן שפה וצבעים */
+:root {
+    --ink: #17224d;
+    --plate: #ffd02e;
+    --rouge: #e0315f;
+    --curb: #0b62d6;
+}
+.plate {
+    display: inline-flex; align-items: stretch; flex: none; height: 34px; box-sizing: border-box; overflow: hidden;
+    border: 2px solid var(--ink); border-radius: 7px; background: var(--plate); color: var(--ink);
+    font: 700 29px/30px Karantina, Rubik, Arial, sans-serif; text-decoration: none; white-space: nowrap;
+}
+.plate b { font-weight: 700; padding: 0 8px; }
+.plate i {
+    display: flex; align-items: flex-end; justify-content: center; width: 13px; padding-bottom: 3px; box-sizing: border-box;
+    background: var(--curb); color: #fff; font: 700 8px/1 Rubik, Arial, sans-serif;
+}
+.curb { height: 10px; background: repeating-linear-gradient(90deg, var(--curb) 0 44px, #fff 44px 88px); border-block: 1px solid var(--ink); }
+
+/* כותרת הדפים הפנימיים */
+.brand-bar { background: var(--ink); }
+.brand-bar .in { max-width: 1000px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; box-sizing: border-box; }
+.brand-bar img { width: 40px; height: 40px; flex: none; }
+.brand-bar .say { color: #fff; font: 500 15px/1.35 Rubik, Arial, sans-serif; }
+.brand-bar + .curb { margin-bottom: 12px; }

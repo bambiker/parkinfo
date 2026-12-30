@@ -2,17 +2,17 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="utf-8" />
-    <title>מפת מחירי חניונים בישראל</title>
+    <title>מפת מחירי חניונים בישראל | חנה'לה</title>
 
-     <meta name="description" content=" מפה שיתופית של חניונים בישראל, חניונים בחינם ומחירים של חניונים בתשלום.">
+     <meta name="description" content="חנה'לה: מפה שיתופית של חניונים בישראל, חניונים בחינם ומחירים של חניונים בתשלום. לפני שחונים, משווים מחירים לפי שעה ומשך חניה.">
      <meta name="keywords" content="חניה בישראל, חניונים, מחירי חניה, חניה בתל אביב, חניון בחינם, חניה בתשלום, מפת חניונים">
-     <meta property="og:title" content="מפת מחירי חניונים בישראל">
+     <meta property="og:title" content="חנה'לה - מפת מחירי חניונים בישראל">
      <meta property="og:description" content="מצאו מידע על מחירי חניה וחניונים בישראל כולל חינמיים. סמנו, ערכו ושתפו עם אחרים.">
      <meta property="og:type" content="website">
      <meta property="og:url" content="https://bambiker.github.io/parkinfo/" />
-     <meta property="og:image" content="https://i.imgur.com/t7GcEIX.jpeg" />
+     <meta property="og:image" content="https://bambiker.github.io/parkinfo/og.png" />
      <meta property="og:locale" content="he_IL">
-     <meta name="twitter:title" content="מפת מחירי חניונים בישראל">
+     <meta name="twitter:title" content="חנה'לה - מפת מחירי חניונים בישראל">
      <meta name="twitter:description" content="מצאו והוסיפו מידע על חניונים בישראל.">
 	
     <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
@@ -21,7 +21,8 @@
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "מפת מחירי חניונים בישראל",
+      "name": "חנה'לה - מפת מחירי חניונים בישראל",
+      "alternateName": ["חנה'לה", "מפת מחירי חניונים בישראל"],
       "url": "https://bambiker.github.io/parkinfo/",
       "description": "מפה חינמית של חניונים בישראל, בתשלום ובחינם. מחפשים כתובת, משווים מחירים בין החניונים הקרובים ומחשבים כמה תעלה החניה לפי שעת הכניסה ומשך החניה.",
       "applicationCategory": "TravelApplication",
@@ -35,12 +36,13 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192.png">
-    <meta name="theme-color" content="#007bff">
+    <meta name="theme-color" content="#17224d">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="brand.css">
 
     <!-- Leaflet: גרסה קבועה, כי גרסה 2 לא תואמת לקוד של האתר -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -49,7 +51,7 @@
 
     <style>
         :root {
-            --primary: #0b62d6;
+            --primary: #17224d;
             --text: #1c2430;
             --muted: #4a5361;
             --shadow: 0 2px 10px rgba(0,0,0,0.18);
@@ -76,7 +78,7 @@
         .map-overlay { position: absolute; z-index: 1000; pointer-events: none; }
         /* חניונים קרובים לתוצאת החיפוש */
         .near-sheet { left: 12px; right: 12px; bottom: 88px; max-width: 560px; background: #fff; border-radius: 16px; box-shadow: var(--shadow);
-            display: flex; flex-direction: column; max-height: 38vh; }
+            display: flex; flex-direction: column; max-height: 44vh; }
         .near-sheet[hidden] { display: none; }
         .near-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px 6px; }
         .near-title { flex: 1; min-width: 0; font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: none; border: none; padding: 0; text-align: right; color: var(--text); font-family: inherit; cursor: pointer; }
@@ -101,10 +103,6 @@
             display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 8px 0 12px;
             box-sizing: border-box; background: #fff; border-radius: 26px; box-shadow: var(--shadow);
             max-width: 560px;
-        }
-        .logo-badge {
-            width: 32px; height: 32px; border-radius: 9px; background: var(--primary); color: #fff;
-            font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
         #searchBox { flex: 1; min-width: 0; border: none; outline: none; font-size: 16px; color: var(--text); background: transparent; }
         .icon-btn {
@@ -138,7 +136,7 @@
         .plan-editor input, .plan-editor select {
             font-size: 14px; padding: 4px 4px; border: 1px solid #d5d9e0; border-radius: 10px; background: #fff; color: var(--text);
         }
-        .plan-cost { margin: 6px 0; padding: 6px 8px; background: #eef4ff; border-radius: 8px; }
+        .plan-cost { margin: 6px 0; padding: 6px 8px; background: #fff4c9; border-radius: 8px; }
         .plan-cost[hidden] { display: none; }
         .plan-cost ul { margin: 4px 0 0; padding-right: 18px; }
         .plan-cost small { color: var(--muted); }
@@ -180,12 +178,13 @@
             font-size: 15px; font-weight: 500; box-shadow: var(--shadow); display: flex; align-items: center;
             justify-content: center; gap: 8px; cursor: pointer;
         }
-        .pill-btn.primary { flex: 1; background: var(--primary); color: #fff; font-size: 16px; }
+        .pill-btn.primary { flex: 1; background: var(--plate); color: var(--ink); border: 2px solid var(--ink); font-size: 16px; font-weight: 700; }
         .round-btn {
             width: 52px; height: 52px; border-radius: 26px; border: none; background: #fff; color: var(--primary);
             box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
         }
         .leaflet-bottom.leaflet-left { margin-bottom: 84px; }
+        .leaflet-popup-content-wrapper { border-radius: 16px; }
         .round-btn[aria-pressed="true"] { background: var(--primary); color: #fff; }
         .settings label.opt { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 14px; }
         .settings label.opt input[type="checkbox"] { width: 20px; height: 20px; flex-shrink: 0; }
@@ -200,16 +199,41 @@
 
         .under-map {
             display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px;
-            min-height: 76px; box-sizing: border-box; padding: 8px 12px;
-            border-top: 1px solid #e3e6ea; background: #f7f8fa; font-size: 14px;
+            min-height: 66px; box-sizing: border-box; padding: 8px 12px 16px; background: var(--ink); font-size: 14px;
         }
-        .under-map a { color: var(--primary); font-weight: 500; padding: 4px 0; }
-        .under-map a.share-wa { display: inline-flex; align-items: center; gap: 5px; color: #128c3e; }
+        .under-map a { color: #fff; font-weight: 500; padding: 4px 0; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,0.45); }
+        .under-map a:hover { text-decoration-color: var(--plate); }
+        .under-map a.share-wa { display: inline-flex; align-items: center; gap: 5px; }
+        .under-map .motto { flex-basis: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; color: var(--plate); font: 700 30px/1 Karantina, Rubik, Arial, sans-serif; }
+        .under-map .motto img { width: 64px; height: 64px; }
+
+        /* חנה'לה מדברת: ברכה בביקור ראשון, הודעות, והמלצה אחרי חיפוש */
+        .hana { right: 12px; bottom: 88px; display: flex; align-items: flex-end; gap: 10px; max-width: min(430px, calc(100% - 76px)); }
+        .hana[hidden] { display: none; }
+        .hana img { width: 60px; height: 60px; flex: none; border-radius: 50%; box-shadow: var(--shadow); }
+        .hana-bubble { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 10px 14px; margin-bottom: 14px; font: 500 15px/1.4 Rubik, Arial, sans-serif; color: var(--text); text-align: right; cursor: pointer; }
+        .hana-bubble::after { content: ""; position: absolute; right: -8px; bottom: 10px; width: 12px; height: 12px; background: #fff; border: solid var(--ink); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+        @media (prefers-reduced-motion: no-preference) {
+            .hana:not([hidden]) img { animation: hana-pop 0.45s cubic-bezier(.3,1.6,.5,1) both; }
+            .hana:not([hidden]) .hana-bubble { animation: hana-talk 0.25s 0.2s ease-out both; }
+            @keyframes hana-pop { from { transform: translateY(40px) scale(0.4); } }
+            @keyframes hana-talk { from { opacity: 0; transform: translateX(10px); } }
+        }
+        .near-tip { display: flex; align-items: center; gap: 10px; margin: 0 12px 8px; padding: 8px 10px; border: none; border-radius: 12px; background: #fff4c9; color: var(--text); font: 500 14px/1.35 Rubik, Arial, sans-serif; text-align: right; cursor: pointer; }
+        .near-tip[hidden], .near-sheet.min .near-tip { display: none; }
+        .near-tip img { width: 38px; height: 38px; flex: none; }
+
+        #map:has(.leaflet-popup) .leaflet-control-scale { visibility: hidden; } /* שלא יכסה את הכפתורים בחלונית */
+        .pop-title { font-size: 17px; line-height: 1.3; }
+        .pop-waze { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; margin-top: 10px; border: 2px solid var(--ink); border-radius: 21px; background: var(--plate); font-size: 15px; font-weight: 700; text-decoration: none; }
+        .leaflet-container a.pop-waze { color: var(--ink); }
+        .pop-actions { display: flex; gap: 8px; margin-top: 8px; }
+        .pop-actions button { flex: 1; min-height: 36px; border: 1px solid #aab3bf; border-radius: 18px; background: #fff; color: var(--text); font: 500 14px Rubik, Arial, sans-serif; cursor: pointer; }
         .more-handle svg { transition: transform 0.2s; }
         .more-handle[aria-expanded="true"] svg { transform: rotate(180deg); }
         .more-handle {
             display: flex; align-items: center; gap: 4px; padding: 4px 0;
-            border: none; background: transparent; color: var(--text); font-size: 14px; font-weight: 500; cursor: pointer;
+            border: none; background: transparent; color: #fff; font-size: 14px; font-weight: 500; cursor: pointer;
         }
         #moreInfo { height: 12px; }
         #controls { margin-bottom: 10px; }
@@ -254,7 +278,7 @@
         .form-row { display: flex; gap: 8px; }
         .form-row > * { flex: 1; min-width: 0; }
         .form-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--primary); background: #fff; color: var(--primary); font-size: 16px; font-weight: bold; cursor: pointer; text-align: center; }
-        .form-btn.main { background: #1e7d3a; border-color: #1e7d3a; color: #fff; flex: 2; }
+        .form-btn.main { background: var(--plate); border: 2px solid var(--ink); color: var(--ink); flex: 2; }
         .form-btn.plain { border-color: #aab3bf; color: var(--text); }
         .form-btn:disabled { opacity: 0.6; cursor: default; }
         .file-btn { position: relative; }
@@ -263,14 +287,14 @@
         #photoPreview { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 14px; color: var(--muted); }
         #photoPreview img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid #ccc; }
         .type-option { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border: 1px solid #aab3bf; border-radius: 8px; margin-top: 8px; cursor: pointer; }
-        .type-option:has(input:checked) { border-color: var(--primary); background: #eaf2ff; font-weight: bold; }
+        .type-option:has(input:checked) { border-color: var(--primary); background: #fff4c9; font-weight: bold; }
         .type-option input { width: 18px; height: 18px; margin: 0; }
         .form-error { color: #b3261e; font-weight: bold; font-size: 14px; margin: 8px 0 0; }
         #controls details { margin: 0 0 14px; }
         #controls summary { cursor: pointer; padding: 10px 0; font-weight: bold; color: var(--primary); }
         .spinner {
          border: 6px solid #f3f3f3;
-         border-top: 6px solid #28a745; /* ירוק */
+         border-top: 6px solid var(--rouge);
          border-radius: 50%;
          width: 30px;
          height: 30px;
@@ -296,7 +320,7 @@
 </script>
 </head>
 <body>
-<h1 class="visually-hidden">מחירי חניונים בישראל</h1>
+<h1 class="visually-hidden">חנה'לה - מחירי חניונים בישראל</h1>
 
 <!-- מפה במסך מלא, עם חיפוש, סינון, מקרא וכפתורי פעולה מעליה -->
 <div id="mapWrap">
@@ -304,9 +328,9 @@
 
     <div class="map-overlay map-top">
         <div class="search-bar">
-            <div class="logo-badge" aria-hidden="true">P</div>
+            <span class="plate" aria-hidden="true"><b>חנה'לה</b><i>IL</i></span>
             <label for="searchBox" class="visually-hidden">חיפוש כתובת או חניון</label>
-            <input type="search" id="searchBox" placeholder="חיפוש כתובת, למשל הבימה" enterkeyhint="search">
+            <input type="search" id="searchBox" placeholder="לאן נוסעים?" enterkeyhint="search">
             <button id="installBtn" onclick="installApp()" title="התקנת האתר כאפליקציה בטלפון או במחשב">התקנה</button>
             <button class="icon-btn" onclick="searchLocation()" aria-label="חיפוש">
                 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -320,7 +344,7 @@
                 <label><input type="radio" name="priceDisplay" value="hourly" onchange="onPriceModeChange()"><span>שעתי</span></label>
                 <label><input type="radio" name="priceDisplay" value="plan" checked onchange="onPriceModeChange()"><span>מותאם</span></label>
             </div>
-            <a class="share-mini" href="https://wa.me/?text=%D7%9E%D7%A4%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%D7%99%20%D7%97%D7%A0%D7%99%D7%95%D7%A0%D7%99%D7%9D%20%D7%91%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%F0%9F%85%BF%EF%B8%8F%20%D7%9E%D7%A9%D7%95%D7%95%D7%99%D7%9D%20%D7%9E%D7%97%D7%99%D7%A8%D7%99%D7%9D%2C%20%D7%A8%D7%95%D7%90%D7%99%D7%9D%20%D7%9E%D7%94%20%D7%97%D7%99%D7%A0%D7%9D%20%D7%95%D7%9E%D7%94%20%D7%A4%D7%A0%D7%95%D7%99%20%D7%A2%D7%9B%D7%A9%D7%99%D7%95%2C%20%D7%95%D7%9E%D7%95%D7%A6%D7%90%D7%99%D7%9D%20%D7%97%D7%A0%D7%99%D7%94%20%D7%96%D7%95%D7%9C%D7%94%20%D7%9C%D7%99%D7%93%20%D7%94%D7%99%D7%A2%D7%93%3A%20https%3A//bambiker.github.io/parkinfo/" target="_blank" rel="noopener" aria-label="שיתוף האתר" title="שיתוף האתר"
+            <a class="share-mini" href="https://wa.me/?text=%D7%97%D7%A0%D7%94%27%D7%9C%D7%94%20%D7%99%D7%95%D7%93%D7%A2%D7%AA%20%D7%9B%D7%9E%D7%94%20%D7%AA%D7%A2%D7%9C%D7%94%20%D7%9C%D7%9B%D7%9D%20%D7%94%D7%97%D7%A0%D7%99%D7%94%20%F0%9F%85%BF%EF%B8%8F%20%D7%9E%D7%A9%D7%95%D7%95%D7%99%D7%9D%20%D7%9E%D7%97%D7%99%D7%A8%D7%99%20%D7%97%D7%A0%D7%99%D7%95%D7%A0%D7%99%D7%9D%2C%20%D7%A8%D7%95%D7%90%D7%99%D7%9D%20%D7%9E%D7%94%20%D7%97%D7%99%D7%A0%D7%9D%20%D7%95%D7%9E%D7%94%20%D7%A4%D7%A0%D7%95%D7%99%20%D7%A2%D7%9B%D7%A9%D7%99%D7%95%2C%20%D7%95%D7%9E%D7%95%D7%A6%D7%90%D7%99%D7%9D%20%D7%97%D7%A0%D7%99%D7%94%20%D7%96%D7%95%D7%9C%D7%94%20%D7%9C%D7%99%D7%93%20%D7%94%D7%99%D7%A2%D7%93%3A%20https%3A%2F%2Fbambiker.github.io%2Fparkinfo%2F" target="_blank" rel="noopener" aria-label="שיתוף האתר" title="שיתוף האתר"
                onclick="shareSite(event)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1da851" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></a>
         </div>
 
@@ -410,7 +434,13 @@
             </button>
         </div>
         <div id="nearSub" class="near-sub"></div>
+        <button id="nearTip" class="near-tip" hidden><img src="hanale.svg" alt=""><span></span></button>
         <ul id="nearList" class="near-list"></ul>
+    </div>
+
+    <div id="hana" class="map-overlay hana" hidden>
+        <img src="hanale.svg" alt="חנה'לה">
+        <button id="hanaText" class="hana-bubble" onclick="hanaHush()" role="status" title="סגירה"></button>
     </div>
 
     <div class="map-overlay map-bottom">
@@ -431,12 +461,13 @@
     </div>
 </div>
 
+<div class="curb" aria-hidden="true"></div>
 <nav class="under-map" aria-label="קישורים">
     <button id="listToggle" class="more-handle" onclick="toggleParkingList()" aria-expanded="false" aria-controls="parkingListWidget">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         רשימת חניונים
     </button>
-    <a class="share-wa" href="https://wa.me/?text=%D7%9E%D7%A4%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%D7%99%20%D7%97%D7%A0%D7%99%D7%95%D7%A0%D7%99%D7%9D%20%D7%91%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%F0%9F%85%BF%EF%B8%8F%20%D7%9E%D7%A9%D7%95%D7%95%D7%99%D7%9D%20%D7%9E%D7%97%D7%99%D7%A8%D7%99%D7%9D%2C%20%D7%A8%D7%95%D7%90%D7%99%D7%9D%20%D7%9E%D7%94%20%D7%97%D7%99%D7%A0%D7%9D%20%D7%95%D7%9E%D7%94%20%D7%A4%D7%A0%D7%95%D7%99%20%D7%A2%D7%9B%D7%A9%D7%99%D7%95%2C%20%D7%95%D7%9E%D7%95%D7%A6%D7%90%D7%99%D7%9D%20%D7%97%D7%A0%D7%99%D7%94%20%D7%96%D7%95%D7%9C%D7%94%20%D7%9C%D7%99%D7%93%20%D7%94%D7%99%D7%A2%D7%93%3A%20https%3A//bambiker.github.io/parkinfo/" target="_blank" rel="noopener" onclick="if (typeof gtag === 'function') gtag('event', 'share', { method: 'whatsapp' });">
+    <a class="share-wa" href="https://wa.me/?text=%D7%97%D7%A0%D7%94%27%D7%9C%D7%94%20%D7%99%D7%95%D7%93%D7%A2%D7%AA%20%D7%9B%D7%9E%D7%94%20%D7%AA%D7%A2%D7%9C%D7%94%20%D7%9C%D7%9B%D7%9D%20%D7%94%D7%97%D7%A0%D7%99%D7%94%20%F0%9F%85%BF%EF%B8%8F%20%D7%9E%D7%A9%D7%95%D7%95%D7%99%D7%9D%20%D7%9E%D7%97%D7%99%D7%A8%D7%99%20%D7%97%D7%A0%D7%99%D7%95%D7%A0%D7%99%D7%9D%2C%20%D7%A8%D7%95%D7%90%D7%99%D7%9D%20%D7%9E%D7%94%20%D7%97%D7%99%D7%A0%D7%9D%20%D7%95%D7%9E%D7%94%20%D7%A4%D7%A0%D7%95%D7%99%20%D7%A2%D7%9B%D7%A9%D7%99%D7%95%2C%20%D7%95%D7%9E%D7%95%D7%A6%D7%90%D7%99%D7%9D%20%D7%97%D7%A0%D7%99%D7%94%20%D7%96%D7%95%D7%9C%D7%94%20%D7%9C%D7%99%D7%93%20%D7%94%D7%99%D7%A2%D7%93%3A%20https%3A%2F%2Fbambiker.github.io%2Fparkinfo%2F" target="_blank" rel="noopener" onclick="if (typeof gtag === 'function') gtag('event', 'share', { method: 'whatsapp' });">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
         שיתוף בווטסאפ
     </a>
@@ -446,6 +477,7 @@
     <a href="stats.html">סטטיסטיקות תפוסה</a>
     <a href="price-history.html">היסטוריית מחירים</a>
     <a href="terms.html" target="_blank">תנאי שימוש</a>
+    <div class="motto"><img src="hanale.svg" alt="" loading="lazy">לפני שחונים, שואלים את חנה'לה</div>
 </nav>
 
 <div id="moreInfo"></div>
@@ -481,7 +513,7 @@ function shareSite(event) {
     const text = new URL(link.href).searchParams.get("text").replace(url, "").trim();
     if (!navigator.share) { track("whatsapp"); return; }
     event.preventDefault();
-    navigator.share({ title: "מפת מחירי חניונים בישראל", text, url })
+    navigator.share({ title: "חנה'לה - מחירי חניונים בישראל", text, url })
         .then(() => track("native"))
         .catch(err => {
             if (err.name === "AbortError" || err.name === "InvalidStateError") return; // המשתמש סגר את התפריט, או שהוא כבר פתוח
@@ -548,7 +580,7 @@ document.getElementById("searchBox").addEventListener("keydown", function(event)
 
 <div id="markerFields">
     <h2 class="form-title" id="formTitle">הוספת חניון</h2>
-    <p class="form-intro" id="formIntro">תודה על העזרה! ארבעה שלבים קצרים, ואנחנו נבדוק ונוסיף למפה.</p>
+    <p class="form-intro" id="formIntro">מכירים חניון שחנה'לה לא מכירה? ספרו לה בארבעה שלבים קצרים, ואחרי בדיקה הוא יופיע במפה.</p>
 
     <section class="form-step" id="smallMapContainer" aria-labelledby="stepPlace">
         <h3 id="stepPlace"><span class="step-num">1</span>איפה החניון?</h3>
@@ -956,11 +988,11 @@ function addMarker(lat, lng, color, note, url, hourly, daily, imageUrl = null, d
 
     }).addTo(map);
 
-let popupHTML = `<div style="direction: rtl; text-align: right;"><b>${note}</b> <br> ${colorDescription(color)}${municipal ? " (חניון עירוני)" : ""}`;
+let popupHTML = `<div style="direction: rtl; text-align: right;"><b class="pop-title">${note}</b> <br> ${colorDescription(color)}${municipal ? " (חניון עירוני)" : ""}`;
 
 if (imageUrl) {
     // גודל קבוע: מיקום החלונית מחושב לפני שהתמונה נטענת, ובלי גובה ידוע מראש היא גדלה אחר כך אל מתחת לחיפוש
-    popupHTML += `<br><img src="${imageUrl}" style="width:100px; height:130px; object-fit:cover; cursor:pointer;" onclick="showImageModal('${imageUrl}')">`;
+    popupHTML += `<br><img src="${imageUrl}" style="width:100px; height:110px; object-fit:cover; cursor:pointer;" onclick="showImageModal('${imageUrl}')">`;
     if (photoTime) {
         popupHTML += `<br><span style="font-size:0.9em; color:#4a5361;">התמונה צולמה: ${formatPhotoTime(photoTime)}</span>`;
     }
@@ -986,15 +1018,12 @@ popupHTML += ` המחירים נבדקו מול החניון. המחיר הקו�
 popupHTML += ` <br>תאריך עדכון: ${formattedDate} `;
 
 const wazeUrl = `https://waze.com/ul?ll=${lat}%2C${lng}&navigate=yes`;
-popupHTML += `<br><br><a href="${wazeUrl}" target="_blank" style="display:inline-flex; align-items:center; gap:5px;">
-  <img src="waze-icon.png" alt="Waze" style="width:20px; height:20px;">
-  נווט עם Waze
+popupHTML += `<a class="pop-waze" href="${wazeUrl}" target="_blank">
+  <img src="waze-icon.png" alt="" style="width:22px; height:22px;">
+  ניווט עם Waze
 </a>`;
-popupHTML += `<br><br><button onclick="editMarker('${lat}', '${lng}')" style="margin-top: 8px; background:#ffc107; color:black; padding:5px 10px; border:none; border-radius:5px; cursor:pointer;">✏️ ערוך</button>`;
-popupHTML += `&ensp;<button onclick="map.closePopup()" 
-        style="padding:5px 10px; background:#dc3545; color:white; border:none; border-radius:5px; cursor:pointer;">
-    סגור
-</button>
+popupHTML += `<div class="pop-actions"><button onclick="editMarker('${lat}', '${lng}')">עדכון פרטים</button>
+<button onclick="map.closePopup()">סגירה</button></div>
 
 </div>`;
 	
@@ -1314,7 +1343,7 @@ function setFormMode(editing) {
     document.getElementById("formTitle").textContent = editing ? "עריכת חניון" : "הוספת חניון";
     document.getElementById("formIntro").textContent = editing
         ? "עדכנו מה שהשתנה, וצרפו תמונה עדכנית של השלט או קישור לאתר."
-        : "תודה על העזרה! ארבעה שלבים קצרים, ואנחנו נבדוק ונוסיף למפה.";
+        : "מכירים חניון שחנה'לה לא מכירה? ספרו לה בארבעה שלבים קצרים, ואחרי בדיקה הוא יופיע במפה.";
     document.getElementById("smallMapContainer").hidden = editing;
     document.querySelectorAll("#controls .step-num").forEach(n => { n.hidden = editing; });
 }
@@ -1348,6 +1377,11 @@ function showFormError(id, text) {
     const e = document.getElementById(id);
     e.textContent = text;
     e.hidden = false;
+}
+
+function hanaThanks(text) {
+    document.getElementById("mapWrap").scrollIntoView({ behavior: "smooth" });
+    hanaSay(text, 12000);
 }
 
 // חיפוש כתובת במפה הקטנה של הטופס
@@ -1571,7 +1605,7 @@ function submitForm() {
         window.markerBeingEdited = null;
         resetForm();
         downloadMarkers()
-            .then(() => alert(editing ? "תודה! העדכון נשלח, ויופיע במפה לכולם אחרי שנבדוק אותו." : "תודה! החניון נשלח, ויופיע במפה לכולם אחרי שנבדוק אותו."))
+            .then(() => hanaThanks(editing ? "תודה! חנה'לה תבדוק את העדכון, ואז הוא יופיע במפה לכולם." : "תודה! חנה'לה תבדוק את החניון, ואז הוא יופיע במפה לכולם."))
             .catch(() => alert("שליחת החניון נכשלה, נא לנסות שוב מאוחר יותר"))
             .finally(() => { spinner.style.display = "none"; submitBtn.disabled = false; });
     };
@@ -1727,7 +1761,8 @@ function distM(lat1, lng1, lat2, lng2) {
 }
 // מחיר לפי התצוגה שנבחרה: { text, value } (value למיון; Infinity = לא ידוע)
 function nearPrice(data) {
-    if (data.color === "black") return { text: "חינם", value: 0 };
+    // חניון חינמי עם שעות פתיחה: במצב "מותאם" בודקים שהוא פתוח
+    if (data.color === "black" && !(data.tariff && priceMode() === "plan")) return { text: "חינם", value: 0 };
     if (data.color === "grey") return { text: "חינם ברחוב", value: 0 };
     if (priceMode() === "plan") {
         const r = planCost(data);
@@ -1744,6 +1779,7 @@ function fmtDist(m) {
 }
 function showNear(lat, lng, label) {
     nearState = { lat, lng, label, sort: nearState ? nearState.sort : "dist" };
+    hanaHush();
     const sheet = document.getElementById("nearSheet");
     sheet.hidden = false; sheet.classList.remove("min");
     document.getElementById("nearTitle").setAttribute("aria-expanded", "true");
@@ -1759,12 +1795,13 @@ function renderNear() {
         .filter(r => r.d <= NEAR_RADIUS)
         .map(r => ({ ...r, p: nearPrice(r.m.data) }));
     rows.sort(sort === "price" ? (a, b) => a.p.value - b.p.value || a.d - b.d : (a, b) => a.d - b.d);
+    renderNearTip(rows);
     rows = rows.slice(0, NEAR_MAX);
     document.getElementById("nearTitle").textContent = `חניונים ליד ${label}`;
     const plan = priceMode() === "plan" ? currentPlan() : null;
     document.getElementById("nearSub").textContent = rows.length
         ? (plan ? `מחיר ל${formatDuration(plan.minutes)}, ${formatWhen(plan.start)}` : priceMode() === "hourly" ? "מחיר לשעה" : "מחיר ליום") + ` · עד ${NEAR_RADIUS / 1000} ק"מ`
-        : `אין חניונים במפה ברדיוס ${NEAR_RADIUS / 1000} ק"מ`;
+        : `אפילו חנה'לה לא מכירה חניון ברדיוס ${NEAR_RADIUS / 1000} ק"מ מכאן. מכירים אחד? לחצו על "הוספת חניון".`;
     const list = document.getElementById("nearList");
     list.textContent = "";
     rows.forEach(r => {
@@ -1779,13 +1816,7 @@ function renderNear() {
         name.appendChild(sub);
         const price = document.createElement("span"); price.className = "near-price"; price.textContent = r.p.text;
         b.append(dot, name, price);
-        b.onclick = () => {
-            document.getElementById("nearSheet").classList.add("min");
-            document.getElementById("nearTitle").setAttribute("aria-expanded", "false");
-            updatePopupLayout();
-            map.setView(r.m.marker.getLatLng(), Math.max(map.getZoom(), 16));
-            r.m.marker.openPopup();
-        };
+        b.onclick = () => openNearLot(r);
         li.appendChild(b); list.appendChild(li);
     });
 }
@@ -1802,6 +1833,39 @@ function toggleNearMin() {
     document.getElementById("nearTitle").setAttribute("aria-expanded", min ? "false" : "true");
     updatePopupLayout();
 }
+// חנה'לה אומרת משהו. נעלמת לבד, או בלחיצה עליה
+let hanaTimer = null;
+function hanaSay(text, ms = 8000) {
+    clearTimeout(hanaTimer);
+    if (!document.getElementById("nearSheet").hidden) closeNear(); // אותו מקום במסך
+    document.getElementById("hana").hidden = false;
+    document.getElementById("hanaText").textContent = text;
+    hanaTimer = setTimeout(hanaHush, ms);
+}
+function hanaHush() {
+    clearTimeout(hanaTimer);
+    document.getElementById("hana").hidden = true;
+}
+
+// ההמלצה של חנה'לה: הכי זול ברדיוס, מבין החניונים שפתוחים ולא מלאים כרגע
+function renderNearTip(rows) {
+    const tip = document.getElementById("nearTip");
+    const ok = rows.filter(r => isFinite(r.p.value) && !["green", "orange"].includes(r.m.data.color) && !["מלא", "סגור"].includes(currentLive(r.m.data)?.text));
+    tip.hidden = !ok.length;
+    if (!ok.length) return;
+    const best = ok.reduce((a, b) => b.p.value < a.p.value || (b.p.value === a.p.value && b.d < a.d) ? b : a);
+    const closest = ok.every(r => best.d <= r.d);
+    tip.querySelector("span").textContent = (closest ? "הכי זול וגם הכי קרוב: " : "הכי זול פה: ") + `${best.m.data.note || "חניון"}, ${best.p.text}, ${fmtDist(best.d)}`;
+    tip.onclick = () => openNearLot(best);
+}
+function openNearLot(r) {
+    document.getElementById("nearSheet").classList.add("min");
+    document.getElementById("nearTitle").setAttribute("aria-expanded", "false");
+    updatePopupLayout();
+    map.setView(r.m.marker.getLatLng(), Math.max(map.getZoom(), 16));
+    r.m.marker.openPopup();
+}
+
 function closeNear() {
     nearState = null;
     document.getElementById("nearSheet").hidden = true;
@@ -1825,9 +1889,10 @@ function searchLocation() {
                 }).addTo(map);
                 showNear(lat, lon, query);
             } else {
-                alert("מיקום לא נמצא");
+                hanaSay("לא מצאתי את המקום הזה. נסו רחוב ועיר, למשל: הרצל 20, רחובות");
             }
-        });
+        })
+        .catch(() => hanaSay("החיפוש לא עובד כרגע. נסו שוב בעוד רגע, או הזיזו את המפה."));
 }
 
 function uploadToImgur(file, callback, onError) {
@@ -1904,7 +1969,7 @@ function flyToUserLocation() {
                 }).addTo(map);
             },
             function (err) {
-                alert("לא הצלחנו לאתר את מיקומך");
+                hanaSay("אני לא רואה איפה אתם. אשרו לדפדפן גישה למיקום ונסו שוב.");
                 console.warn(err);
             }
         );
@@ -2014,7 +2079,17 @@ initLegend();
 document.getElementById("settingsBtn").setAttribute("aria-pressed", hasDiscounts() ? "true" : "false");
 onPriceModeChange(); // ברירת מחדל: "החניה שלי" מעכשיו
 fallbackMap();
-map.on("click", () => togglePlanEditor(false));
+map.on("click", () => { togglePlanEditor(false); hanaHush(); });
+map.on("popupopen", hanaHush);
+["legendBtn", "settingsBtn", "toggleAddModeBtn"].forEach(id => document.getElementById(id).addEventListener("click", hanaHush));
+
+// ברכה בביקור הראשון בלבד
+try {
+    if (!localStorage.getItem("hanaHello")) {
+        localStorage.setItem("hanaHello", "1");
+        if (document.getElementById("legend").hidden) hanaSay("היי, אני חנה'לה! כתבו לי למעלה לאן נוסעים, ואגיד לכם איפה הכי זול לחנות.", 12000);
+    }
+} catch (e) {}
 	
 </script>
 
