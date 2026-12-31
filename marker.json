@@ -19146,5 +19146,32 @@
     "daily": "",
     "imageUrl": "https://i.imgur.com/OItfeD1.jpeg",
     "dateTime": "2026-12-27T15:27:36.000Z"
+  },
+  {
+    "lat": 32.049015,
+    "lng": 34.748209,
+    "color": "violet",
+    "note": "חניון נמל יפו",
+    "url": "https://www.namalyafo.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%97%d7%a0%d7%99%d7%95%d7%9f-%d7%a0%d7%9e%d7%9c-%d7%99%d7%a4%d7%95/",
+    "hourly": "15",
+    "daily": "60",
+    "imageUrl": null,
+    "dateTime": "2026-12-31T14:00:00.000Z",
+    "tariff": [
+      {
+        "label": "כל השבוע",
+        "hour": 15,
+        "max": 60,
+        "until": "05:00",
+        "grace": 15
+      }
+    ],
+    "discounts": [
+      {
+        "who": "disabled",
+        "label": "תו נכה, חינם (לא כולל חניית לילה)",
+        "free": true
+      }
+    ]
   }
 ]
