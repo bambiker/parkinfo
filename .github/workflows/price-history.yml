@@ -8,6 +8,8 @@ on:
     paths:
       - "marker.json"
       - "scripts/build-price-history.js"
+      - "scripts/build-city-pages.js"
+      - "tariff.js"
       - ".github/workflows/price-history.yml"
   workflow_dispatch:
 
@@ -31,9 +33,11 @@ jobs:
           node-version: 22
       - name: בניית הקובץ
         run: node scripts/build-price-history.js
+      - name: בניית דפי הערים
+        run: node scripts/build-city-pages.js
       - name: שמירה
         run: |
-          git add price-history.json
+          git add price-history.json tel-aviv.html
           if git diff --cached --quiet; then
             echo "אין שינוי"
             exit 0

@@ -1,0 +1,29 @@
+/* דפי הערים (נבנים ב-scripts/build-city-pages.js) */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #f7f8fa; color: #1c2430; font: 400 16px/1.6 Rubik, Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 12px 16px 48px; }
+h1 { margin: 12px 0 4px; font: 700 52px/1 Karantina, Rubik, Arial, sans-serif; color: var(--ink); }
+h2 { margin: 36px 0 8px; font: 700 34px/1.05 Karantina, Rubik, Arial, sans-serif; color: var(--ink); }
+h3 { margin: 24px 0 6px; font-size: 19px; color: var(--ink); }
+h3 small, .fine { color: #4a5361; font-size: 14px; font-weight: 400; }
+a { color: var(--ink); }
+.lead { margin: 0 0 16px; font-size: 18px; }
+.prices { display: flex; gap: 12px; }
+.prices div { flex: 1; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 12px; background: var(--plate); color: var(--ink); }
+.prices span { display: block; font-size: 14px; font-weight: 500; }
+.prices b { font-size: 38px; line-height: 1.15; }
+.cta { display: block; padding: 13px 18px; border-radius: 26px; background: var(--ink); color: #fff; font-size: 17px; font-weight: 700; text-align: center; text-decoration: none; }
+.facts { margin: 0; padding-right: 20px; }
+.lots { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid #e3e6ea; border-radius: 12px; overflow: hidden; }
+.lots li + li { border-top: 1px solid #e3e6ea; }
+.lots a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; text-decoration: none; color: inherit; }
+.lots a:hover { background: #fff4c9; }
+.lots .n { flex: 1; font-weight: 500; line-height: 1.35; }
+.lots .n small { display: block; font-weight: 400; font-size: 13px; color: #4a5361; }
+.lots .p { flex: none; font-weight: 500; font-size: 14px; }
+.lots .p small { margin-left: 6px; font-weight: 400; color: #4a5361; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.jump a { padding: 6px 14px; border: 1px solid #aab3bf; border-radius: 18px; background: #fff; font-size: 14px; font-weight: 500; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--curb); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

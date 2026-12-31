@@ -504,6 +504,7 @@
     </button>
     <a href="https://www.cello-app.com/prices/" target="_blank">מחירי חניה בכחול לבן לפי עיר</a>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLScJ_xLvKoVq3hQDqrJ06KrMifxZ-lqTE6dZ4zDnANBZC53Bug/viewform?usp=sharing&ouid=111833292316340372069" target="_blank">צור קשר</a>
+    <a href="tel-aviv.html">חניונים בתל אביב</a>
     <a href="laws.html">חוקי חניה: שאלות ותשובות</a>
     <a href="stats.html">סטטיסטיקות תפוסה</a>
     <a href="price-history.html">היסטוריית מחירים</a>
@@ -2179,6 +2180,17 @@ const markerDataPromise = fetch('marker.json').then(res => res.text()).then(text
     }
 });
 
+// קישור לחניון מתוך דפי הערים: #lot=קו רוחב,קו אורך
+function openLotFromLink() {
+    const link = location.hash.match(/^#lot=([\d.]+),([\d.]+)$/);
+    if (!link) return;
+    const near = markers.map(m => ({ m, d: distM(+link[1], +link[2], m.data.lat, m.data.lng) })).sort((a, b) => a.d - b.d)[0];
+    if (!near || near.d > 30) return;
+    hanaHush();
+    map.setView(near.m.marker.getLatLng(), 17, { animate: false });
+    near.m.marker.openPopup();
+}
+
 function loadMarkers() {
     markerDataPromise
         .then(data => {
@@ -2187,6 +2199,7 @@ function loadMarkers() {
                     addMarker(d.lat, d.lng, d.color, d.note, d.url, d.hourly, d.daily, d.imageUrl, d.dateTime, null, d.tariff, d.discounts, d.photoTime, d.ahuzot, !!d.municipal, d.info);
                 });
                 declutter().forEach(refreshIcon);
+                openLotFromLink();
             } else {
                 console.error("Invalid marker data");
             }
