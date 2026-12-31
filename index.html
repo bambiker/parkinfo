@@ -1887,7 +1887,7 @@ function showImageModal(imageSrc) {
 }
 
 // ===== חניונים קרובים לתוצאת החיפוש =====
-const NEAR_RADIUS = 2000, NEAR_MAX = 15;
+const NEAR_RADIUS = 2000, NEAR_MAX = 15, NEAR_MIN = 3;
 let nearState = null; // { lat, lng, label, sort }
 
 function distM(lat1, lng1, lat2, lng2) {
@@ -1931,12 +1931,16 @@ function renderNear() {
         .filter(r => r.d <= NEAR_RADIUS)
         .map(r => ({ ...r, p: nearPrice(r.m.data) }));
     rows.sort(sort === "price" ? (a, b) => a.p.value - b.p.value || a.d - b.d : (a, b) => a.d - b.d);
+    // מרחק הליכה: עד קילומטר. רק אם אין שם כמעט כלום, מרחיבים ל-2 ק"מ
+    const walkable = rows.filter(r => r.d <= TIP_RADIUS);
+    const radius = walkable.length >= NEAR_MIN ? TIP_RADIUS : NEAR_RADIUS;
+    if (radius === TIP_RADIUS) rows = walkable;
     renderNearTip(rows);
     rows = rows.slice(0, NEAR_MAX);
     document.getElementById("nearTitle").textContent = `חניונים ליד ${label}`;
     const plan = priceMode() === "plan" ? currentPlan() : null;
     document.getElementById("nearSub").textContent = rows.length
-        ? (plan ? `מחיר ל${formatDuration(plan.minutes)}, ${formatWhen(plan.start)}` : priceMode() === "hourly" ? "מחיר לשעה" : "מחיר ליום") + ` · עד ${NEAR_RADIUS / 1000} ק"מ`
+        ? (plan ? `מחיר ל${formatDuration(plan.minutes)}, ${formatWhen(plan.start)}` : priceMode() === "hourly" ? "מחיר לשעה" : "מחיר ליום") + ` · עד ${radius / 1000} ק"מ`
         : `אפילו חנה'לה לא מכירה חניון ברדיוס ${NEAR_RADIUS / 1000} ק"מ מכאן. מכירים אחד? לחצו על "הוספת חניון".`;
     const list = document.getElementById("nearList");
     list.textContent = "";
