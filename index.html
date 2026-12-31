@@ -240,6 +240,7 @@
         .pop-title { display: block; padding-left: 26px; font-size: 17px; line-height: 1.3; }
         .pop-type, .pop-note { color: var(--muted); }
         .pop-note { margin-top: 6px; font-size: 12px; }
+        .pop-info { margin-top: 6px; padding-right: 8px; border-right: 3px solid var(--rouge); font-weight: 500; }
         .plan-cost { margin: 8px 0 0; }
         .plan-cost[hidden], .pop-tip[hidden] { display: none; }
         .pop-price { display: flex; align-items: center; gap: 12px; }
@@ -434,6 +435,7 @@
             <div class="legend-item"><span class="legend-ring" style="border-color:#fff; box-shadow:0 0 0 1px #c5cbd3"></span>לא ידוע</div>
             <div class="legend-item"><span class="legend-ring" style="border-color:#1a73e8; background:#1f2328"></span>עירוני חינם</div>
         </div>
+        <div class="legend-note">נקודה קטנה בלי מחיר: חניון נוסף שאין לו מקום. מתקרבים, והמחיר מופיע.</div>
         <div class="legend-note">לחיצה על חניון: פרטים מלאים, תמונה וניווט עם Waze</div>
     </div>
 
@@ -547,8 +549,15 @@ function toggleParkingList() {
     list.style.display = open ? "block" : "none";
     document.getElementById("listToggle").setAttribute("aria-expanded", open ? "true" : "false");
     if (open) {
-        // המחיר לפי התצוגה שנבחרה במפה
-        list.querySelectorAll(".plw-item").forEach(row => { row.querySelector(".plw-price").textContent = nearPrice(row._lot).text; });
+        // המחיר לפי התצוגה שנבחרה במפה, והקרובים למרכז המפה קודם
+        const c = map.getCenter();
+        [...list.querySelectorAll(".plw-item")]
+            .map(row => ({ row, d: distM(c.lat, c.lng, row._lot.lat, row._lot.lng) }))
+            .sort((a, b) => a.d - b.d)
+            .forEach(({ row }) => {
+                row.querySelector(".plw-price").textContent = nearPrice(row._lot).text;
+                list.appendChild(row);
+            });
         document.getElementById("parkingListWidget").scrollIntoView({ behavior: "smooth" });
     }
 }
@@ -780,13 +789,29 @@ document.addEventListener("DOMContentLoaded", function () {
                 .plw-dot{width:12px;height:12px;flex:none;border-radius:50%}
                 .plw-title{flex:1;font-size:15px;font-weight:500}
                 .plw-title small{display:block;font-weight:400;color:var(--muted)}
+                .plw-item[hidden]{display:none}
+                .plw-search{display:block;width:100%;height:46px;margin:14px 0 8px;padding:0 16px;box-sizing:border-box;border:2px solid var(--ink);border-radius:23px;background:#fff;color:var(--text);font:400 16px Rubik,Arial,sans-serif}
+                .plw-empty{padding:12px 14px;color:var(--muted)}
                 .plw-price{flex:none;font-weight:700}
             </style>
 
-            <div class="plw-list"></div>
+            <div class="plw-list"><input class="plw-search" type="search" placeholder="חיפוש לפי שם או רחוב" aria-label="חיפוש ברשימת החניונים"><p class="plw-empty" hidden>אין חניון כזה ברשימה.</p></div>
         `;
 
         const list  = container.querySelector(".plw-list");
+
+        const search = container.querySelector(".plw-search");
+        search.oninput = () => {
+            // בלי י', ו' וגרשיים, כדי ש"דיזנגוף" ימצא גם "דיזינגוף"
+            const plain = t => t.toLowerCase().replace(/[יו'"׳״`]/g, "");
+            const words = search.value.trim().split(/\s+/).map(plain);
+            let shown = 0;
+            list.querySelectorAll(".plw-item").forEach(row => {
+                row.hidden = !words.every(w => plain(row._lot.note || "").includes(w));
+                if (!row.hidden) shown++;
+            });
+            container.querySelector(".plw-empty").hidden = shown > 0;
+        };
 
         /* ========= כאן ה־fetch ========= */
         markerDataPromise
@@ -1002,6 +1027,38 @@ function getPriceIcon(data) {
     });
 }
 
+// נקודה קטנה בלי מחיר, לחניון שאין לו מקום על המפה בזום הנוכחי
+function getDotIcon(data) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"><circle cx="11" cy="11" r="6" fill="${markerColor(data)}" stroke="white" stroke-width="2"/></svg>`;
+    return L.icon({ iconUrl: "data:image/svg+xml," + encodeURIComponent(svg), iconSize: [22, 22] });
+}
+function refreshIcon(m) {
+    m.marker.setIcon(m.dot ? getDotIcon(m.data) : getPriceIcon(m.data));
+    // נקודה שנראית לצד עיגול חייבת להיות מעליו כדי שאפשר יהיה ללחוץ עליה; נקודה שבתוך העיגול נשארת מתחתיו, שלא תסתיר מחיר
+    m.marker.setZIndexOffset(!m.dot ? 0 : m.dot === "under" ? -5000 : 5000);
+}
+
+// כשחניונים עולים זה על זה, הזול ביותר מקבל את המחיר והאחרים הופכים לנקודות. מתקרבים, וכל המחירים חוזרים.
+// מחזיר את מי שהשתנה
+const LABEL_GAP = 31, DECLUTTER_MAX_ZOOM = 16;
+function declutter() {
+    if (!map) return []; // נקראת גם לפני שהמפה נוצרה
+    const zoom = map.getZoom(), placed = [], changed = [];
+    const all = markers.map(m => ({ m, p: map.project(m.marker.getLatLng(), zoom), v: isAvailable(m.data) ? nearPrice(m.data).value : Infinity }));
+    all.sort((a, b) => a.v === b.v ? 0 : a.v - b.v);
+    const gap = a => Math.min(Infinity, ...placed.map(q => Math.hypot(q.x - a.p.x, q.y - a.p.y)));
+    for (const a of all) {
+        a.dot = zoom <= DECLUTTER_MAX_ZOOM && gap(a) < LABEL_GAP;
+        if (!a.dot) placed.push(a.p);
+    }
+    // רק אחרי שכל המחירים הוצבו יודעים אילו נקודות נמצאות בתוך עיגול של מחיר
+    for (const { m, dot, ...a } of all) {
+        const next = !dot ? false : gap(a) < 20 ? "under" : "beside";
+        if (next !== (m.dot || false)) { m.dot = next; changed.push(m); }
+    }
+    return changed;
+}
+
 function colorDescription(color) {
     const desc = {
         violet: " חניון בתשלום",
@@ -1023,7 +1080,7 @@ function getDomain(url) {
     }
 }
 	
-function addMarker(lat, lng, color, note, url, hourly, daily, imageUrl = null, dateTime = null, contactinfo= null, tariff = null, discounts = null, photoTime = null, ahuzot = null, municipal = false) {
+function addMarker(lat, lng, color, note, url, hourly, daily, imageUrl = null, dateTime = null, contactinfo= null, tariff = null, discounts = null, photoTime = null, ahuzot = null, municipal = false, info = null) {
 //    if (!dateTime || typeof dateTime !== "string" || dateTime.trim() === "") {
 //        dateTime = new Date().toISOString();
 //}
@@ -1036,6 +1093,7 @@ function addMarker(lat, lng, color, note, url, hourly, daily, imageUrl = null, d
     }).addTo(map);
 
 let popupHTML = `<div class="pop"><b class="pop-title">${note}</b><div class="pop-type">${colorDescription(color)}${municipal ? " (חניון עירוני)" : ""}</div>`;
+if (info) popupHTML += `<div class="pop-info">${escapeHtml(info)}</div>`;
 // המחיר קודם לכול, אחריו המצב עכשיו ומה חנה'לה אומרת
 popupHTML += `<div class="plan-cost" hidden></div><div class="live-status" hidden></div>`;
 popupHTML += `<button class="pop-tip" hidden><img src="hanale.svg" alt=""><span></span></button>`;
@@ -1099,7 +1157,7 @@ popupHTML += `<button class="pop-edit" onclick="editMarker('${lat}', '${lng}')">
         }
     });
 
-    markers.push({ marker, data: { lat, lng, color, note, url, hourly, daily, imageUrl, dateTime, contactinfo, tariff, discounts, photoTime, ahuzot, municipal } });
+    markers.push({ marker, data: { lat, lng, color, note, url, hourly, daily, imageUrl, dateTime, contactinfo, tariff, discounts, photoTime, ahuzot, municipal, info } });
     updateMarkerCount();
     updateLastUpdatedDate();
 
@@ -1185,7 +1243,8 @@ function loadLiveStatus() {
             const open = markers.find(m => m.marker.isPopupOpen && m.marker.isPopupOpen());
             if (open) open.marker.getPopup().update(); // בונה מחדש את התוכן, כולל הסטטוס
             // הטבעת סביב החניונים במפה
-            markers.forEach(m => { if (m.data.ahuzot) m.marker.setIcon(getPriceIcon(m.data)); });
+            declutter();
+            markers.forEach(refreshIcon);
             renderNear(); // הסטטוס החי ברשימת החניונים הקרובים
         })
         .catch(() => {}); // בלי סטטוס חי, הכול ממשיך לעבוד
@@ -1672,7 +1731,7 @@ function submitForm() {
         }
         // תמונה חדשה: זמן הצילום שלה. בלי תמונה חדשה: נשאר הזמן של התמונה הקיימת
         const photoTime = file ? (selectedPhotoTime || null) : (editing ? editing.data.photoTime || null : null);
-        addMarker(latlng.lat, latlng.lng, color, note, finalUrl, hourly, daily, imgUrl, dateTime, contact, editing ? editing.data.tariff : null, editing ? editing.data.discounts : null, photoTime, editing ? editing.data.ahuzot : null, editing ? editing.data.municipal : false);
+        addMarker(latlng.lat, latlng.lng, color, note, finalUrl, hourly, daily, imgUrl, dateTime, contact, editing ? editing.data.tariff : null, editing ? editing.data.discounts : null, photoTime, editing ? editing.data.ahuzot : null, editing ? editing.data.municipal : false, editing ? editing.data.info : null);
         document.getElementById("controls").style.display = "none";
         addMode = false;
         window.markerBeingEdited = null;
@@ -1750,6 +1809,10 @@ function downloadMarkers() {
         if (m.data.municipal) {
             markerObj.municipal = true;
         }
+        // הערה לנהגים (למשל שעות בלי כניסה), מוצגת בחלונית מתחת לשם
+        if (m.data.info) {
+            markerObj.info = m.data.info;
+        }
 
         // הוסף רק אם contactinfo לא ריק
         if (m.data.contactinfo && m.data.contactinfo.trim() !== "") {
@@ -1791,7 +1854,7 @@ function uploadMarkers(event) {
 		 const dt = (d.dateTime && d.dateTime.trim() !== "") ? d.dateTime : null;
      		 console.log("Loaded marker dateTime:", d.dateTime);
 
-                 addMarker(d.lat, d.lng, d.color, d.note, d.url, d.hourly, d.daily, d.imageUrl, d.dateTime, null, d.tariff, d.discounts, d.photoTime, d.ahuzot, !!d.municipal); //dt
+                 addMarker(d.lat, d.lng, d.color, d.note, d.url, d.hourly, d.daily, d.imageUrl, d.dateTime, null, d.tariff, d.discounts, d.photoTime, d.ahuzot, !!d.municipal, d.info); //dt
 
             });
 
@@ -1933,12 +1996,14 @@ function cheapest(rows) {
 // ההמלצה של חנה'לה: הכי זול ברדיוס, מבין החניונים שפתוחים ולא מלאים כרגע
 function renderNearTip(rows) {
     const tip = document.getElementById("nearTip");
-    const ok = rows.filter(r => isFinite(r.p.value) && isAvailable(r.m.data));
+    const known = rows.filter(r => isFinite(r.p.value) && isAvailable(r.m.data));
+    const walkable = known.filter(r => r.d <= TIP_RADIUS); // לא שולחים לחצי שעת הליכה אם יש משהו קרוב
+    const ok = walkable.length ? walkable : known;
     tip.hidden = !ok.length;
     if (!ok.length) return;
     const best = cheapest(ok);
     const closest = ok.every(r => best.d <= r.d);
-    tip.querySelector("span").textContent = (closest ? "הכי זול וגם הכי קרוב: " : "הכי זול פה: ") + `${best.m.data.note || "חניון"}, ${best.p.text}, ${fmtDist(best.d)}`;
+    tip.querySelector("span").textContent = (closest ? "הכי זול וגם הכי קרוב: " : walkable.length ? "הכי זול במרחק הליכה: " : "הכי זול פה: ") + `${best.m.data.note || "חניון"}, ${best.p.text}, ${fmtDist(best.d)}`;
     tip.onclick = () => openNearLot(best);
 }
 function openNearLot(r) {
@@ -1955,6 +2020,20 @@ function closeNear() {
     updatePopupLayout();
 }
 
+let searchMark = null;
+// היעד והחניונים הכי קרובים אליו, בחלק של המפה שהרשימה לא מכסה
+function fitNear(lat, lng) {
+    const points = markers.map(m => m.marker.getLatLng())
+        .map(ll => ({ ll, d: distM(lat, lng, ll.lat, ll.lng) }))
+        .filter(r => r.d <= NEAR_RADIUS).sort((a, b) => a.d - b.d).slice(0, 4).map(r => r.ll);
+    if (!points.length) return map.setView([lat, lng], 15);
+    const pad = popupLayout();
+    map.fitBounds(L.latLngBounds([[lat, lng], ...points]), {
+        paddingTopLeft: [40, pad.autoPanPaddingTopLeft[1] + 14],
+        paddingBottomRight: [40, pad.autoPanPaddingBottomRight[1] + 14],
+        maxZoom: 16
+    });
+}
 function searchLocation() {
     const box = document.getElementById("searchBox");
     const query = box.value;
@@ -1966,11 +2045,10 @@ function searchLocation() {
             if (data && data.length > 0) {
                 const lat = parseFloat(data[0].lat);
                 const lon = parseFloat(data[0].lon);
-                map.setView([lat, lon], 16);
-                L.circle([lat, lon], {
-                    color: 'yellow', fillColor: 'yellow', fillOpacity: 0.5, radius: 42
-                }).addTo(map);
+                if (searchMark) searchMark.remove();
+                searchMark = L.circleMarker([lat, lon], { radius: 10, color: "#fff", weight: 4, fillColor: "#e0315f", fillOpacity: 1, interactive: false }).addTo(map);
                 showNear(lat, lon, query);
+                fitNear(lat, lon);
             } else {
                 hanaSay("לא מצאתי את המקום הזה. נסו רחוב ועיר, למשל: הרצל 20, רחובות");
             }
@@ -2009,9 +2087,8 @@ function updateAllMarkerIcons() {
     renderNear();
     const open = markers.find(m => m.marker.isPopupOpen());
     if (open) open.marker.getPopup().update();
-    markers.forEach(m => {
-        m.marker.setIcon(getPriceIcon(m.data));
-    });
+    declutter();
+    markers.forEach(refreshIcon);
 }
 function startMapAtUserLocation() {
     if (navigator.geolocation) {
@@ -2070,6 +2147,7 @@ function initMap(lat, lng) {
     }
     L.control.scale({ metric: true, imperial: false, position: 'bottomleft' }).addTo(map);
     map.on('moveend', updateMarkerCount);
+    map.on('zoomend', () => declutter().forEach(refreshIcon));
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
@@ -2097,8 +2175,9 @@ function loadMarkers() {
         .then(data => {
             if (Array.isArray(data)) {
                 data.forEach(d => {
-                    addMarker(d.lat, d.lng, d.color, d.note, d.url, d.hourly, d.daily, d.imageUrl, d.dateTime, null, d.tariff, d.discounts, d.photoTime, d.ahuzot, !!d.municipal);
+                    addMarker(d.lat, d.lng, d.color, d.note, d.url, d.hourly, d.daily, d.imageUrl, d.dateTime, null, d.tariff, d.discounts, d.photoTime, d.ahuzot, !!d.municipal, d.info);
                 });
+                declutter().forEach(refreshIcon);
             } else {
                 console.error("Invalid marker data");
             }
