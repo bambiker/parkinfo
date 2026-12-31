@@ -136,10 +136,6 @@
         .plan-editor input, .plan-editor select {
             font-size: 14px; padding: 4px 4px; border: 1px solid #d5d9e0; border-radius: 10px; background: #fff; color: var(--text);
         }
-        .plan-cost { margin: 6px 0; padding: 6px 8px; background: #fff4c9; border-radius: 8px; }
-        .plan-cost[hidden] { display: none; }
-        .plan-cost ul { margin: 4px 0 0; padding-right: 18px; }
-        .plan-cost small { color: var(--muted); }
         .share-mini { width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.12);
             display: inline-flex; align-items: center; justify-content: center; flex: none; }
         .top-actions { display: flex; gap: 8px; }
@@ -238,11 +234,28 @@
         .near-tip img { width: 38px; height: 38px; flex: none; }
 
         #map:has(.leaflet-popup) .leaflet-control-scale { visibility: hidden; } /* שלא יכסה את הכפתורים בחלונית */
-        .pop-title { font-size: 17px; line-height: 1.3; }
-        .pop-waze { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; margin-top: 10px; border: 2px solid var(--ink); border-radius: 21px; background: var(--plate); font-size: 15px; font-weight: 700; text-decoration: none; }
+        .leaflet-popup-content { margin: 14px 16px 12px; min-width: 250px; }
+        .leaflet-container a.leaflet-popup-close-button { right: auto; left: 2px; top: 4px; width: 40px; height: 40px; font: 400 26px/40px Rubik, Arial, sans-serif; color: var(--ink); }
+        .pop { direction: rtl; text-align: right; font: 400 13px/1.45 Rubik, Arial, sans-serif; color: var(--text); }
+        .pop-title { display: block; padding-left: 26px; font-size: 17px; line-height: 1.3; }
+        .pop-type, .pop-note { color: var(--muted); }
+        .pop-note { margin-top: 6px; font-size: 12px; }
+        .plan-cost { margin: 8px 0 0; }
+        .plan-cost[hidden], .pop-tip[hidden] { display: none; }
+        .pop-price { display: flex; align-items: center; gap: 12px; }
+        .pop-price b { flex: none; padding: 7px 14px; border: 2px solid var(--ink); border-radius: 9px; background: var(--plate); color: var(--ink); font: 700 30px/1 Rubik, Arial, sans-serif; } /* לא Karantina: שם 8 נראה כמו 0 */
+        .pop-price span { font-size: 14px; font-weight: 500; }
+        .pop-more { margin-top: 6px; color: var(--muted); }
+        .pop-more ul { margin: 0; padding-right: 18px; }
+        .live-status { margin-top: 6px; }
+        .pop-tip { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 8px; padding: 6px 8px; border: none; border-radius: 12px; background: #fff4c9; color: var(--text); font: 500 13px/1.35 Rubik, Arial, sans-serif; text-align: right; cursor: pointer; }
+        .pop-tip:disabled { cursor: default; }
+        .pop-tip img { width: 34px; height: 34px; flex: none; }
+        .pop-facts { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e3e6eb; }
+        .pop-photo { width: 72px; height: 88px; flex: none; object-fit: cover; border-radius: 8px; cursor: pointer; }
+        .pop-waze { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; margin-top: 10px; border: 2px solid var(--ink); border-radius: 21px; background: var(--plate); font-size: 15px; font-weight: 700; text-decoration: none; }
         .leaflet-container a.pop-waze { color: var(--ink); }
-        .pop-actions { display: flex; gap: 8px; margin-top: 8px; }
-        .pop-actions button { flex: 1; min-height: 36px; border: 1px solid #aab3bf; border-radius: 18px; background: #fff; color: var(--text); font: 500 14px Rubik, Arial, sans-serif; cursor: pointer; }
+        .pop-edit { display: block; width: 100%; min-height: 36px; margin-top: 4px; border: none; background: none; color: var(--ink); font: 500 13px Rubik, Arial, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
         .more-handle svg { transition: transform 0.2s; }
         .more-handle[aria-expanded="true"] svg { transform: rotate(180deg); }
         .more-handle {
@@ -280,7 +293,8 @@
         #controls { background: #f9f9f9; padding: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-top: 20px; box-sizing: border-box; }
         #controls *, #controls *::before { box-sizing: border-box; }
         #controls [hidden] { display: none !important; }
-        .form-title { margin: 0 0 4px; font-size: 20px; }
+        .form-title { margin: 0 0 4px; font: 700 34px/1.1 Karantina, Rubik, Arial, sans-serif; color: var(--ink); }
+        .legend-head > span { font: 700 27px/1 Karantina, Rubik, Arial, sans-serif; color: var(--ink); }
         .form-intro { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
         .form-step { border: 1px solid #d9dee5; border-radius: 12px; background: #fff; padding: 14px; margin: 0 0 14px; min-width: 0; }
         .form-step h3 { margin: 0 0 6px; font-size: 17px; display: flex; align-items: center; gap: 8px; }
@@ -533,6 +547,8 @@ function toggleParkingList() {
     list.style.display = open ? "block" : "none";
     document.getElementById("listToggle").setAttribute("aria-expanded", open ? "true" : "false");
     if (open) {
+        // המחיר לפי התצוגה שנבחרה במפה
+        list.querySelectorAll(".plw-item").forEach(row => { row.querySelector(".plw-price").textContent = nearPrice(row._lot).text; });
         document.getElementById("parkingListWidget").scrollIntoView({ behavior: "smooth" });
     }
 }
@@ -759,17 +775,12 @@ document.addEventListener("DOMContentLoaded", function () {
         container.innerHTML = `
             <style>
                 .plw-list{display:none}
-                .plw-item{background:white;border-radius:12px;padding:15px;margin-bottom:12px;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
-                .plw-title{font-size:18px;font-weight:bold}
-                .plw-badge{padding:3px 8px;border-radius:6px;font-size:12px;color:white;margin-left:6px}
-                .violet{background:#7b3fbf}
-                .black{background:#1f2328}
-                .grey{background:#5f6b7a}
-                .blue{background:#1d6fe0}
-                .orange{background:#c25e00}
-                .red{background:#c62828}
-                .green{background:#1e7d3a}
-                .plw-map-btn{padding:6px 10px;border-radius:8px;border:none;background:#28a745;color:white;cursor:pointer;margin-top:8px}
+                .plw-item{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;box-sizing:border-box;border:none;border-bottom:1px solid #e3e6eb;background:#fff;color:var(--text);font:inherit;text-align:right;cursor:pointer}
+                .plw-item:hover{background:#fff4c9}
+                .plw-dot{width:12px;height:12px;flex:none;border-radius:50%}
+                .plw-title{flex:1;font-size:15px;font-weight:500}
+                .plw-title small{display:block;font-weight:400;color:var(--muted)}
+                .plw-price{flex:none;font-weight:700}
             </style>
 
             <div class="plw-list"></div>
@@ -784,20 +795,13 @@ document.addEventListener("DOMContentLoaded", function () {
                // count.innerText = `מספר חניונים: ${data.length}`;
 
                 data.forEach(d => {
-                    const div = document.createElement("div");
-                    div.className = "plw-item";
-
-					const typeDescription = colorTranslations[d.color] || "חניון";
-					
-                    div.innerHTML = `
-                        <div class="plw-title">חניון ${d.note || "ללא שם"}</div>
-						<span class="plw-badge ${d.color || ""}">
-                            ${typeDescription}
-                        </span>
-                        <button class="plw-map-btn">עבור למפה</button>
-                    `;
-
-					div.querySelector(".plw-map-btn").onclick = () => {
+                    const row = document.createElement("button");
+                    row.className = "plw-item";
+                    row.innerHTML = `<span class="plw-dot" style="background:${markerColor(d)}"></span>
+                        <span class="plw-title">${d.note || "חניון ללא שם"}<small>${colorTranslations[d.color] || "חניון"}${d.municipal ? " (עירוני)" : ""}</small></span>
+                        <span class="plw-price"></span>`;
+                    row._lot = d;
+                    row.onclick = () => {
 					    if (typeof map !== "undefined" && map.flyTo) {
 					        // 1. הזזת המפה למיקום החניון
 					        map.flyTo([d.lat, d.lng], 16);
@@ -820,7 +824,7 @@ document.addEventListener("DOMContentLoaded", function () {
 					    }
 					};
 					
-                    list.appendChild(div);
+                    list.appendChild(row);
                 });
 
             })
@@ -1031,42 +1035,29 @@ function addMarker(lat, lng, color, note, url, hourly, daily, imageUrl = null, d
 
     }).addTo(map);
 
-let popupHTML = `<div style="direction: rtl; text-align: right;"><b class="pop-title">${note}</b> <br> ${colorDescription(color)}${municipal ? " (חניון עירוני)" : ""}`;
-
-if (imageUrl) {
-    // גודל קבוע: מיקום החלונית מחושב לפני שהתמונה נטענת, ובלי גובה ידוע מראש היא גדלה אחר כך אל מתחת לחיפוש
-    popupHTML += `<br><img src="${imageUrl}" style="width:100px; height:110px; object-fit:cover; cursor:pointer;" onclick="showImageModal('${imageUrl}')">`;
-    if (photoTime) {
-        popupHTML += `<br><span style="font-size:0.9em; color:#4a5361;">התמונה צולמה: ${formatPhotoTime(photoTime)}</span>`;
-    }
-}
-
-if (hourly) {
-    popupHTML += `<br> מחיר לשעה (לפי דקות): ${hourly} ש"ח`;
-}
-
-if (daily) {
-    popupHTML += `<br> מחיר ליממה: ${daily} ש"ח`;
-}
-	
-if (url) {
-    const displayUrl = getDomain(url);
-    popupHTML += `<br> פרטים נוספים: <a href="${url}" target="_blank">${displayUrl}</a> `;
-}
+let popupHTML = `<div class="pop"><b class="pop-title">${note}</b><div class="pop-type">${colorDescription(color)}${municipal ? " (חניון עירוני)" : ""}</div>`;
+// המחיר קודם לכול, אחריו המצב עכשיו ומה חנה'לה אומרת
+popupHTML += `<div class="plan-cost" hidden></div><div class="live-status" hidden></div>`;
+popupHTML += `<button class="pop-tip" hidden><img src="hanale.svg" alt=""><span></span></button>`;
 
 const [year, month, day] = dateTime.split("T")[0].split("-");
-const formattedDate = `${day}/${month}/${year}`;
-popupHTML += `<div class="live-status" hidden></div><div class="plan-cost" hidden></div>`;
-popupHTML += ` המחירים נבדקו מול החניון. המחיר הקובע הוא זה שבכניסה לחניון בפועל. `;
-popupHTML += ` <br>תאריך עדכון: ${formattedDate} `;
+popupHTML += `<div class="pop-facts"><div>`;
+if (hourly) popupHTML += `<div>מחיר לשעה (לפי דקות): <b>${hourly} ₪</b></div>`;
+if (daily) popupHTML += `<div>מחיר ליממה: <b>${daily} ₪</b></div>`;
+if (url) popupHTML += `<div>פרטים נוספים: <a href="${url}" target="_blank">${getDomain(url)}</a></div>`;
+popupHTML += `<div>תאריך עדכון: ${day}/${month}/${year}</div>`;
+if (imageUrl && photoTime) popupHTML += `<div>התמונה צולמה: ${formatPhotoTime(photoTime)}</div>`;
+popupHTML += `</div>`;
+// גודל קבוע: מיקום החלונית מחושב לפני שהתמונה נטענת
+if (imageUrl) popupHTML += `<img class="pop-photo" src="${imageUrl}" alt="תמונת השלט" onclick="showImageModal('${imageUrl}')">`;
+popupHTML += `</div><div class="pop-note">המחירים נבדקו מול החניון. המחיר הקובע הוא זה שבכניסה לחניון בפועל.</div>`;
 
 const wazeUrl = `https://waze.com/ul?ll=${lat}%2C${lng}&navigate=yes`;
 popupHTML += `<a class="pop-waze" href="${wazeUrl}" target="_blank">
   <img src="waze-icon.png" alt="" style="width:22px; height:22px;">
   ניווט עם Waze
 </a>`;
-popupHTML += `<div class="pop-actions"><button onclick="editMarker('${lat}', '${lng}')">עדכון פרטים</button>
-<button onclick="map.closePopup()">סגירה</button></div>
+popupHTML += `<button class="pop-edit" onclick="editMarker('${lat}', '${lng}')">משהו השתנה? עדכון פרטים</button>
 
 </div>`;
 	
@@ -1077,7 +1068,7 @@ popupHTML += `<div class="pop-actions"><button onclick="editMarker('${lat}', '${
         const el = document.createElement("div");
         el.innerHTML = popupHTML;
         const entry = markers.find(m => m.marker === marker);
-        if (entry) { fillLiveStatus(el, entry.data); fillPlanCost(el, entry.data); }
+        if (entry) { fillLiveStatus(el, entry.data); fillPlanCost(el, entry.data); fillPopTip(el, entry); }
         return el;
     }, popupLayout());
 
@@ -1205,26 +1196,65 @@ setInterval(() => { if (!document.hidden) loadLiveStatus(); }, 5 * 60 * 1000);
 function fillPlanCost(popupEl, data) {
     const box = popupEl && popupEl.querySelector(".plan-cost");
     if (!box) return;
-    const plan = currentPlan();
-    if (priceMode() !== "plan" || !plan) { box.hidden = true; return; }
-    const r = ParkingTariff.bestCost(data, plan.start, plan.minutes, profile);
-    let html = `<b>החניה שלך</b>: ${formatWhen(plan.start)}, ${formatDuration(plan.minutes)}<br>`;
-    if (r.error) {
-        html += data.tariff ? `<b>${r.error}</b>` : "אין מספיק מידע על המחיר";
+    const plan = priceMode() === "plan" ? currentPlan() : null;
+    let price, when, more = "";
+    if (!plan) {
+        const p = nearPrice(data);
+        if (!isFinite(p.value)) { box.hidden = true; return; }
+        price = p.text;
+        when = p.value === 0 ? "" : priceMode() === "hourly" ? "מחיר לשעה" : "מחיר ליממה";
     } else {
-        html += `עלות ${r.approximate ? "משוערת" : "מחושבת"}: <b>${r.total === 0 ? "חינם" : Math.round(r.total * 100) / 100 + " ₪"}</b>`;
-        if (r.parts.length > 1) {
-            html += "<ul>" + r.parts.map(p => `<li>${formatWhen(p.start)}–${formatTime(p.end)}${p.label ? " (" + escapeHtml(p.label) + ")" : ""}: ${p.cost} ₪</li>`).join("") + "</ul>";
-        } else if (r.parts.length === 1 && r.parts[0].label) {
-            html += ` <small>(${escapeHtml(r.parts[0].label)})</small>`;
+        when = `${formatWhen(plan.start)}, ${formatDuration(plan.minutes)}`;
+        const free = ["black", "grey"].includes(data.color) && !data.tariff;
+        const r = free ? { total: 0, parts: [] } : ParkingTariff.bestCost(data, plan.start, plan.minutes, profile);
+        if (r.error) {
+            price = data.tariff ? "סגור" : "?";
+            more = data.tariff ? escapeHtml(r.error) : "אין מספיק מידע על המחיר";
+        } else {
+            price = r.total === 0 ? "חינם" : (r.approximate ? "~" : "") + Math.round(r.total * 100) / 100 + " ₪";
+            if (r.approximate) more += "<div>הערכה לפי המחיר לשעה וליום</div>";
+            if (r.parts.length > 1) {
+                more += "<ul>" + r.parts.map(p => `<li>${formatWhen(p.start)}–${formatTime(p.end)}${p.label ? " (" + escapeHtml(p.label) + ")" : ""}: ${p.cost} ₪</li>`).join("") + "</ul>";
+            } else if (r.parts.length === 1 && r.parts[0].label) {
+                more += `<div>${escapeHtml(r.parts[0].label)}</div>`;
+            }
+            if (r.discount) {
+                more += `<div>כולל הנחה: ${escapeHtml(r.discount)}${r.base !== null && r.base !== r.total ? ` (בלי הנחה: ${Math.round(r.base * 100) / 100} ₪)` : ""}</div>`;
+            }
         }
-        if (r.discount) {
-            html += `<br><small>כולל הנחה: ${escapeHtml(r.discount)}${r.base !== null && r.base !== r.total ? ` (בלי הנחה: ${Math.round(r.base * 100) / 100} ₪)` : ""}</small>`;
-        }
-        if (r.approximate) html += `<br><small>הערכה לפי המחיר לשעה וליום</small>`;
     }
-    box.innerHTML = html;
+    box.innerHTML = `<div class="pop-price"><b>${price}</b><span>${when}</span></div>${more ? `<div class="pop-more">${more}</div>` : ""}`;
     box.hidden = false;
+}
+
+// מה חנה'לה אומרת על המחיר: יש זול יותר בסביבה, או שזה הכי זול
+const TIP_RADIUS = 1000;
+function fillPopTip(popupEl, entry) {
+    const tip = popupEl && popupEl.querySelector(".pop-tip");
+    if (!tip || ["red", "green", "orange"].includes(entry.data.color)) return;
+    const mine = nearPrice(entry.data), live = currentLive(entry.data)?.text;
+    const blocked = mine.text === "סגור" ? "סגור בשעה הזאת" : live === "מלא" ? "מלא עכשיו" : live === "סגור" ? "סגור עכשיו" : "";
+    const ll = entry.marker.getLatLng();
+    const others = markers.filter(m => m !== entry)
+        .map(m => { const l = m.marker.getLatLng(); return { m, d: distM(ll.lat, ll.lng, l.lat, l.lng) }; })
+        .filter(r => r.d <= TIP_RADIUS && isAvailable(r.m.data))
+        .map(r => ({ ...r, p: nearPrice(r.m.data) }))
+        .filter(r => isFinite(r.p.value));
+    const best = cheapest(others);
+    let text = "";
+    if (best && (blocked || best.p.value < mine.value)) {
+        if (!blocked && !isFinite(mine.value)) return; // המחיר כאן לא ידוע, אין למה להשוות
+        text = `${blocked ? blocked + ". הכי זול ליד" : "יש זול יותר"}: ${best.m.data.note || "חניון"}, ${best.p.text}, ${fmtDist(best.d)}`;
+        tip.onclick = () => openNearLot(best);
+    } else if (!blocked && mine.value === 0) {
+        text = "חינם. יותר זול מזה אני לא מכירה.";
+    } else if (!blocked && isFinite(mine.value) && others.length >= 2) {
+        text = "הכי זול שאני מכירה ברדיוס של קילומטר.";
+    }
+    if (!text) return;
+    tip.disabled = !tip.onclick;
+    tip.querySelector("span").textContent = text;
+    tip.hidden = false;
 }
 
 function updateMarkerCount() {
@@ -1890,13 +1920,23 @@ function hanaHush() {
     document.getElementById("hana").hidden = true;
 }
 
+// חניון שאפשר להמליץ עליו: לא שמור לדיירים, ולא מלא או סגור כרגע.
+// חניון חינמי עם שעות מוגבלות מומלץ רק במצב "מותאם", כי רק שם יודעים אם הוא פתוח בזמן החניה
+function isAvailable(data) {
+    if (data.color === "black" && data.tariff && priceMode() !== "plan") return false;
+    return !["red", "green", "orange"].includes(data.color) && !["מלא", "סגור"].includes(currentLive(data)?.text);
+}
+function cheapest(rows) {
+    return rows.length ? rows.reduce((a, b) => b.p.value < a.p.value || (b.p.value === a.p.value && b.d < a.d) ? b : a) : null;
+}
+
 // ההמלצה של חנה'לה: הכי זול ברדיוס, מבין החניונים שפתוחים ולא מלאים כרגע
 function renderNearTip(rows) {
     const tip = document.getElementById("nearTip");
-    const ok = rows.filter(r => isFinite(r.p.value) && !["green", "orange"].includes(r.m.data.color) && !["מלא", "סגור"].includes(currentLive(r.m.data)?.text));
+    const ok = rows.filter(r => isFinite(r.p.value) && isAvailable(r.m.data));
     tip.hidden = !ok.length;
     if (!ok.length) return;
-    const best = ok.reduce((a, b) => b.p.value < a.p.value || (b.p.value === a.p.value && b.d < a.d) ? b : a);
+    const best = cheapest(ok);
     const closest = ok.every(r => best.d <= r.d);
     tip.querySelector("span").textContent = (closest ? "הכי זול וגם הכי קרוב: " : "הכי זול פה: ") + `${best.m.data.note || "חניון"}, ${best.p.text}, ${fmtDist(best.d)}`;
     tip.onclick = () => openNearLot(best);
