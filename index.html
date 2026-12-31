@@ -807,7 +807,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const words = search.value.trim().split(/\s+/).map(plain);
             let shown = 0;
             list.querySelectorAll(".plw-item").forEach(row => {
-                row.hidden = !words.every(w => plain(row._lot.note || "").includes(w));
+                row.hidden = !words.every(w => plain(`${row._lot.note || ""} ${row._lot.info || ""}`).includes(w));
                 if (!row.hidden) shown++;
             });
             container.querySelector(".plw-empty").hidden = shown > 0;
@@ -823,7 +823,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     const row = document.createElement("button");
                     row.className = "plw-item";
                     row.innerHTML = `<span class="plw-dot" style="background:${markerColor(d)}"></span>
-                        <span class="plw-title">${d.note || "חניון ללא שם"}<small>${colorTranslations[d.color] || "חניון"}${d.municipal ? " (עירוני)" : ""}</small></span>
+                        <span class="plw-title">${d.note || "חניון ללא שם"}<small>${colorTranslations[d.color] || "חניון"}${d.municipal ? " (עירוני)" : ""}</small>${d.info ? `<small>${d.info}</small>` : ""}</span>
                         <span class="plw-price"></span>`;
                     row._lot = d;
                     row.onclick = () => {
@@ -1303,7 +1303,7 @@ function fillPopTip(popupEl, entry) {
     let text = "";
     if (best && (blocked || best.p.value < mine.value)) {
         if (!blocked && !isFinite(mine.value)) return; // המחיר כאן לא ידוע, אין למה להשוות
-        text = `${blocked ? blocked + ". הכי זול ליד" : "יש זול יותר"}: ${best.m.data.note || "חניון"}, ${best.p.text}, ${fmtDist(best.d)}`;
+        text = `${blocked ? blocked + ". הכי זול ליד" : "יש זול יותר"}: ${lotName(best)}, ${best.p.text}, ${fmtDist(best.d)}`;
         tip.onclick = () => openNearLot(best);
     } else if (!blocked && mine.value === 0) {
         text = "חינם. יותר זול מזה אני לא מכירה.";
@@ -1954,6 +1954,7 @@ function renderNear() {
         name.textContent = r.m.data.note || "חניון";
         const sub = document.createElement("small"); sub.textContent = fmtDist(r.d) + (live ? ` · ${live.text}` : "");
         name.appendChild(sub);
+        if (r.m.data.info) { const info = document.createElement("small"); info.textContent = r.m.data.info; name.appendChild(info); }
         const price = document.createElement("span"); price.className = "near-price"; price.textContent = r.p.text;
         b.append(dot, name, price);
         b.onclick = () => openNearLot(r);
@@ -1993,6 +1994,10 @@ function isAvailable(data) {
     if (data.color === "black" && data.tariff && priceMode() !== "plan") return false;
     return !["red", "green", "orange"].includes(data.color) && !["מלא", "סגור"].includes(currentLive(data)?.text);
 }
+// השם בהמלצה. כשהמחיר הוא "חינם" מוסיפים את ההערה, כי לפעמים זה חינם רק לחלק מהאנשים או מהשעות
+function lotName(r) {
+    return (r.m.data.note || "חניון") + (r.p.value === 0 && r.m.data.info ? ` (${r.m.data.info})` : "");
+}
 function cheapest(rows) {
     return rows.length ? rows.reduce((a, b) => b.p.value < a.p.value || (b.p.value === a.p.value && b.d < a.d) ? b : a) : null;
 }
@@ -2007,7 +2012,7 @@ function renderNearTip(rows) {
     if (!ok.length) return;
     const best = cheapest(ok);
     const closest = ok.every(r => best.d <= r.d);
-    tip.querySelector("span").textContent = (closest ? "הכי זול וגם הכי קרוב: " : walkable.length ? "הכי זול במרחק הליכה: " : "הכי זול פה: ") + `${best.m.data.note || "חניון"}, ${best.p.text}, ${fmtDist(best.d)}`;
+    tip.querySelector("span").textContent = (closest ? "הכי זול וגם הכי קרוב: " : walkable.length ? "הכי זול במרחק הליכה: " : "הכי זול פה: ") + `${lotName(best)}, ${best.p.text}, ${fmtDist(best.d)}`;
     tip.onclick = () => openNearLot(best);
 }
 function openNearLot(r) {
